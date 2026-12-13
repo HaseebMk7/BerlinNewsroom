@@ -1,0 +1,26 @@
+# Virtual environments
+.venv/
+venv/
+
+# Secrets & local env
+.env
+.env.local
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Local caches & large binaries
+data_cache/
+models/*.joblib
+outputs/briefings_offline.json
+outputs/hand_audit_candidates.json
+outputs/hand_audit_worksheet.md
+*.log
+.DS_Store
+
+# Assignment PDF (keep repo focused on code & results)
+Sourcera_AI_Engineer_take-home.pdf

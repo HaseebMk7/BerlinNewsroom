@@ -1,0 +1,1889 @@
+{
+  "mode": "openrouter",
+  "language": "en",
+  "n_requests": 6,
+  "required_requests_count": 4,
+  "custom_requests_count": 2,
+  "total_cost_usd": 0.016729,
+  "avg_cost_per_briefing_usd": 0.002788,
+  "avg_latency_ms": 23288.2,
+  "briefings": [
+    {
+      "request": "VW-Abgasskandal: Was ist passiert und was bedeutet es für Österreich?",
+      "language": "en",
+      "status": "completed",
+      "coverage_note": "The archive contains relevant information about the VW emissions scandal and its implications for Austria, including legal actions and consumer responses.",
+      "predicted_topic": "Etat",
+      "topic_confidence": 0.4673,
+      "search_queries": [
+        "VW Abgasskandal Österreich",
+        "VW Skandal Auswirkungen Österreich",
+        "Volkswagen Abgasaffäre 2015"
+      ],
+      "bullets": [
+        {
+          "text": "In Austria, over 33,000 Volkswagen customers have registered for a collective legal action initiated by the Association for Consumer Information (VKI) in the Netherlands, as the legal framework for such actions is more favorable there than in Austria. This represents nearly 10% of affected vehicle owners in the country.",
+          "cited_article_ids": [
+            "gnad-06332"
+          ],
+          "was_rewritten": false,
+          "original_text": null,
+          "claim_check": {
+            "evidence_sentences": [
+              "Mehr als 33.000 Volkswagen-Kunden haben sich in Österreich bisher für ein Sammelverfahren angemeldet, mit dem der Verein für Konsumenteninformation (VKI) in den Niederlanden vor Gericht ziehen will.",
+              "Das ist fast jeder zehnte hierzulande vom VW-Abgasskandal betroffene Fahrzeughalter.",
+              "Der Umweg über die Niederlande ist notwendig, weil dort im Unterschied zu Österreich die rechtlichen Möglichkeiten für ein gesammeltes Vorgehen bestehen."
+            ],
+            "rationale": "The claim states that over 33,000 Volkswagen customers in Austria have registered for a collective legal action initiated by the VKI in the Netherlands, which is supported by the source document. It confirms that more than 33,000 customers have indeed registered and that the VKI is pursuing legal action in the Netherlands. The claim also mentions that this number represents nearly 10% of affected vehicle owners in Austria, which is directly supported by the source document stating that this is almost every tenth affected vehicle owner. Furthermore, the claim accurately reflects the reason for the legal action being more favorable in the Netherlands compared to Austria, as stated in the source document. Therefore, all details in the claim are fully supported by the source document without any contradictions or missing information.",
+            "label": "supported",
+            "supported": true,
+            "confidence": 1.0
+          }
+        },
+        {
+          "text": "Volkswagen has committed to covering potential higher taxes resulting from incorrect emissions values, as stated in a letter from CEO Matthias Müller to EU finance ministers, including those in Austria. This includes addressing any tax liabilities that may arise from the emissions scandal.",
+          "cited_article_ids": [
+            "gnad-06391"
+          ],
+          "was_rewritten": false,
+          "original_text": null,
+          "claim_check": {
+            "evidence_sentences": [
+              "VW-Chef Matthias Müller hat einen Brief an alle 28 EU-Finanzminister geschrieben.",
+              "Der Volkswagen Konzern wird dafür einstehen, dass etwaige Mehrsteuern ausgeglichen werden.",
+              "Müller bittet die Finanzminister, mögliche Steuernachzahlungen dem Konzern direkt in Rechnung zu stellen."
+            ],
+            "rationale": "The claim states that Volkswagen has committed to covering potential higher taxes resulting from incorrect emissions values, which is supported by the evidence that VW CEO Matthias Müller wrote a letter stating that the Volkswagen Konzern will stand for any additional taxes. The claim also mentions that this commitment was made in a letter to EU finance ministers, including those in Austria, which is confirmed by the source stating that the letter was sent to all 28 EU finance ministers. Furthermore, the claim includes addressing any tax liabilities arising from the emissions scandal, which aligns with the source's mention of potential higher taxes due to incorrect emissions values. Therefore, all details in the claim are directly supported by the source document.",
+            "label": "supported",
+            "supported": true,
+            "confidence": 1.0
+          }
+        },
+        {
+          "text": "The emissions scandal has led to significant legal challenges for Volkswagen, with nearly 500 lawsuits filed against the company and its subsidiaries in the U.S., including claims for damages due to deception related to emissions testing.",
+          "cited_article_ids": [
+            "gnad-06432"
+          ],
+          "was_rewritten": false,
+          "original_text": null,
+          "claim_check": {
+            "evidence_sentences": [
+              "In der Abgasaffäre sind gegen den Volkswagen-Konzern und einzelne Firmenvertreter in den USA inzwischen nahezu 500 Sammelklagen anhängig.",
+              "Die Klagen richten sich auch gegen die VW-Töchter Audi (120 Fälle) und Porsche (22), gegen den Autozulieferer Bosch (19) sowie persönlich gegen den früheren VW-Vorstandschef Martin Winterkorn und den Volkswagen-USA-Chef Michael Horn.",
+              "Sie fordern Schadenersatz wegen Täuschung."
+            ],
+            "rationale": "The claim states that the emissions scandal has led to significant legal challenges for Volkswagen, which is supported by the evidence that there are nearly 500 lawsuits filed against the company and its subsidiaries in the U.S. The source confirms that these lawsuits are indeed related to the emissions scandal and involve claims for damages due to deception, as it explicitly mentions that the plaintiffs are seeking damages due to deception. Therefore, every detail in the claim is directly supported by the source document without any additional or altered information.",
+            "label": "supported",
+            "supported": true,
+            "confidence": 1.0
+          }
+        },
+        {
+          "text": "Volkswagen was the world's largest vehicle manufacturer in the first quarter of 2016, largely due to strong sales in China, having surpassed Toyota in sales. Despite the emissions scandal, VW's sales increased by 0.8 percent to 2.51 million vehicles during this period, driven primarily by its performance in China.",
+          "cited_article_ids": [
+            "gnad-04816"
+          ],
+          "was_rewritten": true,
+          "original_text": "Despite the emissions scandal, Volkswagen managed to maintain its position as the world's largest car manufacturer in early 2016, largely due to strong sales in China, although the scandal has raised concerns about future sales and brand reputation.",
+          "claim_check": {
+            "evidence_sentences": [
+              "Der Volkswagen-Konzern trotzt der Abgasaffäre und ist nun der weltgrößte Autohersteller – vor allem dank China.",
+              "VW hatte bereits Mitte April mitgeteilt, dass der Absatz konzernweit trotz der Probleme in den USA infolge des Skandals um manipulierte Abgastests um 0,8 Prozent auf 2,51 Millionen Stück geklettert war.",
+              "Wachstumstreiber in den ersten drei Monaten des Jahres war vor allem ein starkes China-Geschäft."
+            ],
+            "rationale": "The claim states that Volkswagen was the world's largest vehicle manufacturer in the first quarter of 2016, which is supported by the source document stating VW was the largest due to strong sales in China. The claim also mentions that VW's sales increased by 0.8 percent to 2.51 million vehicles during this period, which is directly supported by the document. Additionally, the claim correctly identifies that this growth was driven primarily by performance in China, as stated in the source. All details in the claim are directly supported by the source document without any contradictions or missing information.",
+            "label": "supported",
+            "supported": true,
+            "confidence": 1.0
+          }
+        },
+        {
+          "text": "The scandal has prompted discussions about potential compensation for affected vehicle owners in Austria, with consumer advocates arguing that even if technical issues are resolved, the value of affected vehicles may still be diminished due to the scandal's impact.",
+          "cited_article_ids": [
+            "gnad-06332"
+          ],
+          "was_rewritten": false,
+          "original_text": null,
+          "claim_check": {
+            "evidence_sentences": [
+              "Das sei auch eine Chance für VW, schließlich könne sich das Unternehmen langwierige Einzelverfahren ersparen.",
+              "Im Unterschied zu heimischen Autofahrerklubs und dem deutschen Kraftfahrtbundesamt geht der VKI aber davon aus, dass sehr wohl ein Schaden vorliegt.",
+              "Auch wenn im Fall einer vom Autokonzern angekündigten Rückholaktion technische Mängel beseitigt werden, sei ein Fahrzeug mit den vom Manipulationsskandal betroffenen Motoren weniger wert – etwa bei einem Weiterverkauf."
+            ],
+            "rationale": "The claim states that the scandal has prompted discussions about potential compensation for affected vehicle owners in Austria. The source document confirms that consumer advocates (the VKI) believe there is indeed damage to the vehicles affected by the scandal, which supports the idea of discussions about compensation. It also mentions that even if technical issues are resolved, the value of affected vehicles may still be diminished due to the scandal's impact, as stated in the source: 'ein Fahrzeug mit den vom Manipulationsskandal betroffenen Motoren weniger wert – etwa bei einem Weiterverkauf.' Therefore, all details in the claim are supported by the source document without any contradictions or missing information.",
+            "label": "supported",
+            "supported": true,
+            "confidence": 1.0
+          }
+        }
+      ],
+      "dropped_bullets": [],
+      "sources": [
+        {
+          "article_id": "gnad-06332",
+          "predicted_topic": "Wirtschaft",
+          "split": "train",
+          "excerpt": "Konsumentenschützer ziehen wegen Abgasskandals in den Niederlanden vor Gericht. Wien – Mehr als 33.000 Volkswagen-Kunden haben sich in Österreich bisher für ein Sammelverfahren angemeldet, mit dem der Verein für Konsumenteninformation (VKI) in den Niederlanden vor Gericht ziehen ..."
+        },
+        {
+          "article_id": "gnad-06391",
+          "predicted_topic": "Wirtschaft",
+          "split": "train",
+          "excerpt": "Finanzministerium: VW hat Kontakt aufgenommen – Brief an 28 EU-Finanzminister ging auch an Schweizer Finanzressort – CO2-Besteuerung in Österreich über NoVA. Wien/Wolfsburg – Im Abgas-Skandal geht VW auf seine Kunden zu, auch in Österreich. Mögliche höhere Steuern, die aus den fa..."
+        },
+        {
+          "article_id": "gnad-06432",
+          "predicted_topic": "Wirtschaft",
+          "split": "train",
+          "excerpt": "Auch VW-Töchter Audi und Porsche sowie Zulieferer Bosch betroffen. Wolfsburg/Hamburg – In der Abgasaffäre sind gegen den Volkswagen-Konzern und einzelne Firmenvertreter in den USA inzwischen nahezu 500 Sammelklagen anhängig. Das teilten NDR, WDR und Süddeutsche Zeitung am Donners..."
+        },
+        {
+          "article_id": "gnad-04816",
+          "predicted_topic": "Wirtschaft",
+          "split": "train",
+          "excerpt": "Der Volkswagen-Konzern trotzt der Abgasaffäre und ist nun der weltgrößte Autohersteller – vor allem dank China. Wolfsburg – Inmitten der Abgasaffäre hat Volkswagen dank eines starken China-Geschäfts den Rivalen Toyota beim Absatz wieder überholt. Der Wolfsburger Konzern war damit..."
+        }
+      ],
+      "trace": {
+        "mode": "openrouter",
+        "planner_model": "openai/gpt-4o-mini",
+        "checker_model": "openai/gpt-4o-mini",
+        "total_steps": 8,
+        "total_tool_calls": 17,
+        "prompt_tokens": 12379,
+        "completion_tokens": 1959,
+        "total_tokens": 14338,
+        "total_cost_usd": 0.002936,
+        "latency_ms": 27030.2,
+        "limits": {
+          "max_steps": 14,
+          "max_tool_calls": 24,
+          "max_cost_usd": 0.25,
+          "max_rewrites_per_bullet": 1
+        },
+        "limit_hit": null,
+        "tool_calls": [
+          {
+            "tool_name": "classify_topic",
+            "arguments": {
+              "text_preview": "VW-Abgasskandal: Was ist passiert und was bedeutet es für Österreich?",
+              "top_k": 3
+            },
+            "status": "ok",
+            "latency_ms": 3.32,
+            "result_summary": "Etat (conf=0.47)"
+          },
+          {
+            "tool_name": "search_archive",
+            "arguments": {
+              "query": "VW Abgasskandal Österreich",
+              "top_k": 8
+            },
+            "status": "ok",
+            "latency_ms": 60.31,
+            "result_summary": "8 hits (top_bm25=18.06, top_tfidf=0.184)"
+          },
+          {
+            "tool_name": "search_archive",
+            "arguments": {
+              "query": "VW Skandal Auswirkungen Österreich",
+              "top_k": 8
+            },
+            "status": "ok",
+            "latency_ms": 77.43,
+            "result_summary": "8 hits (top_bm25=18.50, top_tfidf=0.168)"
+          },
+          {
+            "tool_name": "search_archive",
+            "arguments": {
+              "query": "Volkswagen Abgasaffäre 2015",
+              "top_k": 8
+            },
+            "status": "ok",
+            "latency_ms": 70.79,
+            "result_summary": "8 hits (top_bm25=20.94, top_tfidf=0.234)"
+          },
+          {
+            "tool_name": "get_article",
+            "arguments": {
+              "article_id": "gnad-06432"
+            },
+            "status": "ok",
+            "latency_ms": 0.0,
+            "result_summary": "len=1412 chars, topic=Wirtschaft"
+          },
+          {
+            "tool_name": "get_article",
+            "arguments": {
+              "article_id": "gnad-00828"
+            },
+            "status": "ok",
+            "latency_ms": 0.0,
+            "result_summary": "len=3185 chars, topic=Wirtschaft"
+          },
+          {
+            "tool_name": "get_article",
+            "arguments": {
+              "article_id": "gnad-07681"
+            },
+            "status": "ok",
+            "latency_ms": 0.0,
+            "result_summary": "len=3071 chars, topic=Wirtschaft"
+          },
+          {
+            "tool_name": "get_article",
+            "arguments": {
+              "article_id": "gnad-04816"
+            },
+            "status": "ok",
+            "latency_ms": 0.0,
+            "result_summary": "len=1371 chars, topic=Wirtschaft"
+          },
+          {
+            "tool_name": "get_article",
+            "arguments": {
+              "article_id": "gnad-06332"
+            },
+            "status": "ok",
+            "latency_ms": 0.0,
+            "result_summary": "len=3175 chars, topic=Wirtschaft"
+          },
+          {
+            "tool_name": "get_article",
+            "arguments": {
+              "article_id": "gnad-06391"
+            },
+            "status": "ok",
+            "latency_ms": 0.0,
+            "result_summary": "len=1599 chars, topic=Wirtschaft"
+          },
+          {
+            "tool_name": "get_article",
+            "arguments": {
+              "article_id": "gnad-09164"
+            },
+            "status": "ok",
+            "latency_ms": 0.0,
+            "result_summary": "len=1435 chars, topic=Wirtschaft"
+          },
+          {
+            "tool_name": "check_claim",
+            "arguments": {
+              "cited_article_ids": [
+                "gnad-06332"
+              ],
+              "claim_preview": "In Austria, over 33,000 Volkswagen customers have registered for a collective legal action initiated by the Association for Consumer Informa",
+              "doc_chars": 3188
+            },
+            "status": "ok",
+            "latency_ms": 3276.01,
+            "result_summary": "supported (conf=1.00)"
+          },
+          {
+            "tool_name": "check_claim",
+            "arguments": {
+              "cited_article_ids": [
+                "gnad-06391"
+              ],
+              "claim_preview": "Volkswagen has committed to covering potential higher taxes resulting from incorrect emissions values, as stated in a letter from CEO Matthi",
+              "doc_chars": 1612
+            },
+            "status": "ok",
+            "latency_ms": 2764.35,
+            "result_summary": "supported (conf=1.00)"
+          },
+          {
+            "tool_name": "check_claim",
+            "arguments": {
+              "cited_article_ids": [
+                "gnad-06432"
+              ],
+              "claim_preview": "The emissions scandal has led to significant legal challenges for Volkswagen, with nearly 500 lawsuits filed against the company and its sub",
+              "doc_chars": 1425
+            },
+            "status": "ok",
+            "latency_ms": 2765.34,
+            "result_summary": "supported (conf=1.00)"
+          },
+          {
+            "tool_name": "check_claim",
+            "arguments": {
+              "cited_article_ids": [
+                "gnad-04816"
+              ],
+              "claim_preview": "Despite the emissions scandal, Volkswagen managed to maintain its position as the world's largest car manufacturer in early 2016, largely du",
+              "doc_chars": 1384
+            },
+            "status": "ok",
+            "latency_ms": 3068.19,
+            "result_summary": "unsupported (conf=0.80)"
+          },
+          {
+            "tool_name": "check_claim",
+            "arguments": {
+              "cited_article_ids": [
+                "gnad-06332"
+              ],
+              "claim_preview": "The scandal has prompted discussions about potential compensation for affected vehicle owners in Austria, with consumer advocates arguing th",
+              "doc_chars": 3188
+            },
+            "status": "ok",
+            "latency_ms": 3279.55,
+            "result_summary": "supported (conf=1.00)"
+          },
+          {
+            "tool_name": "check_claim",
+            "arguments": {
+              "cited_article_ids": [
+                "gnad-04816"
+              ],
+              "claim_preview": "Volkswagen was the world's largest vehicle manufacturer in the first quarter of 2016, largely due to strong sales in China, having surpassed",
+              "doc_chars": 1384
+            },
+            "status": "ok",
+            "latency_ms": 3480.19,
+            "result_summary": "supported (conf=1.00)"
+          }
+        ]
+      }
+    },
+    {
+      "request": "Hypo Alpe Adria und Heta: Wie ist der Stand der Abwicklung?",
+      "language": "en",
+      "status": "completed",
+      "coverage_note": "The archive contains relevant information regarding the status of the winding-up process of Hypo Alpe Adria and Heta.",
+      "predicted_topic": "Wirtschaft",
+      "topic_confidence": 0.8566,
+      "search_queries": [
+        "Hypo Alpe Adria Abwicklung",
+        "Heta Abwicklung Stand",
+        "Hypo Alpe Adria Heta Nachrichten"
+      ],
+      "bullets": [
+        {
+          "text": "Moody's downgraded the ratings of the Austrian states of Kärnten and Niederösterreich, citing risks associated with the winding-up of Heta and potential liabilities from Hypo Alpe Adria, with Kärnten's rating falling to Ba2, indicating junk status.",
+          "cited_article_ids": [
+            "gnad-02307"
+          ],
+          "was_rewritten": false,
+          "original_text": null,
+          "claim_check": {
+            "evidence_sentences": [
+              "Die US-Ratingagentur Moodys hat die Ratings der Bundesländer Kärnten und Niederösterreich herabgestuft und den Ausblick auf negativ gesetzt.",
+              "Das Rating von Kärnten wurde um zwei Stufen auf Ba2 gesenkt, was Ramsch-Niveau bedeutet.",
+              "Die Abstufung Kärntens sei im Zusammenhang mit der Abwicklung der Hypo-Abbaugesellschaft Heta und entsprechenden finanziellen Risiken erfolgt."
+            ],
+            "rationale": "The claim states that Moody's downgraded the ratings of the Austrian states of Kärnten and Niederösterreich, which is supported by the source document. It also mentions that the downgrade was due to risks associated with the winding-up of Heta and potential liabilities from Hypo Alpe Adria, which is confirmed in the document. Specifically, it states that the downgrade of Kärnten is linked to the winding-up of Heta and the financial risks involved. Furthermore, the claim accurately reflects that Kärnten's rating fell to Ba2, indicating junk status, as stated in the source. Therefore, all details in the claim are directly supported by the source document.",
+            "label": "supported",
+            "supported": true,
+            "confidence": 1.0
+          }
+        },
+        {
+          "text": "Heta Asset Resolution reported a loss of 7.9 billion euros in 2014, which was later deemed to be too low, with the actual loss expected to be 8.7 billion euros. The financial situation of Heta continues to show high risks, and there are concerns about potential new budget holes due to ongoing financial issues.",
+          "cited_article_ids": [
+            "gnad-09511",
+            "gnad-01633"
+          ],
+          "was_rewritten": true,
+          "original_text": "The Heta Asset Resolution has faced significant financial challenges, with a reported loss of 7.9 billion euros in 2014, raising concerns about the adequacy of its financial management and the potential for further losses.",
+          "claim_check": {
+            "evidence_sentences": [
+              "Die Heta wiederum hat die nachrangigen Anleihen bereits in der Bilanz 2014 erfolgswirksam ausgekehrt. Soll heißen: Die Abbaueinheit hat die 800 Millionen Euro Nachrangkapital ausgebucht und um diesen Betrag den Verlust reduziert. Dieser Betrag erweist sich nun auch noch als zu niedrig – das Minus hätte eigentlich 8,7 Milliarden Euro betragen.",
+              "Die vorliegende Bilanz zeigt, dass in der Hypo-Nachfolgegesellschaft Heta noch weitere hohe Risiken schlummern.",
+              "Für Kärnten erhöht sich der drohende Ausfall um den Part der Nachrangforderungen."
+            ],
+            "rationale": "The claim states that Heta Asset Resolution reported a loss of 7.9 billion euros in 2014, which is supported by the source document. It also mentions that this loss was later deemed too low, with the actual loss expected to be 8.7 billion euros, which is also directly stated in the source. Furthermore, the claim asserts that the financial situation of Heta continues to show high risks, which is supported by the sentence indicating that there are still high risks in the Heta successor company. Lastly, the claim mentions concerns about potential new budget holes due to ongoing financial issues, which is supported by the reference to increased risks for Kärnten and the potential for new budget holes. Therefore, all details in the claim are directly supported by the source document without any contradictions or missing information.",
+            "label": "supported",
+            "supported": true,
+            "confidence": 1.0
+          }
+        },
+        {
+          "text": "The Austrian Constitutional Court ruled that the total debt cut for Hypo Alpe Adria was unconstitutional, which negatively impacts Heta's financial situation and increases the risk of budget deficits for Kärnten.",
+          "cited_article_ids": [
+            "gnad-01633"
+          ],
+          "was_rewritten": false,
+          "original_text": null,
+          "claim_check": {
+            "evidence_sentences": [
+              "Der Hypo-Schuldenschnitt ist verfassungswidrig, die Abbaueinheit Heta fährt dadurch einen neuen Verlust ein.",
+              "Mit der Aufhebung des vor einem Jahr gesetzlich durchgeführten Total-Schuldenschnitts der Hypo Alpe Adria auf Nachranganleihen sowie Gesellschafterdarlehen der BayernLB hat der Verfassungsgerichtshof (VfGH) Regierung und Heta einen schweren Schlag versetzt.",
+              "...verschlechtert die Lage für Kärnten und droht neue Budgetlöcher aufzureißen."
+            ],
+            "rationale": "The claim states that the Austrian Constitutional Court ruled the total debt cut for Hypo Alpe Adria unconstitutional, which is supported by the evidence sentence stating \"Der Hypo-Schuldenschnitt ist verfassungswidrig.\" It also mentions that this ruling negatively impacts Heta's financial situation, which is corroborated by the sentence \"die Abbaueinheit Heta fährt dadurch einen neuen Verlust ein.\" Lastly, the claim asserts that this situation increases the risk of budget deficits for Kärnten, which is directly supported by the evidence stating that it \"verschlechtert die Lage für Kärnten und droht neue Budgetlöcher aufzureißen.\" All details in the claim are directly supported by the source document without any contradictions or missing information.",
+            "label": "supported",
+            "supported": true,
+            "confidence": 1.0
+          }
+        }
+      ],
+      "dropped_bullets": [
+        {
+          "original_text": "The winding-up process of Heta is ongoing, with the Financial Market Authority (FMA) overseeing the liquidation of assets, while the future of the former Hypo Alpe Adria Bank remains uncertain, particularly regarding job security for employees in Italy.",
+          "rewritten_text": "The winding-up process of Heta is ongoing, with the Financial Market Authority (FMA) overseeing the liquidation of assets. Unions are advocating for job security for employees of the former Hypo Alpe Adria Bank in Italy, warning of severe impacts from job losses in the region of Friuli Venezia Giulia.",
+          "cited_article_ids": [
+            "gnad-06466",
+            "gnad-06632"
+          ],
+          "reason": "Still unsupported after 1 rewrite attempt: The claim states that the winding-up process of Heta is ongoing, which is supported by the source document stating that Heta is under the oversight of the FMA as it approaches its end. However, the claim does not explicitly mention that the FMA is overseeing the liquidation of assets, which is a detail not directly stated in the source. The claim also mentions that unions are advocating for job security for employees of the former Hypo Alpe Adria Bank in Italy, which is supported by the source document. It warns of severe impacts from job losses in the region of Friuli Venezia Giulia, which is also supported by the source document. However, the lack of explicit mention of the FMA overseeing the liquidation of assets makes the claim partially unsupported.",
+          "claim_check": {
+            "evidence_sentences": [
+              "Die Gewerkschaften kämpfen um die Rettung der Jobs bei der früheren Hypo Alpe-Adria-Bank in Italien.",
+              "Vor einigen Tagen hatte auch Friauls Präsidentin Debora Serracchiani für Schritte geworben, um die Schließung der Bank abzuwenden.",
+              "Selbige existiert inzwischen nur noch als staatliche Abbaugesellschaft Heta und geht unter den Fittichen der Abwickler von der FMA ihrem Ende entgegen."
+            ],
+            "rationale": "The claim states that the winding-up process of Heta is ongoing, which is supported by the source document stating that Heta is under the oversight of the FMA as it approaches its end. However, the claim does not explicitly mention that the FMA is overseeing the liquidation of assets, which is a detail not directly stated in the source. The claim also mentions that unions are advocating for job security for employees of the former Hypo Alpe Adria Bank in Italy, which is supported by the source document. It warns of severe impacts from job losses in the region of Friuli Venezia Giulia, which is also supported by the source document. However, the lack of explicit mention of the FMA overseeing the liquidation of assets makes the claim partially unsupported.",
+            "label": "unsupported",
+            "supported": false,
+            "confidence": 0.7
+          }
+        }
+      ],
+      "sources": [
+        {
+          "article_id": "gnad-02307",
+          "predicted_topic": "Wirtschaft",
+          "split": "train",
+          "excerpt": "Kärnten fällt um zwei Stufen, Niederösterreich um eine – Ausblick ist negativ – Finanzreferenten beider Länder sehen Schuld bei Bund. Wien – Die US-Ratingagentur Moodys hat die Ratings der Bundesländer Kärnten und Niederösterreich herabgestuft und den Ausblick auf negativ gesetzt..."
+        },
+        {
+          "article_id": "gnad-09511",
+          "predicted_topic": "Wirtschaft",
+          "split": "test",
+          "excerpt": "7,9 Milliarden Verlust 2014 sind noch nicht alles: Italien, Balkan-Verkauf und Klagen könnten ein weiteres Milliardenloch reißen.. Wien – Da bleibt vielen die Spucke weg: 7,9 Milliarden Euro Verlust schrieb die einstige Hypo Alpe Adria im Vorjahr. Ein starkes Stück, wurden doch s..."
+        },
+        {
+          "article_id": "gnad-01633",
+          "predicted_topic": "Wirtschaft",
+          "split": "train",
+          "excerpt": "Der Hypo-Schuldenschnitt ist verfassungswidrig, die Abbaueinheit Heta fährt dadurch einen neuen Verlust ein. Mit der Aufhebung des vor einem Jahr gesetzlich durchgeführten Total-Schuldenschnitts der Hypo Alpe Adria auf Nachranganleihen sowie Gesellschafterdarlehen der BayernLB ha..."
+        },
+        {
+          "article_id": "gnad-06466",
+          "predicted_topic": "Wirtschaft",
+          "split": "train",
+          "excerpt": "Treffen mit österreichischem Botschafter gefordert. Udine/Wien/Klagenfurt – Die Gewerkschaften kämpfen um die Rettung der Jobs bei der früheren Hypo Alpe-Adria-Bank in Italien. Die Gewerkschaftsverbände, die die rund 300 Mitarbeiter vertreten, baten in einer Presseaussendung um e..."
+        },
+        {
+          "article_id": "gnad-06632",
+          "predicted_topic": "Wirtschaft",
+          "split": "train",
+          "excerpt": "Das Ermittlungsverfahren wegen Verdachts auf Bilanzfälschung in der Hypo Alpe Adria 2009, das die FMA in Gang gebracht hatte, wurde eingestellt. Wien – Am 2. September ist es vorbei mit der Sommerpause, ab da werden im Budgetsaal des Parlaments wieder die Sitzungen des Hypo-U-Aus..."
+        }
+      ],
+      "trace": {
+        "mode": "openrouter",
+        "planner_model": "openai/gpt-4o-mini",
+        "checker_model": "openai/gpt-4o-mini",
+        "total_steps": 8,
+        "total_tool_calls": 17,
+        "prompt_tokens": 18260,
+        "completion_tokens": 2268,
+        "total_tokens": 20528,
+        "total_cost_usd": 0.003869,
+        "latency_ms": 30094.2,
+        "limits": {
+          "max_steps": 14,
+          "max_tool_calls": 24,
+          "max_cost_usd": 0.25,
+          "max_rewrites_per_bullet": 1
+        },
+        "limit_hit": null,
+        "tool_calls": [
+          {
+            "tool_name": "classify_topic",
+            "arguments": {
+              "text_preview": "Hypo Alpe Adria und Heta: Wie ist der Stand der Abwicklung?",
+              "top_k": 3
+            },
+            "status": "ok",
+            "latency_ms": 2.81,
+            "result_summary": "Wirtschaft (conf=0.86)"
+          },
+          {
+            "tool_name": "search_archive",
+            "arguments": {
+              "query": "Hypo Alpe Adria Abwicklung",
+              "top_k": 8,
+              "topic": "Wirtschaft"
+            },
+            "status": "ok",
+            "latency_ms": 68.84,
+            "result_summary": "8 hits (top_bm25=29.12, top_tfidf=0.311)"
+          },
+          {
+            "tool_name": "search_archive",
+            "arguments": {
+              "query": "Heta Abwicklung Stand",
+              "top_k": 8,
+              "topic": "Wirtschaft"
+            },
+            "status": "ok",
+            "latency_ms": 64.99,
+            "result_summary": "8 hits (top_bm25=22.33, top_tfidf=0.214)"
+          },
+          {
+            "tool_name": "search_archive",
+            "arguments": {
+              "query": "Hypo Alpe Adria Heta Nachrichten",
+              "top_k": 8,
+              "topic": "Wirtschaft"
+            },
+            "status": "ok",
+            "latency_ms": 69.46,
+            "result_summary": "8 hits (top_bm25=35.63, top_tfidf=0.271)"
+          },
+          {
+            "tool_name": "get_article",
+            "arguments": {
+              "article_id": "gnad-02307"
+            },
+            "status": "ok",
+            "latency_ms": 0.0,
+            "result_summary": "len=2528 chars, topic=Wirtschaft"
+          },
+          {
+            "tool_name": "get_article",
+            "arguments": {
+              "article_id": "gnad-00036"
+            },
+            "status": "ok",
+            "latency_ms": 0.0,
+            "result_summary": "len=3792 chars, topic=Wirtschaft"
+          },
+          {
+            "tool_name": "get_article",
+            "arguments": {
+              "article_id": "gnad-09511"
+            },
+            "status": "ok",
+            "latency_ms": 0.0,
+            "result_summary": "len=808 chars, topic=Wirtschaft"
+          },
+          {
+            "tool_name": "get_article",
+            "arguments": {
+              "article_id": "gnad-06466"
+            },
+            "status": "ok",
+            "latency_ms": 0.0,
+            "result_summary": "len=920 chars, topic=Wirtschaft"
+          },
+          {
+            "tool_name": "get_article",
+            "arguments": {
+              "article_id": "gnad-06632"
+            },
+            "status": "ok",
+            "latency_ms": 0.0,
+            "result_summary": "len=3223 chars, topic=Wirtschaft"
+          },
+          {
+            "tool_name": "get_article",
+            "arguments": {
+              "article_id": "gnad-00709"
+            },
+            "status": "ok",
+            "latency_ms": 0.0,
+            "result_summary": "len=2996 chars, topic=Wirtschaft"
+          },
+          {
+            "tool_name": "get_article",
+            "arguments": {
+              "article_id": "gnad-01633"
+            },
+            "status": "ok",
+            "latency_ms": 0.0,
+            "result_summary": "len=3671 chars, topic=Wirtschaft"
+          },
+          {
+            "tool_name": "check_claim",
+            "arguments": {
+              "cited_article_ids": [
+                "gnad-02307"
+              ],
+              "claim_preview": "Moody's downgraded the ratings of the Austrian states of Kärnten and Niederösterreich, citing risks associated with the winding-up of Heta a",
+              "doc_chars": 2541
+            },
+            "status": "ok",
+            "latency_ms": 3208.7,
+            "result_summary": "supported (conf=1.00)"
+          },
+          {
+            "tool_name": "check_claim",
+            "arguments": {
+              "cited_article_ids": [
+                "gnad-09511",
+                "gnad-01633"
+              ],
+              "claim_preview": "The Heta Asset Resolution has faced significant financial challenges, with a reported loss of 7.9 billion euros in 2014, raising concerns ab",
+              "doc_chars": 4507
+            },
+            "status": "ok",
+            "latency_ms": 4029.46,
+            "result_summary": "unsupported (conf=0.80)"
+          },
+          {
+            "tool_name": "check_claim",
+            "arguments": {
+              "cited_article_ids": [
+                "gnad-01633"
+              ],
+              "claim_preview": "The Austrian Constitutional Court ruled that the total debt cut for Hypo Alpe Adria was unconstitutional, which negatively impacts Heta's fi",
+              "doc_chars": 3684
+            },
+            "status": "ok",
+            "latency_ms": 4434.53,
+            "result_summary": "supported (conf=1.00)"
+          },
+          {
+            "tool_name": "check_claim",
+            "arguments": {
+              "cited_article_ids": [
+                "gnad-06466",
+                "gnad-06632"
+              ],
+              "claim_preview": "The winding-up process of Heta is ongoing, with the Financial Market Authority (FMA) overseeing the liquidation of assets, while the future ",
+              "doc_chars": 4171
+            },
+            "status": "ok",
+            "latency_ms": 3276.92,
+            "result_summary": "unsupported (conf=0.70)"
+          },
+          {
+            "tool_name": "check_claim",
+            "arguments": {
+              "cited_article_ids": [
+                "gnad-09511",
+                "gnad-01633"
+              ],
+              "claim_preview": "Heta Asset Resolution reported a loss of 7.9 billion euros in 2014, which was later deemed to be too low, with the actual loss expected to b",
+              "doc_chars": 4507
+            },
+            "status": "ok",
+            "latency_ms": 3479.06,
+            "result_summary": "supported (conf=1.00)"
+          },
+          {
+            "tool_name": "check_claim",
+            "arguments": {
+              "cited_article_ids": [
+                "gnad-06466",
+                "gnad-06632"
+              ],
+              "claim_preview": "The winding-up process of Heta is ongoing, with the Financial Market Authority (FMA) overseeing the liquidation of assets. Unions are advoca",
+              "doc_chars": 4171
+            },
+            "status": "ok",
+            "latency_ms": 3072.77,
+            "result_summary": "unsupported (conf=0.70)"
+          }
+        ]
+      }
+    },
+    {
+      "request": "Bundespräsidentenwahl: Wer sind die Kandidaten und wie verlief die Wahl?",
+      "language": "en",
+      "status": "completed",
+      "coverage_note": "The archive contains relevant articles discussing the candidates and the outcome of the Bundespräsidentenwahl in 2016.",
+      "predicted_topic": "Inland",
+      "topic_confidence": 0.5545,
+      "search_queries": [
+        "Bundespräsidentenwahl Kandidaten",
+        "Bundespräsidentenwahl 2016",
+        "Wahlverlauf Bundespräsidentenwahl"
+      ],
+      "bullets": [
+        {
+          "text": "The 2016 Bundespräsidentenwahl featured at least five candidates, marking the first time since 1998 that such a diverse field was expected, leading to logistical challenges for media coverage of the debates.",
+          "cited_article_ids": [
+            "gnad-05334"
+          ],
+          "was_rewritten": false,
+          "original_text": null,
+          "claim_check": {
+            "evidence_sentences": [
+              "Nachdem aller Voraussicht nach erstmals seit 1998 wieder mindestens fünf Kandidaten im Rennen sind, bringen sich hinter den Kulissen auch die TV-Sender in Stellung.",
+              "Wobei die Vielzahl der Bewerber Einzelduelle im Fernsehen unwahrscheinlicher macht, bei fünf Kandidaten wären es nämlich bereits zehn Duelle.",
+              "Einzelkonfrontationen würden auch einen logistischen Aufwand bedeuten."
+            ],
+            "rationale": "The claim states that the 2016 Bundespräsidentenwahl featured at least five candidates, which is supported by the source stating that there will be at least five candidates for the first time since 1998. The claim also mentions logistical challenges for media coverage of the debates, which is supported by the source indicating that the variety of candidates makes individual debates less likely and that individual confrontations would entail logistical effort. Therefore, all details in the claim are directly supported by the source document.",
+            "label": "supported",
+            "supported": true,
+            "confidence": 1.0
+          }
+        },
+        {
+          "text": "Erwin Pröll was a prominent candidate supported by the ÖVP, with Hermann Schützenhöfer describing him as a 'statesman' needed in uncertain times, although his candidacy was not officially confirmed at the time.",
+          "cited_article_ids": [
+            "gnad-08600"
+          ],
+          "was_rewritten": false,
+          "original_text": null,
+          "claim_check": {
+            "evidence_sentences": [
+              "Am Dienstagabend sprach sich der steirische Landeshauptmann Hermann Schützenhöfer für eine Kandidatur seines niederösterreichischen Kollegen für die Bundespräsidentenwahl im April aus.",
+              "Österreich braucht einen Staatsmann, der in dieser Zeit der Irritation ein Fels in der Brandung ist, sagte Schützenhöfer im ORF Steiermark.",
+              "Alles rechnet mit einem Ja von Erwin Pröll, offiziell ist die Entscheidung aber nicht."
+            ],
+            "rationale": "The claim states that Erwin Pröll was a prominent candidate supported by the ÖVP, which is supported by the evidence that Hermann Schützenhöfer expressed support for Pröll's candidacy. Schützenhöfer's description of Pröll as a 'statesman' needed in uncertain times is directly quoted in the source. The claim also correctly notes that Pröll's candidacy was not officially confirmed at the time, as the source states that while everyone expects a 'yes' from Pröll, the decision is not official. Therefore, all details in the claim are supported by the source document.",
+            "label": "supported",
+            "supported": true,
+            "confidence": 1.0
+          }
+        },
+        {
+          "text": "The election results revealed a divided electorate, with Alexander Van der Bellen emerging as president, emphasizing the need to unite the politically polarized society in his inaugural address.",
+          "cited_article_ids": [
+            "gnad-08739"
+          ],
+          "was_rewritten": false,
+          "original_text": null,
+          "claim_check": {
+            "evidence_sentences": [
+              "Das Ergebnis der Bundespräsidentenwahl zeigt: Österreich ist geteilt in Grün und Blau.",
+              "Der neue Bundespräsident Alexander Van der Bellen will das Land nicht nur gut nach außen repräsentieren, eine Hauptaufgabe wird sein, die gespaltene Bevölkerung wieder zu verbinden.",
+              "Das hat er in seiner ersten Rede am Montag deutlich gemacht."
+            ],
+            "rationale": "The claim states that the election results revealed a divided electorate, which is supported by the source stating that Austria is divided ('Österreich ist geteilt in Grün und Blau'). It also mentions Alexander Van der Bellen as the new president, which is confirmed in the source. The claim emphasizes the need to unite the politically polarized society, which aligns with the source's assertion that Van der Bellen's main task will be to reconnect the divided population ('die gespaltene Bevölkerung wieder zu verbinden'). Furthermore, it notes that he made this point in his inaugural address, which is also supported by the source stating that he made this clear in his first speech ('in seiner ersten Rede am Montag deutlich gemacht'). All details in the claim are directly supported by the source without any contradictions or missing information.",
+            "label": "supported",
+            "supported": true,
+            "confidence": 1.0
+          }
+        },
+        {
+          "text": "Media coverage of the election significantly boosted viewership for Austrian broadcasters, with the ORF and Puls 4 reporting increased market shares attributed to their extensive election programming.",
+          "cited_article_ids": [
+            "gnad-05331"
+          ],
+          "was_rewritten": false,
+          "original_text": null,
+          "claim_check": {
+            "evidence_sentences": [
+              "Die Bundespräsidentenwahl beschert Fernsehsendern ein Quotenhoch im April: Die ORF-Sendergruppe verzeichnet im Vergleich zum Vorjahreszeitraum ein Plus von 2,8 Prozentpunkten Marktanteil.",
+              "Hauptgründe für die Zuwächse seien die Berichterstattung zur Präsidentschaftswahl sowie Guten Morgen Österreich.",
+              "Ein Plus von 7,2 Prozentpunkten verzeichnet Puls 4 mit nunmehr 3,6 Prozent Marktanteil in der Zielgruppe 12+."
+            ],
+            "rationale": "The claim states that media coverage of the election boosted viewership for Austrian broadcasters, specifically mentioning ORF and Puls 4. The source confirms that the presidential election led to increased market shares for ORF, reporting a 2.8 percentage point increase attributed to election coverage. It also states that Puls 4 experienced a 7.2 percentage point increase in market share, which is also linked to their election programming. Therefore, all details in the claim are supported by the source document without any contradictions or missing information.",
+            "label": "supported",
+            "supported": true,
+            "confidence": 1.0
+          }
+        },
+        {
+          "text": "A survey conducted by DER STANDARD asked tourists in Vienna how they perceive the campaign posters of the candidates for the Bundespräsidentenwahl. The results indicate that the posters do not always convey the intended message of their designers, as tourists often do not know the candidates or understand their slogans.",
+          "cited_article_ids": [
+            "gnad-00151"
+          ],
+          "was_rewritten": true,
+          "original_text": "Public sentiment regarding the candidates was mixed, as reflected in a survey of tourists in Vienna, indicating varied perceptions of the candidates' campaign posters and messages.",
+          "claim_check": {
+            "evidence_sentences": [
+              "Wie wirken die Wahlplakate der Hofburg-Kandidaten auf Touristen in Wien? Eine Umfrage.",
+              "Die Kandidatenplakate zur Bundespräsidentenwahl erwecken bei Wien-Touristen nicht immer das, was ihre Designer beabsichtigen.",
+              "Wie Menschen, die weder die Kandidaten kennen noch (zumeist) deren Slogans verstehen, auf die Plakate reagieren, hat DER STANDARD in Wiens Innenstadt erfragt."
+            ],
+            "rationale": "The claim accurately states that a survey was conducted by DER STANDARD asking tourists in Vienna about their perceptions of the campaign posters for the Bundespräsidentenwahl. This is supported by the first sentence of the source document. The claim also correctly notes that the results indicate the posters do not always convey the intended message of their designers, which is reflected in the second sentence. Furthermore, the claim mentions that tourists often do not know the candidates or understand their slogans, which is explicitly stated in the third sentence of the source document. Therefore, all details in the claim are directly supported by the source document without any additions or contradictions.",
+            "label": "supported",
+            "supported": true,
+            "confidence": 1.0
+          }
+        }
+      ],
+      "dropped_bullets": [],
+      "sources": [
+        {
+          "article_id": "gnad-05334",
+          "predicted_topic": "Etat",
+          "split": "train",
+          "excerpt": "Fünf Kandidaten würden zehn Duelle bedeuten – Fernsehsender warten bei ihren Plänen ab, bis alle Kandidaten feststehen – ATV schließt gemeinsame Sendungen mit ORF aus. Wien – Bundespräsidentenwahl 2016: Nachdem aller Voraussicht nach erstmals seit 1998 wieder mindestens fünf Kand..."
+        },
+        {
+          "article_id": "gnad-08600",
+          "predicted_topic": "Inland",
+          "split": "train",
+          "excerpt": "Schützenhöfer: Pröll wäre ein \"Staatsmann\" – McDonald: Mitterlehner hat \"klaren Plan\". Wien – Die Unterstützungsbekundungen in der ÖVP für Erwin Pröll gehen munter weiter. Am Dienstagabend sprach sich der steirische Landeshauptmann Hermann Schützenhöfer für eine Kandidatur seines..."
+        },
+        {
+          "article_id": "gnad-08739",
+          "predicted_topic": "Inland",
+          "split": "train",
+          "excerpt": "Das Ergebnis der Bundespräsidentenwahl zeigt: Österreich ist geteilt in Grün und Blau. Was sagt das über die Gesellschaft aus? Eine Umfrage in Wien. Der neue Bundespräsident Alexander Van der Bellen will das Land nicht nur gut nach außen repräsentieren, eine Hauptaufgabe wird sei..."
+        },
+        {
+          "article_id": "gnad-05331",
+          "predicted_topic": "Etat",
+          "split": "train",
+          "excerpt": "Marktanteile im April: ORF legte zu, Puls 4 verzeichnet bei 12- bis 49-Jährigen höchsten Wert der Sendergeschichte. Wien – Die Bundespräsidentenwahl beschert Fernsehsendern ein Quotenhoch im April: Die ORF-Sendergruppe verzeichnet im Vergleich zum Vorjahreszeitraum ein Plus von 2..."
+        },
+        {
+          "article_id": "gnad-00151",
+          "predicted_topic": "Inland",
+          "split": "train",
+          "excerpt": "Wie wirken die Wahlplakate der Hofburg-Kandidaten auf Touristen in Wien? Eine Umfrage. Ich glaube, er wäre ein besserer Großvater als ein Manager: Die Kandidatenplakate zur Bundespräsidentenwahl erwecken bei Wien-Touristen nicht immer das, was ihre Designer beabsichtigen. Wie Men..."
+        }
+      ],
+      "trace": {
+        "mode": "openrouter",
+        "planner_model": "openai/gpt-4o-mini",
+        "checker_model": "openai/gpt-4o-mini",
+        "total_steps": 8,
+        "total_tool_calls": 17,
+        "prompt_tokens": 10002,
+        "completion_tokens": 1859,
+        "total_tokens": 11861,
+        "total_cost_usd": 0.002616,
+        "latency_ms": 24361.5,
+        "limits": {
+          "max_steps": 14,
+          "max_tool_calls": 24,
+          "max_cost_usd": 0.25,
+          "max_rewrites_per_bullet": 1
+        },
+        "limit_hit": null,
+        "tool_calls": [
+          {
+            "tool_name": "classify_topic",
+            "arguments": {
+              "text_preview": "Bundespräsidentenwahl: Wer sind die Kandidaten und wie verlief die Wahl?",
+              "top_k": 3
+            },
+            "status": "ok",
+            "latency_ms": 3.41,
+            "result_summary": "Inland (conf=0.55)"
+          },
+          {
+            "tool_name": "search_archive",
+            "arguments": {
+              "query": "Bundespräsidentenwahl Kandidaten",
+              "top_k": 8
+            },
+            "status": "ok",
+            "latency_ms": 57.26,
+            "result_summary": "8 hits (top_bm25=16.28, top_tfidf=0.226)"
+          },
+          {
+            "tool_name": "search_archive",
+            "arguments": {
+              "query": "Bundespräsidentenwahl 2016",
+              "top_k": 8
+            },
+            "status": "ok",
+            "latency_ms": 54.45,
+            "result_summary": "8 hits (top_bm25=11.25, top_tfidf=0.182)"
+          },
+          {
+            "tool_name": "search_archive",
+            "arguments": {
+              "query": "Wahlverlauf Bundespräsidentenwahl",
+              "top_k": 8
+            },
+            "status": "ok",
+            "latency_ms": 55.75,
+            "result_summary": "8 hits (top_bm25=8.70, top_tfidf=0.179)"
+          },
+          {
+            "tool_name": "get_article",
+            "arguments": {
+              "article_id": "gnad-04116"
+            },
+            "status": "ok",
+            "latency_ms": 0.02,
+            "result_summary": "len=406 chars, topic=Inland"
+          },
+          {
+            "tool_name": "get_article",
+            "arguments": {
+              "article_id": "gnad-05334"
+            },
+            "status": "ok",
+            "latency_ms": 0.0,
+            "result_summary": "len=3072 chars, topic=Etat"
+          },
+          {
+            "tool_name": "get_article",
+            "arguments": {
+              "article_id": "gnad-00151"
+            },
+            "status": "ok",
+            "latency_ms": 0.0,
+            "result_summary": "len=431 chars, topic=Inland"
+          },
+          {
+            "tool_name": "get_article",
+            "arguments": {
+              "article_id": "gnad-08600"
+            },
+            "status": "ok",
+            "latency_ms": 0.0,
+            "result_summary": "len=1750 chars, topic=Inland"
+          },
+          {
+            "tool_name": "get_article",
+            "arguments": {
+              "article_id": "gnad-01652"
+            },
+            "status": "ok",
+            "latency_ms": 0.0,
+            "result_summary": "len=942 chars, topic=Kultur"
+          },
+          {
+            "tool_name": "get_article",
+            "arguments": {
+              "article_id": "gnad-05331"
+            },
+            "status": "ok",
+            "latency_ms": 0.0,
+            "result_summary": "len=1611 chars, topic=Etat"
+          },
+          {
+            "tool_name": "get_article",
+            "arguments": {
+              "article_id": "gnad-08739"
+            },
+            "status": "ok",
+            "latency_ms": 0.0,
+            "result_summary": "len=826 chars, topic=Inland"
+          },
+          {
+            "tool_name": "check_claim",
+            "arguments": {
+              "cited_article_ids": [
+                "gnad-05334"
+              ],
+              "claim_preview": "The 2016 Bundespräsidentenwahl featured at least five candidates, marking the first time since 1998 that such a diverse field was expected, ",
+              "doc_chars": 3085
+            },
+            "status": "ok",
+            "latency_ms": 3108.43,
+            "result_summary": "supported (conf=1.00)"
+          },
+          {
+            "tool_name": "check_claim",
+            "arguments": {
+              "cited_article_ids": [
+                "gnad-08600"
+              ],
+              "claim_preview": "Erwin Pröll was a prominent candidate supported by the ÖVP, with Hermann Schützenhöfer describing him as a 'statesman' needed in uncertain t",
+              "doc_chars": 1763
+            },
+            "status": "ok",
+            "latency_ms": 2765.02,
+            "result_summary": "supported (conf=1.00)"
+          },
+          {
+            "tool_name": "check_claim",
+            "arguments": {
+              "cited_article_ids": [
+                "gnad-08739"
+              ],
+              "claim_preview": "The election results revealed a divided electorate, with Alexander Van der Bellen emerging as president, emphasizing the need to unite the p",
+              "doc_chars": 839
+            },
+            "status": "ok",
+            "latency_ms": 2867.19,
+            "result_summary": "supported (conf=1.00)"
+          },
+          {
+            "tool_name": "check_claim",
+            "arguments": {
+              "cited_article_ids": [
+                "gnad-05331"
+              ],
+              "claim_preview": "Media coverage of the election significantly boosted viewership for Austrian broadcasters, with the ORF and Puls 4 reporting increased marke",
+              "doc_chars": 1624
+            },
+            "status": "ok",
+            "latency_ms": 2969.83,
+            "result_summary": "supported (conf=1.00)"
+          },
+          {
+            "tool_name": "check_claim",
+            "arguments": {
+              "cited_article_ids": [
+                "gnad-00151"
+              ],
+              "claim_preview": "Public sentiment regarding the candidates was mixed, as reflected in a survey of tourists in Vienna, indicating varied perceptions of the ca",
+              "doc_chars": 444
+            },
+            "status": "ok",
+            "latency_ms": 3071.87,
+            "result_summary": "unsupported (conf=0.70)"
+          },
+          {
+            "tool_name": "check_claim",
+            "arguments": {
+              "cited_article_ids": [
+                "gnad-00151"
+              ],
+              "claim_preview": "A survey conducted by DER STANDARD asked tourists in Vienna how they perceive the campaign posters of the candidates for the Bundespräsident",
+              "doc_chars": 444
+            },
+            "status": "ok",
+            "latency_ms": 3480.19,
+            "result_summary": "supported (conf=1.00)"
+          }
+        ]
+      }
+    },
+    {
+      "request": "Wie hat ChatGPT die Arbeit in Redaktionen verändert?",
+      "language": "en",
+      "status": "insufficient_coverage",
+      "coverage_note": "The provided articles do not cover the topic of how ChatGPT has changed work in newsrooms or editorial offices. There are no references to ChatGPT or its impact on journalism in the archive.",
+      "predicted_topic": "Etat",
+      "topic_confidence": 0.8139,
+      "search_queries": [
+        "ChatGPT Redaktionen",
+        "ChatGPT Journalismus",
+        "ChatGPT Medien"
+      ],
+      "bullets": [],
+      "dropped_bullets": [],
+      "sources": [],
+      "trace": {
+        "mode": "openrouter",
+        "planner_model": "openai/gpt-4o-mini",
+        "checker_model": "openai/gpt-4o-mini",
+        "total_steps": 5,
+        "total_tool_calls": 11,
+        "prompt_tokens": 3692,
+        "completion_tokens": 113,
+        "total_tokens": 3805,
+        "total_cost_usd": 0.000622,
+        "latency_ms": 2648.5,
+        "limits": {
+          "max_steps": 14,
+          "max_tool_calls": 24,
+          "max_cost_usd": 0.25,
+          "max_rewrites_per_bullet": 1
+        },
+        "limit_hit": null,
+        "tool_calls": [
+          {
+            "tool_name": "classify_topic",
+            "arguments": {
+              "text_preview": "Wie hat ChatGPT die Arbeit in Redaktionen verändert?",
+              "top_k": 3
+            },
+            "status": "ok",
+            "latency_ms": 5.94,
+            "result_summary": "Etat (conf=0.81)"
+          },
+          {
+            "tool_name": "search_archive",
+            "arguments": {
+              "query": "ChatGPT Redaktionen",
+              "top_k": 8
+            },
+            "status": "ok",
+            "latency_ms": 56.6,
+            "result_summary": "8 hits (top_bm25=8.87, top_tfidf=0.155)"
+          },
+          {
+            "tool_name": "search_archive",
+            "arguments": {
+              "query": "ChatGPT Journalismus",
+              "top_k": 8
+            },
+            "status": "ok",
+            "latency_ms": 55.83,
+            "result_summary": "8 hits (top_bm25=11.26, top_tfidf=0.210)"
+          },
+          {
+            "tool_name": "search_archive",
+            "arguments": {
+              "query": "ChatGPT Medien",
+              "top_k": 8
+            },
+            "status": "ok",
+            "latency_ms": 54.87,
+            "result_summary": "8 hits (top_bm25=5.44, top_tfidf=0.103)"
+          },
+          {
+            "tool_name": "get_article",
+            "arguments": {
+              "article_id": "gnad-07479"
+            },
+            "status": "ok",
+            "latency_ms": 0.0,
+            "result_summary": "len=1660 chars, topic=Etat"
+          },
+          {
+            "tool_name": "get_article",
+            "arguments": {
+              "article_id": "gnad-07960"
+            },
+            "status": "ok",
+            "latency_ms": 0.0,
+            "result_summary": "len=2366 chars, topic=Kultur"
+          },
+          {
+            "tool_name": "get_article",
+            "arguments": {
+              "article_id": "gnad-00205"
+            },
+            "status": "ok",
+            "latency_ms": 0.0,
+            "result_summary": "len=1181 chars, topic=Etat"
+          },
+          {
+            "tool_name": "get_article",
+            "arguments": {
+              "article_id": "gnad-08523"
+            },
+            "status": "ok",
+            "latency_ms": 0.0,
+            "result_summary": "len=996 chars, topic=Etat"
+          },
+          {
+            "tool_name": "get_article",
+            "arguments": {
+              "article_id": "gnad-00813"
+            },
+            "status": "ok",
+            "latency_ms": 0.0,
+            "result_summary": "len=906 chars, topic=Etat"
+          },
+          {
+            "tool_name": "get_article",
+            "arguments": {
+              "article_id": "gnad-08379"
+            },
+            "status": "ok",
+            "latency_ms": 0.0,
+            "result_summary": "len=1714 chars, topic=Etat"
+          },
+          {
+            "tool_name": "get_article",
+            "arguments": {
+              "article_id": "gnad-05897"
+            },
+            "status": "ok",
+            "latency_ms": 0.0,
+            "result_summary": "len=2099 chars, topic=Etat"
+          }
+        ]
+      }
+    },
+    {
+      "request": "TTIP und CETA: Welche Kritik gibt es in Österreich an den Handelsabkommen?",
+      "language": "en",
+      "status": "completed",
+      "coverage_note": "The archive contains multiple articles discussing the criticism of the TTIP and CETA trade agreements in Austria, including public opposition, political stances, and concerns raised by various organizations.",
+      "predicted_topic": "Wirtschaft",
+      "topic_confidence": 0.8248,
+      "search_queries": [
+        "TTIP Kritik Österreich",
+        "CETA Handelsabkommen Österreich",
+        "TTIP CETA Proteste Österreich"
+      ],
+      "bullets": [
+        {
+          "text": "The Austrian Chamber of Labor president, Rudolf Kaske, opposes the provisional application of CETA without National Council approval, citing that over 70% of the public is against TTIP, which he views as being circumvented by CETA.",
+          "cited_article_ids": [
+            "gnad-04015"
+          ],
+          "was_rewritten": false,
+          "original_text": null,
+          "claim_check": {
+            "evidence_sentences": [
+              "Für Arbeiterkammer-Präsident Kaske kommt eine vorläufige Anwendung des Handelsabkommens mit Kanada nicht infrage, Greenpeace fordert ein österreichisches Veto.",
+              "Ich darf Wirtschaftsminister Reinhold Mitterlehner daran erinnern, dass sich über 70 Prozent der Bevölkerung ausdrücklich gegen das Freihandelsabkommen TTIP (Transatlantic Trade and Investment Partnership) ausgesprochen haben, und Ceta ist TTIP durch die Hintertür.",
+              "Das darf so nicht umgangen werden, das ist verfassungsrechtlich bedenklich, sagte Kaske."
+            ],
+            "rationale": "The claim accurately states that Rudolf Kaske, the president of the Austrian Chamber of Labor, opposes the provisional application of CETA without National Council approval, as indicated in the first evidence sentence. The claim also correctly mentions that he cites over 70% of the public being against TTIP, which is directly supported by the second evidence sentence. Furthermore, the claim reflects Kaske's view that CETA circumvents TTIP, which is also supported by the third evidence sentence where he states that CETA is TTIP through the back door. Therefore, all details in the claim are directly supported by the source document.",
+            "label": "supported",
+            "supported": true,
+            "confidence": 1.0
+          }
+        },
+        {
+          "text": "Chancellor Werner Faymann has expressed strong opposition to TTIP, emphasizing concerns over the erosion of social, environmental, and food safety standards, particularly in light of leaked documents revealing pressure from the US government.",
+          "cited_article_ids": [
+            "gnad-04083"
+          ],
+          "was_rewritten": false,
+          "original_text": null,
+          "claim_check": {
+            "evidence_sentences": [
+              "Bundeskanzler Werner Faymann sieht sich nach Veröffentlichungen geheimer Dokumente zu den Verhandlungen über das Handelsabkommen TTIP bestätigt.",
+              "Neben den schon länger kritisierten Schiedsgerichten will Faymann auch die Aushöhlung unserer hart erkämpften Sozial-, Umwelt und Lebensmittelstandards nicht akzeptieren.",
+              "Demnach drohen die USA damit, Exporterleichterungen für die EU-Autoindustrie zu blockieren, um im Gegenzug zu erreichen, dass die EU mehr US-Agrarprodukte abnimmt."
+            ],
+            "rationale": "The claim states that Chancellor Werner Faymann has expressed strong opposition to TTIP, which is supported by the evidence that he does not accept the erosion of social, environmental, and food safety standards. The claim also mentions leaked documents revealing pressure from the US government, which is corroborated by the source stating that the documents show the US government is applying stronger pressure than previously known. Therefore, all details in the claim are directly supported by the source document without any contradictions or missing information.",
+            "label": "supported",
+            "supported": true,
+            "confidence": 1.0
+          }
+        },
+        {
+          "text": "Critics, including Greenpeace and various political parties, argue that CETA could undermine EU regulations on genetically modified organisms and consumer protection, despite assurances from the EU Commission that standards will not be lowered.",
+          "cited_article_ids": [
+            "gnad-06771",
+            "gnad-04015"
+          ],
+          "was_rewritten": false,
+          "original_text": null,
+          "claim_check": {
+            "evidence_sentences": [
+              "Auf die Gefahr, dass Genprodukte danke Ceta den Atlantik überqueren, weisen diverse Umweltschutzgruppen oder die Grünen immer wieder hin.",
+              "In der EU-Kommission und von den zuständigen heimischen Ministerien wird allerdings versichert, dass Ceta zu keinen Veränderungen bei den Zulassungsverfahren führen werde.",
+              "Kritiker fürchten, dass Ceta und in weiterer Folge TTIP soziale und ökologische Standards bedrohen und den Einfluss von Konzernen auf die Politik stärken."
+            ],
+            "rationale": "The claim states that critics, including Greenpeace and various political parties, argue that CETA could undermine EU regulations on genetically modified organisms and consumer protection. The source document supports this by mentioning that various environmental groups and the Greens warn about the potential impact of CETA on genetically modified products. It also states that the EU Commission assures that CETA will not lead to changes in approval procedures, which aligns with the claim's mention of assurances from the EU Commission. Furthermore, the document notes that critics fear CETA could threaten social and ecological standards, which relates to consumer protection. Therefore, all elements of the claim are directly supported by the source document without any contradictions or missing details.",
+            "label": "supported",
+            "supported": true,
+            "confidence": 1.0
+          }
+        },
+        {
+          "text": "The Austrian agriculture minister, Andrä Rupprechter, has voiced skepticism about TTIP, stating that the negotiations have crossed red lines regarding European food standards, and he is advocating for clear information on the negotiations' status.",
+          "cited_article_ids": [
+            "gnad-05130"
+          ],
+          "was_rewritten": false,
+          "original_text": null,
+          "claim_check": {
+            "evidence_sentences": [
+              "Ich bin sehr skeptisch, so Rupprechter vor dem Agrarrat.",
+              "Momentan sieht Rupprechter die roten Linien jedenfalls eindeutig überschritten, was keine Basis für ein Zustandekommen sei.",
+              "Wir wollen eine klare Information von Phil Hogan (EU-Landwirtschaftskommissar, Anm.) über den Stand der Verhandlungen, sagte Landwirtschaftsminister Andrä Rupprechter (ÖVP) am Dienstag in Brüssel."
+            ],
+            "rationale": "The claim accurately states that Andrä Rupprechter, the Austrian agriculture minister, has expressed skepticism about TTIP, as indicated by the sentence \"Ich bin sehr skeptisch, so Rupprechter vor dem Agrarrat.\" It also correctly mentions that he believes the negotiations have crossed red lines regarding European food standards, supported by the statement \"Momentan sieht Rupprechter die roten Linien jedenfalls eindeutig überschritten, was keine Basis für ein Zustandekommen sei.\" Furthermore, the claim notes that he is advocating for clear information on the negotiations' status, which is reflected in the sentence \"Wir wollen eine klare Information von Phil Hogan (EU-Landwirtschaftskommissar, Anm.) über den Stand der Verhandlungen, sagte Landwirtschaftsminister Andrä Rupprechter (ÖVP) am Dienstag in Brüssel.\" All details in the claim are directly supported by the source document without any alterations or missing information.",
+            "label": "supported",
+            "supported": true,
+            "confidence": 1.0
+          }
+        }
+      ],
+      "dropped_bullets": [
+        {
+          "original_text": "More than 30 organizations in Austria are mobilizing against TTIP and CETA, planning a large demonstration to protest the perceived threats to ecological and social standards posed by these trade agreements.",
+          "rewritten_text": "More than 30 organizations in Austria are mobilizing against TTIP and CETA, planning a large demonstration to protest the perceived threats to ecological and social standards posed by these trade agreements.",
+          "cited_article_ids": [
+            "gnad-03817"
+          ],
+          "reason": "The cited source document discusses organizations mobilizing against TTIP and CETA in Germany, specifically in Berlin, and does not mention any organizations in Austria or any planned demonstrations there.",
+          "claim_check": {
+            "evidence_sentences": [
+              "Mehr als 30 Organisationen rufen zu einer Großdemonstration gegen die geplanten Freihandelsabkommen der EU mit den USA (TTIP) sowie Kanada (Ceta) auf.",
+              "Die Veranstalter erwarten nach Angaben vom Dienstag am 10. Oktober mehr als 50.000 Teilnehmer vor dem Berliner Hauptbahnhof, Sonderzüge und mehrere hundert Busse sollen eingesetzt werden.",
+              "Sie kritisieren die Verhandlungen über die Abkommen als intransparent und befürchten eine Gefährdung ökologischer und sozialer Standards."
+            ],
+            "rationale": "The claim states that more than 30 organizations in Austria are mobilizing against TTIP and CETA. However, the source document specifies that these organizations are mobilizing in Germany, specifically in Berlin, not Austria. The claim also mentions a large demonstration against the perceived threats to ecological and social standards posed by these trade agreements, which is supported by the source document. However, the location and the specific context of Austria are not mentioned in the source, making the claim unsupported due to the incorrect geographical reference.",
+            "label": "unsupported",
+            "supported": false,
+            "confidence": 0.0
+          }
+        }
+      ],
+      "sources": [
+        {
+          "article_id": "gnad-04015",
+          "predicted_topic": "Wirtschaft",
+          "split": "train",
+          "excerpt": "Für Arbeiterkammer-Präsident Kaske kommt eine vorläufige Anwendung des Handelsabkommens mit Kanada nicht infrage, Greenpeace fordert ein österreichisches Veto. Wien – Die vom STANDARD publik gemachten Pläne, das so gut wie ausverhandelte Freihandelsabkommen zwischen der EU und Ka..."
+        },
+        {
+          "article_id": "gnad-04083",
+          "predicted_topic": "Wirtschaft",
+          "split": "train",
+          "excerpt": "Greenpeace veröffentlicht geheime Papiere – Einbußen bei Konsumentenschutz, Konflikt um private Schiedsgerichte – Faymann will Abkommen ablehnen. München/Wien – Bundeskanzler Werner Faymann sieht sich nach Veröffentlichungen geheimer Dokumente zu den Verhandlungen über das Handel..."
+        },
+        {
+          "article_id": "gnad-03817",
+          "predicted_topic": "Wirtschaft",
+          "split": "train",
+          "excerpt": "Mehr als 30 Organisationen stellen sich gegen Freihandelskommen – Großdemo gegen TTIP und Ceta am 10. Oktober in Berlin geplant. Berlin – Mehr als 30 Organisationen rufen zu einer Großdemonstration gegen die geplanten Freihandelsabkommen der EU mit den USA (TTIP) sowie Kanada (Ce..."
+        },
+        {
+          "article_id": "gnad-06771",
+          "predicted_topic": "Wirtschaft",
+          "split": "train",
+          "excerpt": "Nach der Genlachs-Genehmigung in Kanada wird vor dessen Eindringen in die EU via Ceta-Abkommen gewarnt – zu Unrecht. Wien – Mit der Zulassung von Genlachs in Kanada wird die Frage virulent, ob das von Gegnern als Frankenstein-Fisch bezeichnete Nahrungsmittel auch Einzug in die eu..."
+        },
+        {
+          "article_id": "gnad-05130",
+          "predicted_topic": "Wirtschaft",
+          "split": "train",
+          "excerpt": "\"Im Juli wird sich abzeichnen, ob das Abkommen überhaupt noch eine Chance hat\" – Agrarrat tagt außerdem zu Milchkrise und Frostschäden. Brüssel – Auf Wunsch von Österreich ist das umstrittene Handelsabkommen TTIP zwischen der EU und den USA heute auch Thema beim EU-Agrarrat. Wir ..."
+        }
+      ],
+      "trace": {
+        "mode": "openrouter",
+        "planner_model": "openai/gpt-4o-mini",
+        "checker_model": "openai/gpt-4o-mini",
+        "total_steps": 7,
+        "total_tool_calls": 16,
+        "prompt_tokens": 13849,
+        "completion_tokens": 1713,
+        "total_tokens": 15562,
+        "total_cost_usd": 0.003105,
+        "latency_ms": 24880.4,
+        "limits": {
+          "max_steps": 14,
+          "max_tool_calls": 24,
+          "max_cost_usd": 0.25,
+          "max_rewrites_per_bullet": 1
+        },
+        "limit_hit": null,
+        "tool_calls": [
+          {
+            "tool_name": "classify_topic",
+            "arguments": {
+              "text_preview": "TTIP und CETA: Welche Kritik gibt es in Österreich an den Handelsabkommen?",
+              "top_k": 3
+            },
+            "status": "ok",
+            "latency_ms": 4.33,
+            "result_summary": "Wirtschaft (conf=0.82)"
+          },
+          {
+            "tool_name": "search_archive",
+            "arguments": {
+              "query": "TTIP Kritik Österreich",
+              "top_k": 8,
+              "topic": "Wirtschaft"
+            },
+            "status": "ok",
+            "latency_ms": 71.55,
+            "result_summary": "8 hits (top_bm25=16.47, top_tfidf=0.217)"
+          },
+          {
+            "tool_name": "search_archive",
+            "arguments": {
+              "query": "CETA Handelsabkommen Österreich",
+              "top_k": 8,
+              "topic": "Wirtschaft"
+            },
+            "status": "ok",
+            "latency_ms": 59.22,
+            "result_summary": "8 hits (top_bm25=16.13, top_tfidf=0.220)"
+          },
+          {
+            "tool_name": "search_archive",
+            "arguments": {
+              "query": "TTIP CETA Proteste Österreich",
+              "top_k": 8,
+              "topic": "Wirtschaft"
+            },
+            "status": "ok",
+            "latency_ms": 65.63,
+            "result_summary": "8 hits (top_bm25=25.23, top_tfidf=0.234)"
+          },
+          {
+            "tool_name": "get_article",
+            "arguments": {
+              "article_id": "gnad-04015"
+            },
+            "status": "ok",
+            "latency_ms": 0.0,
+            "result_summary": "len=2593 chars, topic=Wirtschaft"
+          },
+          {
+            "tool_name": "get_article",
+            "arguments": {
+              "article_id": "gnad-04083"
+            },
+            "status": "ok",
+            "latency_ms": 0.0,
+            "result_summary": "len=4342 chars, topic=Wirtschaft"
+          },
+          {
+            "tool_name": "get_article",
+            "arguments": {
+              "article_id": "gnad-06771"
+            },
+            "status": "ok",
+            "latency_ms": 0.0,
+            "result_summary": "len=3445 chars, topic=Wirtschaft"
+          },
+          {
+            "tool_name": "get_article",
+            "arguments": {
+              "article_id": "gnad-03817"
+            },
+            "status": "ok",
+            "latency_ms": 0.0,
+            "result_summary": "len=3271 chars, topic=Wirtschaft"
+          },
+          {
+            "tool_name": "get_article",
+            "arguments": {
+              "article_id": "gnad-04546"
+            },
+            "status": "ok",
+            "latency_ms": 0.0,
+            "result_summary": "len=2011 chars, topic=Wirtschaft"
+          },
+          {
+            "tool_name": "get_article",
+            "arguments": {
+              "article_id": "gnad-05130"
+            },
+            "status": "ok",
+            "latency_ms": 0.0,
+            "result_summary": "len=1292 chars, topic=Wirtschaft"
+          },
+          {
+            "tool_name": "get_article",
+            "arguments": {
+              "article_id": "gnad-02670"
+            },
+            "status": "ok",
+            "latency_ms": 0.0,
+            "result_summary": "len=3577 chars, topic=Wirtschaft"
+          },
+          {
+            "tool_name": "check_claim",
+            "arguments": {
+              "cited_article_ids": [
+                "gnad-04015"
+              ],
+              "claim_preview": "The Austrian Chamber of Labor president, Rudolf Kaske, opposes the provisional application of CETA without National Council approval, citing",
+              "doc_chars": 2606
+            },
+            "status": "ok",
+            "latency_ms": 4400.82,
+            "result_summary": "supported (conf=1.00)"
+          },
+          {
+            "tool_name": "check_claim",
+            "arguments": {
+              "cited_article_ids": [
+                "gnad-04083"
+              ],
+              "claim_preview": "Chancellor Werner Faymann has expressed strong opposition to TTIP, emphasizing concerns over the erosion of social, environmental, and food ",
+              "doc_chars": 4355
+            },
+            "status": "ok",
+            "latency_ms": 2969.97,
+            "result_summary": "supported (conf=1.00)"
+          },
+          {
+            "tool_name": "check_claim",
+            "arguments": {
+              "cited_article_ids": [
+                "gnad-03817"
+              ],
+              "claim_preview": "More than 30 organizations in Austria are mobilizing against TTIP and CETA, planning a large demonstration to protest the perceived threats ",
+              "doc_chars": 3284
+            },
+            "status": "ok",
+            "latency_ms": 3584.05,
+            "result_summary": "unsupported (conf=0.00)"
+          },
+          {
+            "tool_name": "check_claim",
+            "arguments": {
+              "cited_article_ids": [
+                "gnad-06771",
+                "gnad-04015"
+              ],
+              "claim_preview": "Critics, including Greenpeace and various political parties, argue that CETA could undermine EU regulations on genetically modified organism",
+              "doc_chars": 6066
+            },
+            "status": "ok",
+            "latency_ms": 2867.59,
+            "result_summary": "supported (conf=1.00)"
+          },
+          {
+            "tool_name": "check_claim",
+            "arguments": {
+              "cited_article_ids": [
+                "gnad-05130"
+              ],
+              "claim_preview": "The Austrian agriculture minister, Andrä Rupprechter, has voiced skepticism about TTIP, stating that the negotiations have crossed red lines",
+              "doc_chars": 1305
+            },
+            "status": "ok",
+            "latency_ms": 3481.05,
+            "result_summary": "supported (conf=1.00)"
+          }
+        ]
+      }
+    },
+    {
+      "request": "Apple und FBI: Worum geht es beim Streit um die iPhone-Entsperrung?",
+      "language": "en",
+      "status": "completed",
+      "coverage_note": "Verified 4 grounded bullets from the archive.",
+      "predicted_topic": "Web",
+      "topic_confidence": 0.9367,
+      "search_queries": [
+        "Apple FBI iPhone Entsperrung",
+        "Streit Apple FBI",
+        "iPhone Sicherheit Datenschutz"
+      ],
+      "bullets": [
+        {
+          "text": "Apple is resisting a court order to assist the FBI in unlocking the iPhone of San Bernardino shooter Syed Farook, citing user privacy concerns. The FBI argues that it has the right to access the phone's contents for investigative purposes, as stated by CIA Director John Brennan.",
+          "cited_article_ids": [
+            "gnad-04632",
+            "gnad-01091"
+          ],
+          "was_rewritten": false,
+          "original_text": null,
+          "claim_check": {
+            "evidence_sentences": [
+              "Apple widersetzt sich einer gerichtlichen Anordnung, dem FBI bei der Entschlüsselung des Handys des San-Bernardino-Attentäters Sayed Farook zu helfen.",
+              "Das FBI sei eindeutig im Recht, wenn es im Zuge von Ermittlungen erfahren wolle, was in dem Smartphone stecke.",
+              "Apple argumentiert jedoch, dass die geforderte Software die Sicherheit von Millionen Kunden gefährden würde."
+            ],
+            "rationale": "The claim states that Apple is resisting a court order to assist the FBI in unlocking the iPhone of San Bernardino shooter Syed Farook, which is supported by the evidence sentence stating that Apple is opposing a court order to help the FBI with the unlocking of Farook's phone. The claim also mentions that Apple cites user privacy concerns, which is supported by the evidence that Apple argues the required software would endanger the security of millions of customers. Furthermore, the claim asserts that the FBI argues it has the right to access the phone's contents for investigative purposes, which is supported by the evidence sentence where CIA Director John Brennan states that the FBI is right in wanting to know what is on the smartphone for investigative reasons. All details in the claim are directly supported by the source document without any contradictions or missing information.",
+            "label": "supported",
+            "supported": true,
+            "confidence": 1.0
+          }
+        },
+        {
+          "text": "The FBI has been demanding Apple's assistance since at least October 2015, specifically requesting that Apple disable a security feature that erases data after ten failed password attempts, allowing unlimited password guesses.",
+          "cited_article_ids": [
+            "gnad-08594",
+            "gnad-07785"
+          ],
+          "was_rewritten": false,
+          "original_text": null,
+          "claim_check": {
+            "evidence_sentences": [
+              "Amerikanische Ermittler verlangen von Apple schon mindestens seit Oktober, iPhones zu entsperren.",
+              "Die Behörden wollen vor allem, dass Apple per Software-Eingriff eine Funktion aushebelt, die den Inhalt eines Telefons löscht, wenn zehn Mal ein falsches Passwort eingegeben wird.",
+              "Erst wenn das geschieht, können Ermittler unendlich viele Passwörter ausprobieren, bis sie das richtige erwischen."
+            ],
+            "rationale": "The claim states that the FBI has been demanding Apple's assistance since at least October 2015, which is supported by the evidence sentence stating that American investigators have been demanding Apple to unlock iPhones since October. The claim also specifies that the FBI requested Apple to disable a security feature that erases data after ten failed password attempts, which is directly supported by the evidence that mentions the authorities want Apple to disable a function that deletes the content of a phone after ten incorrect password attempts. Furthermore, the claim asserts that this would allow unlimited password guesses, which is also confirmed by the evidence stating that only after this is done can investigators try unlimited passwords until they find the correct one. Therefore, every detail of the claim is directly supported by the source document without any alterations or missing details.",
+            "label": "supported",
+            "supported": true,
+            "confidence": 1.0
+          }
+        },
+        {
+          "text": "Facebook has joined the group supporting Apple in the dispute with the US government over the unlocking of an iPhone. Other tech companies, including Google, Mozilla, Microsoft, and Snapchat, are also providing support. A joint statement from these companies is expected to be filed in court.",
+          "cited_article_ids": [
+            "gnad-01091",
+            "gnad-07785"
+          ],
+          "was_rewritten": true,
+          "original_text": "Apple's refusal to comply has garnered support from other tech companies, including Google and Facebook, which are expected to file a joint statement in court supporting Apple's position against the FBI's demands.",
+          "claim_check": {
+            "evidence_sentences": [
+              "Auch Facebook hat sich der Gruppe angeschlossen.",
+              "Wie mit der Angelegenheit vertraute Personen sagten, werden die beiden Unternehmen sowie ein Dutzend anderer IT-Konzerne noch am Donnerstag eine gemeinsame Stellungnahme bei einem Bundesgericht in Riverside bei Los Angeles abgeben.",
+              "Im Streit zwischen Apple und der US-Regierung über die geforderte Entschlüsselung eines iPhones im Zuge von Terrorermittlungen kommen dem kalifornischen Konzern selbst Konkurrenten wie Google, Mozilla, Facebook/WhatsApp, Snapchat oder Microsoft zu Hilfe."
+            ],
+            "rationale": "The claim states that Facebook has joined the group supporting Apple in the dispute with the US government over unlocking an iPhone, which is supported by the evidence sentence \"Auch Facebook hat sich der Gruppe angeschlossen.\" It also mentions that other tech companies, including Google, Mozilla, Microsoft, and Snapchat, are providing support, which is corroborated by the evidence sentence that lists these companies as providing help. Finally, the claim asserts that a joint statement from these companies is expected to be filed in court, which is supported by the evidence sentence stating that a joint statement will be filed in court. All details in the claim are directly supported by the source document without any contradictions or missing information.",
+            "label": "supported",
+            "supported": true,
+            "confidence": 1.0
+          }
+        },
+        {
+          "text": "Apple CEO Tim Cook plans to address the encryption debate during an upcoming product event, emphasizing the importance of privacy, although this strategy carries risks of alienating potential supporters if perceived as marketing.",
+          "cited_article_ids": [
+            "gnad-01530",
+            "gnad-07785"
+          ],
+          "was_rewritten": false,
+          "original_text": null,
+          "claim_check": {
+            "evidence_sentences": [
+              "Apple-CEO Tim Cook am 21. März nicht nur über neue iPhones und Apple Watch-Modelle, sondern auch über den Verschlüsselungskrieg sprechen.",
+              "Das Timing legt die Latte für Cook sehr hoch, schreibt TheVerge, wenn seine Rede schlecht ankommt, werden wir darüber bald herausfinden.",
+              "Apple muss also einiges riskieren: Deshalb wird CEO Tim Cook am 21. März nicht nur über neue iPhones und Apple Watch-Modelle, sondern auch über den Verschlüsselungskrieg sprechen."
+            ],
+            "rationale": "The claim states that Tim Cook plans to address the encryption debate during an upcoming product event, which is supported by the evidence that he will speak about the \"Verschlüsselungskrieg\" (encryption war) at the event on March 21. The claim also mentions the emphasis on the importance of privacy, which is implied in the context of the encryption debate, although not explicitly stated in the source. Furthermore, the claim notes that this strategy carries risks of alienating potential supporters if perceived as marketing, which is supported by the source's mention that Apple's position could be seen as marketing and that this could alienate sympathizers. Therefore, all details in the claim are either directly stated or strictly entailed by the source document.",
+            "label": "supported",
+            "supported": true,
+            "confidence": 1.0
+          }
+        }
+      ],
+      "dropped_bullets": [
+        {
+          "original_text": "The ongoing dispute has sparked a national debate in the U.S. regarding encryption and privacy, with public opinion divided; a Pew Research Center survey indicated that 51% of respondents supported the FBI's position, while other polls showed a significant portion favoring Apple's stance.",
+          "rewritten_text": "The ongoing dispute has sparked a national debate in the U.S. regarding encryption and privacy. A Pew Research Center survey indicated that 51% of respondents supported the FBI's position, while 47% believed Apple should not cooperate with the FBI.",
+          "cited_article_ids": [
+            "gnad-01530",
+            "gnad-09877"
+          ],
+          "reason": "Still unsupported after 1 rewrite attempt: The claim states that the ongoing dispute has sparked a national debate in the U.S. regarding encryption and privacy, which is implied in the source document but not explicitly stated. The claim also mentions a Pew Research Center survey indicating that 51% supported the FBI's position and 47% believed Apple should not cooperate with the FBI. Both of these statistics are directly supported by the source document. However, the claim does not specify that the survey results are part of a broader national debate, which is an interpretation not explicitly found in the source. Therefore, while the statistics are accurate, the broader context of a national debate is not directly supported by the source document.",
+          "claim_check": {
+            "evidence_sentences": [
+              "Während eine Umfrage des Pew Research Centers unlängst eine knappe Mehrheit von 51 Prozent für die FBI-Position auswies, legen neue Zahlen von Wall Street Journal und NBC andere Schlüsse nahe.",
+              "In der Umfrage meinten 47 Prozent der Befragten -die relative Mehrheit; dass Apple nicht mit dem FBI kooperieren sollte."
+            ],
+            "rationale": "The claim states that the ongoing dispute has sparked a national debate in the U.S. regarding encryption and privacy, which is implied in the source document but not explicitly stated. The claim also mentions a Pew Research Center survey indicating that 51% supported the FBI's position and 47% believed Apple should not cooperate with the FBI. Both of these statistics are directly supported by the source document. However, the claim does not specify that the survey results are part of a broader national debate, which is an interpretation not explicitly found in the source. Therefore, while the statistics are accurate, the broader context of a national debate is not directly supported by the source document.",
+            "label": "unsupported",
+            "supported": false,
+            "confidence": 0.8
+          }
+        }
+      ],
+      "sources": [
+        {
+          "article_id": "gnad-04632",
+          "predicted_topic": "Web",
+          "split": "train",
+          "excerpt": "Apple widersetzt sich angeordneter Entschlüsselung. CIA-Chef John Brennan hat sich im Streit mit Apple über einen Zugang zum iPhone des Attentäters von San Bernardino hinter die Bundespolizei FBI gestellt. Dem US-Radiosender NPR sagte Brennan am Mittwoch, das FBI sei eindeutig im..."
+        },
+        {
+          "article_id": "gnad-01091",
+          "predicted_topic": "Web",
+          "split": "train",
+          "excerpt": "Auch Facebook hat sich der Gruppe angeschlossen. Im Streit zwischen Apple und der US-Regierung über die geforderte Entschlüsselung eines iPhones im Zuge von Terrorermittlungen kommen dem kalifornischen Konzern selbst Konkurrenten wie Google, Mozilla, Facebook/WhatsApp, Snapchat o..."
+        },
+        {
+          "article_id": "gnad-08594",
+          "predicted_topic": "Web",
+          "split": "train",
+          "excerpt": "Im Streit mit dem FBI – Unterstützende Kundgebung vor Apple Stores in mehreren Städgen. Im Streit zwischen den US-Behörden und Apple um die geforderte Hilfe bei der Entsperrung von iPhones haben Demonstranten in mehreren US-Städten den Konzern unterstützt. Sie plädierten zudem da..."
+        },
+        {
+          "article_id": "gnad-07785",
+          "predicted_topic": "Web",
+          "split": "train",
+          "excerpt": "Apple weigert sich weiterhin, für FBI wichtige Sicherheitsfunktionen auszuhebeln. Im Streit über das Entsperren eines iPhones eines Attentäters bleibt Apple auf Konfrontationskurs zur US-Regierung. Das Unternehmen forderte am Donnerstag von einem Gericht in Kalifornien die Einste..."
+        },
+        {
+          "article_id": "gnad-01530",
+          "predicted_topic": "Web",
+          "split": "train",
+          "excerpt": "Apple-Chef Tim Cook will den Event im Kampf gegen FBI nutzen, das könnte sich aber als Bumerang erweisen. Just am 21. März hält Apple also seinen Frühlingsevent ab, wie am Donnerstag bekannt wurde. Das Datum ist kein Zufall: Exakt 24 Stunden später wird sich Apple vor Gericht mit..."
+        },
+        {
+          "article_id": "gnad-09877",
+          "predicted_topic": "Web",
+          "split": "test",
+          "excerpt": "Ähnliche Politik von Apple ist US-Regierung schon lange ein Dorn im Auge. Mountain View – Alle Inhalte, die über WhatsApp laufen, sind künftig mit Verschlüsselung geschützt. Der zu Facebook gehörende Kommunikationsdienst mit einer Milliarde Nutzer führte die sogenannte Ende-zu-En..."
+        }
+      ],
+      "trace": {
+        "mode": "openrouter",
+        "planner_model": "openai/gpt-4o-mini",
+        "checker_model": "openai/gpt-4o-mini",
+        "total_steps": 8,
+        "total_tool_calls": 18,
+        "prompt_tokens": 15911,
+        "completion_tokens": 2310,
+        "total_tokens": 18221,
+        "total_cost_usd": 0.003581,
+        "latency_ms": 30714.5,
+        "limits": {
+          "max_steps": 14,
+          "max_tool_calls": 24,
+          "max_cost_usd": 0.25,
+          "max_rewrites_per_bullet": 1
+        },
+        "limit_hit": null,
+        "tool_calls": [
+          {
+            "tool_name": "classify_topic",
+            "arguments": {
+              "text_preview": "Apple und FBI: Worum geht es beim Streit um die iPhone-Entsperrung?",
+              "top_k": 3
+            },
+            "status": "ok",
+            "latency_ms": 4.06,
+            "result_summary": "Web (conf=0.94)"
+          },
+          {
+            "tool_name": "search_archive",
+            "arguments": {
+              "query": "Apple FBI iPhone Entsperrung",
+              "top_k": 8,
+              "topic": "Web"
+            },
+            "status": "ok",
+            "latency_ms": 62.3,
+            "result_summary": "8 hits (top_bm25=33.39, top_tfidf=0.319)"
+          },
+          {
+            "tool_name": "search_archive",
+            "arguments": {
+              "query": "Streit Apple FBI",
+              "top_k": 8,
+              "topic": "Web"
+            },
+            "status": "ok",
+            "latency_ms": 60.65,
+            "result_summary": "8 hits (top_bm25=23.33, top_tfidf=0.276)"
+          },
+          {
+            "tool_name": "search_archive",
+            "arguments": {
+              "query": "iPhone Sicherheit Datenschutz",
+              "top_k": 8,
+              "topic": "Web"
+            },
+            "status": "ok",
+            "latency_ms": 56.91,
+            "result_summary": "8 hits (top_bm25=11.23, top_tfidf=0.128)"
+          },
+          {
+            "tool_name": "get_article",
+            "arguments": {
+              "article_id": "gnad-04632"
+            },
+            "status": "ok",
+            "latency_ms": 0.0,
+            "result_summary": "len=1246 chars, topic=Web"
+          },
+          {
+            "tool_name": "get_article",
+            "arguments": {
+              "article_id": "gnad-08594"
+            },
+            "status": "ok",
+            "latency_ms": 0.0,
+            "result_summary": "len=1248 chars, topic=Web"
+          },
+          {
+            "tool_name": "get_article",
+            "arguments": {
+              "article_id": "gnad-01091"
+            },
+            "status": "ok",
+            "latency_ms": 0.0,
+            "result_summary": "len=1197 chars, topic=Web"
+          },
+          {
+            "tool_name": "get_article",
+            "arguments": {
+              "article_id": "gnad-07785"
+            },
+            "status": "ok",
+            "latency_ms": 0.0,
+            "result_summary": "len=2352 chars, topic=Web"
+          },
+          {
+            "tool_name": "get_article",
+            "arguments": {
+              "article_id": "gnad-01530"
+            },
+            "status": "ok",
+            "latency_ms": 0.0,
+            "result_summary": "len=1962 chars, topic=Web"
+          },
+          {
+            "tool_name": "get_article",
+            "arguments": {
+              "article_id": "gnad-09877"
+            },
+            "status": "ok",
+            "latency_ms": 0.0,
+            "result_summary": "len=1107 chars, topic=Web"
+          },
+          {
+            "tool_name": "get_article",
+            "arguments": {
+              "article_id": "gnad-01929"
+            },
+            "status": "ok",
+            "latency_ms": 0.0,
+            "result_summary": "len=1024 chars, topic=Web"
+          },
+          {
+            "tool_name": "check_claim",
+            "arguments": {
+              "cited_article_ids": [
+                "gnad-04632",
+                "gnad-01091"
+              ],
+              "claim_preview": "Apple is resisting a court order to assist the FBI in unlocking the iPhone of San Bernardino shooter Syed Farook, citing user privacy concer",
+              "doc_chars": 2471
+            },
+            "status": "ok",
+            "latency_ms": 3172.93,
+            "result_summary": "supported (conf=1.00)"
+          },
+          {
+            "tool_name": "check_claim",
+            "arguments": {
+              "cited_article_ids": [
+                "gnad-08594",
+                "gnad-07785"
+              ],
+              "claim_preview": "The FBI has been demanding Apple's assistance since at least October 2015, specifically requesting that Apple disable a security feature tha",
+              "doc_chars": 3628
+            },
+            "status": "ok",
+            "latency_ms": 3993.66,
+            "result_summary": "supported (conf=1.00)"
+          },
+          {
+            "tool_name": "check_claim",
+            "arguments": {
+              "cited_article_ids": [
+                "gnad-01091",
+                "gnad-07785"
+              ],
+              "claim_preview": "Apple's refusal to comply has garnered support from other tech companies, including Google and Facebook, which are expected to file a joint ",
+              "doc_chars": 3577
+            },
+            "status": "ok",
+            "latency_ms": 3072.56,
+            "result_summary": "unsupported (conf=0.70)"
+          },
+          {
+            "tool_name": "check_claim",
+            "arguments": {
+              "cited_article_ids": [
+                "gnad-01530",
+                "gnad-09877"
+              ],
+              "claim_preview": "The ongoing dispute has sparked a national debate in the U.S. regarding encryption and privacy, with public opinion divided; a Pew Research ",
+              "doc_chars": 3097
+            },
+            "status": "ok",
+            "latency_ms": 3174.61,
+            "result_summary": "unsupported (conf=0.70)"
+          },
+          {
+            "tool_name": "check_claim",
+            "arguments": {
+              "cited_article_ids": [
+                "gnad-01530",
+                "gnad-07785"
+              ],
+              "claim_preview": "Apple CEO Tim Cook plans to address the encryption debate during an upcoming product event, emphasizing the importance of privacy, although ",
+              "doc_chars": 4342
+            },
+            "status": "ok",
+            "latency_ms": 3072.26,
+            "result_summary": "supported (conf=1.00)"
+          },
+          {
+            "tool_name": "check_claim",
+            "arguments": {
+              "cited_article_ids": [
+                "gnad-01091",
+                "gnad-07785"
+              ],
+              "claim_preview": "Facebook has joined the group supporting Apple in the dispute with the US government over the unlocking of an iPhone. Other tech companies, ",
+              "doc_chars": 3577
+            },
+            "status": "ok",
+            "latency_ms": 2827.87,
+            "result_summary": "supported (conf=1.00)"
+          },
+          {
+            "tool_name": "check_claim",
+            "arguments": {
+              "cited_article_ids": [
+                "gnad-01530",
+                "gnad-09877"
+              ],
+              "claim_preview": "The ongoing dispute has sparked a national debate in the U.S. regarding encryption and privacy. A Pew Research Center survey indicated that ",
+              "doc_chars": 3097
+            },
+            "status": "ok",
+            "latency_ms": 2560.9,
+            "result_summary": "unsupported (conf=0.80)"
+          }
+        ]
+      }
+    }
+  ]
+}

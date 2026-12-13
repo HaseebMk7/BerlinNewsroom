@@ -1,0 +1,182 @@
+{
+  "dataset": "community-datasets/gnad10",
+  "n_train": 9245,
+  "n_test": 1028,
+  "n_classes": 9,
+  "label_names": [
+    "Web",
+    "Panorama",
+    "International",
+    "Wirtschaft",
+    "Sport",
+    "Inland",
+    "Etat",
+    "Wissenschaft",
+    "Kultur"
+  ],
+  "bootstrap_resamples": 2000,
+  "seed": 42,
+  "evaluation_note": "All hyperparameter tuning (LinearSVC C) was performed strictly via 3-fold stratified cross-validation on the train split. The test split was evaluated once.",
+  "baseline": {
+    "description": "Word unigram TF-IDF (max_features=30k) + LogisticRegression",
+    "n_test": 1028,
+    "macro_f1": {
+      "estimate": 0.8568,
+      "ci_95_low": 0.8316,
+      "ci_95_high": 0.8795
+    },
+    "accuracy": {
+      "estimate": 0.856,
+      "ci_95_low": 0.8327,
+      "ci_95_high": 0.8784
+    },
+    "per_class": {
+      "Web": {
+        "precision": 0.8693,
+        "recall": 0.9107,
+        "f1": 0.8895,
+        "support": 168
+      },
+      "Panorama": {
+        "precision": 0.7282,
+        "recall": 0.8452,
+        "f1": 0.7824,
+        "support": 168
+      },
+      "International": {
+        "precision": 0.8857,
+        "recall": 0.8212,
+        "f1": 0.8522,
+        "support": 151
+      },
+      "Wirtschaft": {
+        "precision": 0.8065,
+        "recall": 0.8865,
+        "f1": 0.8446,
+        "support": 141
+      },
+      "Sport": {
+        "precision": 0.9913,
+        "recall": 0.95,
+        "f1": 0.9702,
+        "support": 120
+      },
+      "Inland": {
+        "precision": 0.85,
+        "recall": 0.8333,
+        "f1": 0.8416,
+        "support": 102
+      },
+      "Etat": {
+        "precision": 0.9773,
+        "recall": 0.6418,
+        "f1": 0.7748,
+        "support": 67
+      },
+      "Wissenschaft": {
+        "precision": 0.9091,
+        "recall": 0.8772,
+        "f1": 0.8929,
+        "support": 57
+      },
+      "Kultur": {
+        "precision": 0.9167,
+        "recall": 0.8148,
+        "f1": 0.8627,
+        "support": 54
+      }
+    },
+    "train_seconds": 15.22
+  },
+  "improved": {
+    "description": "Word (1,2) + char_wb (3,4) sublinear TF-IDF + class-balanced LinearSVC with 3-fold sigmoid probability calibration",
+    "n_test": 1028,
+    "macro_f1": {
+      "estimate": 0.895,
+      "ci_95_low": 0.8744,
+      "ci_95_high": 0.9138
+    },
+    "accuracy": {
+      "estimate": 0.894,
+      "ci_95_low": 0.8745,
+      "ci_95_high": 0.9125
+    },
+    "per_class": {
+      "Web": {
+        "precision": 0.9176,
+        "recall": 0.9286,
+        "f1": 0.9231,
+        "support": 168
+      },
+      "Panorama": {
+        "precision": 0.8286,
+        "recall": 0.8631,
+        "f1": 0.8455,
+        "support": 168
+      },
+      "International": {
+        "precision": 0.9071,
+        "recall": 0.8411,
+        "f1": 0.8729,
+        "support": 151
+      },
+      "Wirtschaft": {
+        "precision": 0.8514,
+        "recall": 0.8936,
+        "f1": 0.872,
+        "support": 141
+      },
+      "Sport": {
+        "precision": 0.9917,
+        "recall": 0.9917,
+        "f1": 0.9917,
+        "support": 120
+      },
+      "Inland": {
+        "precision": 0.898,
+        "recall": 0.8627,
+        "f1": 0.88,
+        "support": 102
+      },
+      "Etat": {
+        "precision": 0.9333,
+        "recall": 0.8358,
+        "f1": 0.8819,
+        "support": 67
+      },
+      "Wissenschaft": {
+        "precision": 0.9,
+        "recall": 0.9474,
+        "f1": 0.9231,
+        "support": 57
+      },
+      "Kultur": {
+        "precision": 0.8421,
+        "recall": 0.8889,
+        "f1": 0.8649,
+        "support": 54
+      }
+    },
+    "train_seconds": 102.86,
+    "selected_c_via_train_3fold_cv": 1.5,
+    "train_3fold_cv_macro_f1_by_c": {
+      "0.3": 0.8633,
+      "0.7": 0.8637,
+      "1.5": 0.8649
+    }
+  },
+  "paired_bootstrap_improved_minus_baseline": {
+    "macro_f1_gain": {
+      "delta": 0.0382,
+      "ci_95_low": 0.019,
+      "ci_95_high": 0.0571,
+      "p_value_one_sided": 0.0
+    },
+    "accuracy_gain": {
+      "delta": 0.0379,
+      "ci_95_low": 0.0204,
+      "ci_95_high": 0.0545,
+      "p_value_one_sided": 0.0
+    }
+  }
+}

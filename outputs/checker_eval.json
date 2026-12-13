@@ -1,0 +1,1655 @@
+{
+  "dataset": "lytang/LLM-AggreFact (subset=AggreFact-CNN, split=test)",
+  "sampling": "cnn.shuffle(seed=42).select(range(100))",
+  "mode": "openrouter",
+  "checker_model": "openai/gpt-4o-mini",
+  "metric_rationale": "In a newsroom, letting an unsupported claim reach publication (false positive on 'supported') is far costlier than flagging a valid claim for an editor to review. Because AggreFact-CNN is class-imbalanced (~85-90% supported), raw accuracy hides missed hallucinations. We therefore prioritize Unsupported Recall (TNR / hallucination catch rate), Balanced Accuracy, Unsupported F1, and Supported Precision.",
+  "baselines": {
+    "majority_always_supported": {
+      "n_samples": 100,
+      "n_supported_true": 92,
+      "n_unsupported_true": 8,
+      "balanced_accuracy": 0.5,
+      "macro_f1": 0.4792,
+      "accuracy": 0.92,
+      "unsupported_recall_tnr": 0.0,
+      "unsupported_precision": 0.0,
+      "unsupported_f1": 0.0,
+      "supported_precision": 0.92,
+      "supported_recall_tpr": 1.0,
+      "supported_f1": 0.9583,
+      "hallucination_leak_rate_fpr": 1.0,
+      "confusion_matrix": {
+        "tp_supported_correct": 92,
+        "tn_unsupported_caught": 0,
+        "fp_unsupported_leaked": 8,
+        "fn_supported_false_alarm": 0
+      }
+    },
+    "lexical_overlap_0.65": {
+      "n_samples": 100,
+      "n_supported_true": 92,
+      "n_unsupported_true": 8,
+      "balanced_accuracy": 0.5,
+      "macro_f1": 0.4792,
+      "accuracy": 0.92,
+      "unsupported_recall_tnr": 0.0,
+      "unsupported_precision": 0.0,
+      "unsupported_f1": 0.0,
+      "supported_precision": 0.92,
+      "supported_recall_tpr": 1.0,
+      "supported_f1": 0.9583,
+      "hallucination_leak_rate_fpr": 1.0,
+      "confusion_matrix": {
+        "tp_supported_correct": 92,
+        "tn_unsupported_caught": 0,
+        "fp_unsupported_leaked": 8,
+        "fn_supported_false_alarm": 0
+      }
+    }
+  },
+  "check_claim": {
+    "n_samples": 100,
+    "n_supported_true": 92,
+    "n_unsupported_true": 8,
+    "balanced_accuracy": 0.8016,
+    "macro_f1": 0.8198,
+    "accuracy": 0.95,
+    "unsupported_recall_tnr": 0.625,
+    "unsupported_precision": 0.7143,
+    "unsupported_f1": 0.6667,
+    "supported_precision": 0.9677,
+    "supported_recall_tpr": 0.9783,
+    "supported_f1": 0.973,
+    "hallucination_leak_rate_fpr": 0.375,
+    "confusion_matrix": {
+      "tp_supported_correct": 90,
+      "tn_unsupported_caught": 5,
+      "fp_unsupported_leaked": 3,
+      "fn_supported_false_alarm": 2
+    }
+  },
+  "efficiency": {
+    "prompt_tokens": 133569,
+    "completion_tokens": 24356,
+    "total_tokens": 157925,
+    "total_cost_usd": 0.034563,
+    "avg_cost_per_claim_usd": 0.000346,
+    "mean_latency_ms": 2953.3,
+    "p50_latency_ms": 2867.1
+  },
+  "error_examples": {
+    "false_positives_leaked_unsupported": [
+      {
+        "index": 4,
+        "true_label": 0,
+        "pred_label": 1,
+        "correct": false,
+        "confidence": 1.0,
+        "claim": "photographer hiroshi ueda claims he invented the selfie stick in the 1980s . he came up with the idea after struggling to get pictures of himself and his wife together while they were in europe . the ` extender stick ' was designed for use with new compact cameras that were being developed at the time . modern versions of the extender stick allow a smartphone to be held aloft and use a remote trigger to take the photograph or video .",
+        "rationale": "The claim states that photographer Hiroshi Ueda invented the selfie stick in the 1980s, which is directly supported by the source document. It also mentions that he came up with the idea after struggling to take pictures with his wife in Europe, which is also confirmed in the source. The claim that the 'extender stick' was designed for use with new compact cameras is supported as well. Finally, the assertion that modern versions of the extender stick allow a smartphone to be held aloft and use a remote trigger is explicitly stated in the source document. Therefore, all details in the claim are directly supported by the source document without any contradictions or missing information.",
+        "evidence_sentences": [
+          "Hiroshi Ueda, a photographer who worked as an engineer for camera company Minolta, claims that he first invented the selfie stick in the 1980s.",
+          "He said he came up with the idea after struggling to get pictures of himself and his wife together while they were in Europe.",
+          "The 'extender stick', as he called it, was designed for use with new compact cameras that were being developed at the time."
+        ],
+        "latency_ms": 3071.0
+      },
+      {
+        "index": 26,
+        "true_label": 0,
+        "pred_label": 1,
+        "correct": false,
+        "confidence": 1.0,
+        "claim": "michael owen has claimed newcastle would be relegated if there were 10 games left to play instead of just five . the magpies are seven points off the premier league relegation zone . john carver has hit back at the former newcastle captain 's comments . newcastle fans will protest against owner mike ashley on saturday .",
+        "rationale": "The claim states that Michael Owen has claimed Newcastle would be relegated if there were 10 games left instead of five, which is directly supported by the source. It also states that Newcastle are seven points off the Premier League relegation zone, which is confirmed in the source. Furthermore, it mentions that John Carver has hit back at Owen's comments, which is also supported. Lastly, the claim that Newcastle fans will protest against owner Mike Ashley on Saturday is directly stated in the source. All details in the claim are present and accurately reflected in the source document without any contradictions or missing information.",
+        "evidence_sentences": [
+          "The pundit has claimed his old club would be relegated if there were 10 games left to play instead of just five.",
+          "Newcastle are seven points off the relegation zone.",
+          "John Carver has hit back at former Newcastle captain Michael Owen after he said they would lose every remaining match this season."
+        ],
+        "latency_ms": 2764.3
+      },
+      {
+        "index": 36,
+        "true_label": 0,
+        "pred_label": 1,
+        "correct": false,
+        "confidence": 1.0,
+        "claim": "James Morrison headed West Brom ahead after just two minutes at Selhurst Park. West Brom midfielder Craig Gardner scored a fine long range effort in the second half. Tony Pulis returned to his former club for the first time since leaving two days before the start of the season. Pulis won the Premier League LMA Manager of the Year award last season.",
+        "rationale": "The claim states that James Morrison headed West Brom ahead after just two minutes at Selhurst Park, which is supported by the source document. It also claims that Craig Gardner scored a fine long range effort in the second half, which is also supported. The claim that Tony Pulis returned to his former club for the first time since leaving two days before the start of the season is accurate as the source confirms his departure timing. Lastly, the claim that Pulis won the Premier League LMA Manager of the Year award last season is directly supported by the source. All details in the claim are present and accurately reflected in the source document without any contradictions or missing information.",
+        "evidence_sentences": [
+          "Before two minutes on the clock, James Morrison (right) headed West Brom ahead following a corner from team-mate Chris Brunt.",
+          "Craig Gardner scored a fine long range effort at Selhurst Park (above).",
+          "...who was roundly applauded as he came out from the tunnel in the corner of a ground where the seats are close to the pitch and the crowd can be unforgiving. A few boos broke the surface, but they were drowned out by waves of the respect he deserved for saving them from relegation last season, during his 10-month tenure, when he won the Premier League LMA Manager of the Year award."
+        ],
+        "latency_ms": 3174.5
+      }
+    ],
+    "false_negatives_false_alarms": [
+      {
+        "index": 15,
+        "true_label": 1,
+        "pred_label": 0,
+        "correct": false,
+        "confidence": 0.8,
+        "claim": "Three vehicles collided on the Brisbane Valley Highway , 2 km south of Fernvale , on Wednesday afternoon . A 40-year-old man with chest and shoulder injuries was the first patient flown out by rescue helicopter . Six others - including an infant and two young girls - have been taken to Ipswich Hospital with minor injuries or for further assessment .",
+        "rationale": "The first sentence of the claim matches exactly with the source document, confirming the details of the collision. The second sentence of the claim states that a 40-year-old man was the first patient flown out, but the source document specifies that he was one of the first patients along with a five-year-old boy, which adds a detail not included in the claim. The third sentence of the claim is also supported by the source document, which states that six others, including an infant and two young girls, were taken to Ipswich Hospital with minor injuries or for further assessment. Therefore, while most of the claim is supported, the omission of the five-year-old boy in the second sentence leads to a conclusion of unsupported due to the lack of completeness in the details provided.",
+        "evidence_sentences": [
+          "Three vehicles collided on the Brisbane Valley Highway, 2km south of Fernvale, on Wednesday afternoon.",
+          "A 40-year-old man with chest and shoulder injuries and a five-year-old boy with chest pain were the first patients flown out by rescue helicopter.",
+          "Six others - including an infant and two young girls - have been taken to Ipswich Hospital with minor injuries or for further assessment."
+        ],
+        "latency_ms": 2866.8
+      },
+      {
+        "index": 41,
+        "true_label": 1,
+        "pred_label": 0,
+        "correct": false,
+        "confidence": 0.8,
+        "claim": "Serena Williams beat Sabine Lisicki 7 - 6, 1 - 6, 6 - 3 at the Miami Open. The world No 1 recorded her 700th career victory on Wednesday. Williams will face Romania's Simona Halep for a place in the final.",
+        "rationale": "The claim states that Serena Williams beat Sabine Lisicki with the score of 7 - 6, 1 - 6, 6 - 3 at the Miami Open. This is supported by the source, which confirms she won against Lisicki in three sets, although it does not explicitly state the score. The claim also states that Williams recorded her 700th career victory on Wednesday, which is supported by the source. Lastly, the claim mentions that Williams will face Romania's Simona Halep for a place in the final, which is also confirmed in the source. However, the exact score of the match is not provided in the source, making that part of the claim unsupported. Therefore, the claim is partially supported but ultimately unsupported due to the missing score detail.",
+        "evidence_sentences": [
+          "Williams beat Sabine Lisicki in three sets on Wednesday to progress to the semi-finals of the Miami Open.",
+          "Serena Williams became the latest recipient of a giant celebration present after she clocked her 700th career victory.",
+          "Williams will face Romania's Simona Halep for a place in the final after the third-seed beat Sloane Stephens 6-1, 7-5."
+        ],
+        "latency_ms": 2750.7
+      }
+    ]
+  },
+  "predictions": [
+    {
+      "index": 0,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "Princess Beatrice is in Florence for Condé Nast International Luxury Conference. Has spent the past 24 hours partying with fashion's biggest names.",
+      "rationale": "The claim states that Princess Beatrice is in Florence for the Condé Nast International Luxury Conference, which is supported by the source document that confirms her arrival in Florence for this specific conference. Additionally, the claim mentions that she has spent the past 24 hours partying with fashion's biggest names, which is also directly supported by the source document. Therefore, every detail of the claim is explicitly stated in the source document without any contradictions or missing information.",
+      "evidence_sentences": [
+        "The royal arrived in Florence yesterday for a fashion conference and has spent much of the past 24 hours partying with fashion's biggest names.",
+        "Today, a businesslike Beatrice was all ears as she listened to the speakers at the Condé Nast International Luxury Conference.",
+        "The glamorous gathering in Florence is just the latest in a series of glitzy jaunts for the jet-setting royal, who has faced criticism in recent weeks over the amount of time she spends abroad."
+      ],
+      "latency_ms": 3325.6
+    },
+    {
+      "index": 1,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "serge gnabry has not played for arsenal since march 2014 . the 19-year-old suffered a serious knee injury against bayern munich . gnabry played 90 minutes for arsenal under 21s against reading . the midfielder says he is feeling 'better and better' all the time .",
+      "rationale": "The claim states that Serge Gnabry has not played for Arsenal since March 2014, which is supported by the source document that confirms he has not featured since the Champions League match against Bayern Munich in March 2014. The claim also mentions that he suffered a serious knee injury against Bayern Munich, which is supported as the document states he has not played due to a serious knee injury. The claim includes that Gnabry played 90 minutes for Arsenal Under 21s against Reading, which is directly supported by the source. Lastly, the claim states that Gnabry says he is feeling 'better and better' all the time, which is also supported by a direct quote from him in the source. All details in the claim are directly supported by the source document without any contradictions or missing information.",
+      "evidence_sentences": [
+        "Gnabry has not featured since the Champions League last-16 second leg against Bayern Munich in March 2014, although he is at last closing in on a return.",
+        "The 19-year-old has not featured for the first team since March last year after suffering serious knee injury.",
+        "Serge Gnabry played 90 minutes for Arsenal Under 21s against Reading on Monday."
+      ],
+      "latency_ms": 3146.3
+    },
+    {
+      "index": 2,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "Ceahlaul Piatra Neamt sacked Ze Maria for the second time in a week . Ze Maria was fired on Wednesday after a poor run , only to be reinstated the next day after owner Angelo Massone decided to ` give the coaching staff another chance ' The 41-year-old former Inter Milan and Parma right back was capped 25 times by Brazil .",
+      "rationale": "The claim states that Ceahlaul Piatra Neamt sacked Ze Maria for the second time in a week, which is directly supported by the source. It also mentions that Ze Maria was fired on Wednesday after a poor run and reinstated the next day, which is also confirmed in the source. The claim includes the detail that the 41-year-old former Inter Milan and Parma right back was capped 25 times by Brazil, which is explicitly stated in the source. All details in the claim are present and accurately reflected in the source document without any alterations or omissions.",
+      "evidence_sentences": [
+        "Relegation-threatened Romanian club Ceahlaul Piatra Neamt have sacked Brazilian coach Ze Maria for the second time in a week.",
+        "Former Brazil defender Ze Maria was fired on Wednesday after a poor run, only to be reinstated the next day after flamboyant owner Angelo Massone decided to 'give the coaching staff another chance.'",
+        "Ze Maria represented Brazil on 25 occasions during an international career spanning five years."
+      ],
+      "latency_ms": 2556.8
+    },
+    {
+      "index": 3,
+      "true_label": 0,
+      "pred_label": 0,
+      "correct": true,
+      "confidence": 0.7,
+      "claim": "Tuesday, April 14, is Equal Pay Day; women earn 77 cents for every dollar men earn. Julian Zelizer: Hillary Clinton should announce she would take a 23% pay cut if elected president. He says it's a political stunt, but it would send a powerful message about the gender wage gap. Zelizer says such stunts are part of politics, but they can also serve a noble purpose.",
+      "rationale": "The claim states that Tuesday, April 14, is Equal Pay Day, which is directly supported by the source document. It also claims that women earn 77 cents for every dollar men earn, which is also directly stated in the source. However, the claim attributes the suggestion that Hillary Clinton should take a 23% pay cut to Julian Zelizer, but the source document does not mention Zelizer or attribute this suggestion to him. The source discusses the idea of Clinton taking a pay cut as a political stunt but does not explicitly state that Zelizer is the one making this suggestion. Therefore, this part of the claim is unsupported. Additionally, while the source mentions that such stunts can serve a noble purpose, it does not directly quote or attribute this idea to Zelizer, which further complicates the claim's accuracy.",
+      "evidence_sentences": [
+        "Tuesday, April 14, is Equal Pay Day.",
+        "Today in America, women earn on average 77 cents for every dollar men earn.",
+        "I'm recommending a political stunt."
+      ],
+      "latency_ms": 2378.8
+    },
+    {
+      "index": 4,
+      "true_label": 0,
+      "pred_label": 1,
+      "correct": false,
+      "confidence": 1.0,
+      "claim": "photographer hiroshi ueda claims he invented the selfie stick in the 1980s . he came up with the idea after struggling to get pictures of himself and his wife together while they were in europe . the ` extender stick ' was designed for use with new compact cameras that were being developed at the time . modern versions of the extender stick allow a smartphone to be held aloft and use a remote trigger to take the photograph or video .",
+      "rationale": "The claim states that photographer Hiroshi Ueda invented the selfie stick in the 1980s, which is directly supported by the source document. It also mentions that he came up with the idea after struggling to take pictures with his wife in Europe, which is also confirmed in the source. The claim that the 'extender stick' was designed for use with new compact cameras is supported as well. Finally, the assertion that modern versions of the extender stick allow a smartphone to be held aloft and use a remote trigger is explicitly stated in the source document. Therefore, all details in the claim are directly supported by the source document without any contradictions or missing information.",
+      "evidence_sentences": [
+        "Hiroshi Ueda, a photographer who worked as an engineer for camera company Minolta, claims that he first invented the selfie stick in the 1980s.",
+        "He said he came up with the idea after struggling to get pictures of himself and his wife together while they were in Europe.",
+        "The 'extender stick', as he called it, was designed for use with new compact cameras that were being developed at the time."
+      ],
+      "latency_ms": 3071.0
+    },
+    {
+      "index": 5,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "Chelsea have made an offer for FC Tokyo forward Yoshinori Muto . The 22-year-old will join Chelsea 's Dutch partner club Vitesse Arnhem on loan next season if he completes a move to Stamford Bridge . Chelsea signed a £ 200million sponsorship deal with Japanese company Yokohama Rubber in February .",
+      "rationale": "The first sentence of the claim states that Chelsea have made an offer for Yoshinori Muto, which is directly supported by the source document. The second sentence claims that Muto will join Vitesse Arnhem on loan next season if he completes a move to Stamford Bridge, which is also directly stated in the source. The third sentence mentions a £200million sponsorship deal with Yokohama Rubber in February, which is confirmed in the source document. Therefore, all details in the claim are supported by the source document without any contradictions or missing information.",
+      "evidence_sentences": [
+        "Chelsea have made an offer for FC Tokyo's 22-year-old forward Yoshinori Muto, according to club president Naoki Ogane.",
+        "The Japan international, who has played for the J-League side since 2013, will join Chelsea's Dutch partner club Vitesse Arnhem on loan next season if he completes a move to Stamford Bridge this summer.",
+        "Ogane claims that Chelsea's interest in Muto is not connected to the £200million sponsorship deal they signed with Japanese company Yokohama Rubber in February."
+      ],
+      "latency_ms": 3072.4
+    },
+    {
+      "index": 6,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "ESPN reporter Britt McHenry was suspended for a week for her comments to a towing company worker. CNN's Kelly Wallace says she's taught her daughters to show respect for others. She says McHenry showed that she either forgot those \" golden rule \" lessons from childhood. Wallace: Other celebrities have handled stressful situations with grace and dignity.",
+      "rationale": "The claim states that Britt McHenry was suspended for a week for her comments to a towing company worker, which is directly supported by the evidence sentence stating she was suspended for a week by ESPN. The claim also mentions that CNN's Kelly Wallace teaches her daughters to show respect for others, which is supported by the evidence sentence about preaching respect to her daughters. Furthermore, the claim asserts that Wallace believes McHenry forgot the 'golden rule' lessons from childhood, which is also supported by the evidence sentence indicating that McHenry showed she either forgot those lessons or hasn't lived by them. Lastly, the claim states that Wallace noted other celebrities have handled stressful situations with grace and dignity; while this specific phrasing is not directly quoted in the evidence, the context of discussing how other celebrities responded gracefully to stressful situations implies this sentiment. Therefore, all parts of the claim are either directly supported or strictly entailed by the source document.",
+      "evidence_sentences": [
+        "This morning, I told her McHenry was suspended for a week by ESPN, and that led to another conversation.",
+        "One of the main things I preach to my girls, ages 7 and 9, is the importance of respecting other people, no matter who you are and what you go on to accomplish.",
+        "McHenry showed that she either forgot those 'golden rule' lessons from childhood or that she hasn't really lived her life with that mantra."
+      ],
+      "latency_ms": 3377.9
+    },
+    {
+      "index": 7,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "Residents of Beckley Club Estates in Dallas, Texas, say they saw a man approach a male peacock, who was in the middle of its mating ritual. Footage shows the thief grab the animal by both its claws before shoving him in his black SUV.",
+      "rationale": "The claim accurately states that residents of Beckley Club Estates in Dallas, Texas, saw a man approach a male peacock during its mating ritual, which is directly supported by the source document. Additionally, the claim that footage shows the thief grabbing the animal by both its claws before putting it in his black SUV is also supported, as the source mentions that the footage shows the thief grabbing the bird by its claws and putting it into his black Chevy Tahoe. All details in the claim are present and correctly represented in the source document.",
+      "evidence_sentences": [
+        "Residents of Beckley Club Estates in Dallas, Texas, say that they saw a man approach a male peacock, who was in the middle of its mating ritual and had unfurled its full plumage, before quickly snatching him up on Saturday.",
+        "Footage from the home of Lisa Solis shows the thief grab the animal by both its claws before shoving him in his black SUV around 7pm."
+      ],
+      "latency_ms": 2663.1
+    },
+    {
+      "index": 8,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "Priscilla Presley will serve as a witness at the first wedding to be held at Elvis Presley's Graceland Wedding Chapel in Las Vegas . The 69-year-old collaborated with NBC's Today show to launch a contest for one Elvis-obsessed couple to win the 'ultimate wedding' The winning duo will tie the knot at Elvis Presley's Graceland Wedding Chapel inside the Westgate Hotel on Thursday, April 23 . ",
+      "rationale": "The claim states that Priscilla Presley will serve as a witness at the first wedding at Elvis Presley's Graceland Wedding Chapel in Las Vegas, which is directly supported by the source document. It also mentions that she is 69 years old and collaborated with NBC's Today show to launch a contest for an Elvis-obsessed couple, both of which are confirmed in the source. Furthermore, the claim specifies that the winning couple will tie the knot at the chapel inside the Westgate Hotel on Thursday, April 23, which is also explicitly stated in the source document. Every detail in the claim is directly supported by the source document without any contradictions or missing information.",
+      "evidence_sentences": [
+        "Priscilla Presley will serve as a witness at the first wedding to be held at an all-new chapel of love in Las Vegas.",
+        "The winning duo - announced next Monday - will tie the knot at Elvis Presley's Graceland Wedding Chapel inside the Westgate Hotel on Thursday, April 23.",
+        "The 69-year-old collaborated with NBC's Today show to launch a contest for one Elvis-obsessed couple to win the 'ultimate wedding'."
+      ],
+      "latency_ms": 2706.9
+    },
+    {
+      "index": 9,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "The Queen 's Guard slipped on a manhole cover during the Changing of the Guard at Buckingham Palace last week . He lost his footing and slid sideways , knocking his bearskin on the side of the box and dropping his rifle . Unfortunately for him , the entire incident was caught on a tourist 's camera .",
+      "rationale": "The claim states that the Queen's Guard slipped on a manhole cover during the Changing of the Guard at Buckingham Palace last week, which is supported by the source document. It also mentions that he lost his footing and slid sideways, knocking his bearskin on the side of the box and dropping his rifle, which is directly stated in the source. Furthermore, the claim that the entire incident was caught on a tourist's camera is also confirmed by the source. All details in the claim are present and accurately reflected in the source document without any additional or altered information.",
+      "evidence_sentences": [
+        "The Queen's Guard was left red-faced after he slipped on a manhole cover during the popular Changing of the Guard - and unfortunately for him the entire incident was caught on camera.",
+        "He lost his footing and slid sideways, knocking his bearskin on the side of the box and dropping his rifle.",
+        "The incident took place in front of hundreds of tourists who were watching the Changing of the Guard."
+      ],
+      "latency_ms": 2719.3
+    },
+    {
+      "index": 10,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "thierry henry has criticised arsenal's transfer dealings in the transfer window . the sky sports pundit says the gunners need four players to win the title . henry was speaking after arsenal's goalless draw with chelsea . arsenal are third in the premier league, level on points with manchester city .",
+      "rationale": "The claim states that Thierry Henry has criticised Arsenal's transfer dealings, which is supported by the source document. It also mentions that Henry says the Gunners need four players to win the title, which is directly stated in the source. The claim includes that Henry was speaking after Arsenal's goalless draw with Chelsea, which is also confirmed in the source. Lastly, the claim states that Arsenal are third in the Premier League, level on points with Manchester City, which is accurately reflected in the source document. All details in the claim are fully supported by the source document without any contradictions or missing information.",
+      "evidence_sentences": [
+        "Thierry Henry has criticised Arsenal's recent dealings in the transfer window and has urged his former side to purchase four top players in the summer.",
+        "Arsenal are third in the Premier League, level on points with Manchester City but with a game in hand.",
+        "Henry, who was speaking after Arsenal's goalless draw with Chelsea, also hit out at Olivier Giroud by claiming the Gunners will struggle to win the league if his fellow countryman is to remain as the club's first choice striker."
+      ],
+      "latency_ms": 3174.2
+    },
+    {
+      "index": 11,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "kevin rebbie, 56, of limerick township, pennsylvania, was arrested after a 15-year-old girl found a hidden camera in her bathroom . she told investigators that rebbie had been watching her for years when she was undressing and when he believed she was asleep . investigators found 41 videos from the hidden camera that included footage of the girl and others while they used the bathroom .",
+      "rationale": "The claim accurately states that Kevin Rebbie, 56, of Limerick Township, Pennsylvania, was arrested after a 15-year-old girl found a hidden camera in her bathroom, which is directly supported by the first sentence of the source document. The second part of the claim, regarding the girl telling investigators that Rebbie had been watching her for years when she was undressing and when he believed she was asleep, is also supported by the source document. Lastly, the claim that investigators found 41 videos from the hidden camera that included footage of the girl and others while they used the bathroom is directly stated in the source document. Therefore, all details in the claim are fully supported by the source document without any contradictions or missing information.",
+      "evidence_sentences": [
+        "Kevin Rebbie, 56, of Limerick Township, Pennsylvania, was arrested after a 15-year-old girl found a hidden camera in her bathroom that police were able to trace back to the man .",
+        "She told investigators that Rebbie had been watching her for years when she was undressing and when he believed she was asleep.",
+        "Investigators found 41 videos from the hidden camera that included footage of the girl and others while they used the bathroom."
+      ],
+      "latency_ms": 2867.1
+    },
+    {
+      "index": 12,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "A video of a crocodile swimming through a public marina with a dead pet dog locked in between its jaws has been viewed more than half a million times online . The clip shows a large croc calmly moving through the marina in the tourist hotspot of Puerto Vallarta , in Mexico . New Zealander Tim Weston was on holiday with his wife when the attack happened .",
+      "rationale": "The claim states that a video of a crocodile with a dead dog has been viewed more than half a million times, which is directly supported by the source. It also mentions that the crocodile was swimming through a public marina in Puerto Vallarta, Mexico, which is also confirmed in the source. Lastly, the claim asserts that Tim Weston, a New Zealander, was on holiday with his wife when the incident occurred, which is explicitly stated in the source. All details in the claim are directly supported by the source document without any alterations or missing information.",
+      "evidence_sentences": [
+        "A video of a menacing crocodile swimming through a public marina with a dead pet dog locked in between its jaws has been viewed more than half a million times online.",
+        "The clip shows a large croc calmly moving through the marina in the tourist hotspot of Puerto Vallarta, in Mexico, with a black dog wearing a red collar lifeless in its mouth.",
+        "New Zealander Tim Weston was on holiday in Puerto Vallarta with his wife when the attack happened."
+      ],
+      "latency_ms": 2559.7
+    },
+    {
+      "index": 13,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "homes with a waitrose nearby cost 12 per cent more -- or £ 38,831 -- than those in surrounding areas that were n't near a branch . but having a budget store such as an aldi or lidl on your doorstep means your house could be worth thousands less .",
+      "rationale": "The claim states that homes with a Waitrose nearby cost 12 percent more, or £38,831, than those not near a branch. This is directly supported by the source document, which states the same fact. Additionally, the claim mentions that having a budget store like Aldi or Lidl nearby means your house could be worth thousands less, which is also supported by the source document. Therefore, every detail in the claim is directly stated in the source document without any alterations or missing information.",
+      "evidence_sentences": [
+        "Homes with the upmarket store nearby cost 12 per cent more – or £38,831 – than those in surrounding areas that weren’t near a branch.",
+        "But having a budget store such as an Aldi or Lidl on your doorstep means your house could be worth thousands of pounds less than others in your neighbourhood."
+      ],
+      "latency_ms": 2353.2
+    },
+    {
+      "index": 14,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "labour , ukip and the green party added their support as they unveiled their election manifestos . previously , only the liberal democrats had promised to add the crucial lessons to the school curriculum . shadow health secretary andy burnham said the issue was ` close to his heart '",
+      "rationale": "The claim states that Labour, Ukip, and the Green Party added their support as they unveiled their election manifestos, which is directly supported by the source document. It also claims that previously only the Liberal Democrats had promised to add crucial lessons to the school curriculum, which is also confirmed in the source. Lastly, the claim includes a quote from Shadow Health Secretary Andy Burnham stating that the issue was 'close to his heart', which is accurately reflected in the source. All details in the claim are directly supported by the source document without any alterations or missing information.",
+      "evidence_sentences": [
+        "But last week Labour, Ukip and the Green Party added their support as they unveiled their Election manifestos.",
+        "Previously, only the Liberal Democrats had promised to add the crucial lessons to the school curriculum.",
+        "Shadow Health Secretary Andy Burnham told The Mail on Sunday that the issue was ‘close to his heart’."
+      ],
+      "latency_ms": 2561.4
+    },
+    {
+      "index": 15,
+      "true_label": 1,
+      "pred_label": 0,
+      "correct": false,
+      "confidence": 0.8,
+      "claim": "Three vehicles collided on the Brisbane Valley Highway , 2 km south of Fernvale , on Wednesday afternoon . A 40-year-old man with chest and shoulder injuries was the first patient flown out by rescue helicopter . Six others - including an infant and two young girls - have been taken to Ipswich Hospital with minor injuries or for further assessment .",
+      "rationale": "The first sentence of the claim matches exactly with the source document, confirming the details of the collision. The second sentence of the claim states that a 40-year-old man was the first patient flown out, but the source document specifies that he was one of the first patients along with a five-year-old boy, which adds a detail not included in the claim. The third sentence of the claim is also supported by the source document, which states that six others, including an infant and two young girls, were taken to Ipswich Hospital with minor injuries or for further assessment. Therefore, while most of the claim is supported, the omission of the five-year-old boy in the second sentence leads to a conclusion of unsupported due to the lack of completeness in the details provided.",
+      "evidence_sentences": [
+        "Three vehicles collided on the Brisbane Valley Highway, 2km south of Fernvale, on Wednesday afternoon.",
+        "A 40-year-old man with chest and shoulder injuries and a five-year-old boy with chest pain were the first patients flown out by rescue helicopter.",
+        "Six others - including an infant and two young girls - have been taken to Ipswich Hospital with minor injuries or for further assessment."
+      ],
+      "latency_ms": 2866.8
+    },
+    {
+      "index": 16,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "charles manuel, of lamoni, iowa, admitted to the iowa board of chiropractic that he bartered services for sex with some patients . manuel also admitted to performing exorcisms on patients and recommending they stop taking medication he prescribed to them . manuel agreed not to apply for reinstatement of his license for at least 10 years .",
+      "rationale": "The claim states that Charles Manuel, of Lamoni, Iowa, admitted to the Iowa Board of Chiropractic that he bartered services for sex with some patients. This is supported by the evidence sentence stating that 'Those circumstances included bartering sex for services with some patients.' The claim also mentions that Manuel admitted to performing exorcisms on patients, which is supported by the evidence sentence that states he was accused of performing exorcisms on patients. Furthermore, the claim states that Manuel agreed not to apply for reinstatement of his license for at least 10 years, which is directly supported by the evidence sentence stating he 'pledged not to apply for reinstatement for at least 10 years.' All details in the claim are directly supported by the source document without any contradictions or missing information.",
+      "evidence_sentences": [
+        "A southern Iowa chiropractor accused of accepting sex as payment for his services and performing exorcisms on patients has surrendered his state license.",
+        "Manuel signed an agreement last month admitting his misdeeds and pledging not to apply for reinstatement for at least 10 years.",
+        "Those circumstances included bartering sex for services with some patients. Manuel also recommended that patients stop taking medication he prescribed to them."
+      ],
+      "latency_ms": 2822.3
+    },
+    {
+      "index": 17,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "a&e consultant dr ram manohar , 38 , is alleged to have inappropriately touched the nurses in 2013 , while working at wirral 's arrowe park hospital . nurse a said he groped her breast after she asked him about chest x-rays . she said he later asked her a question about the heart , which she got wrong . nurse b said he examined and touched her genital area but she thought he had been professional and thanked him before he gave her a hug .",
+      "rationale": "The claim accurately states that Dr. Ram Manohar, a 38-year-old A&E consultant, is alleged to have inappropriately touched nurses in 2013 while working at Wirral's Arrowe Park Hospital, which is directly supported by the source document. It also correctly mentions that Nurse A said he groped her breast after she asked about chest X-rays, as stated in the source. Furthermore, it reflects Nurse B's account that he examined and touched her genital area, and that she thought he had been professional and thanked him before he gave her a hug, which is also supported by the source. All details in the claim are directly stated in the source document without any alterations or omissions.",
+      "evidence_sentences": [
+        "A&E consultant Dr Ram Manohar, 38, is alleged to have inappropriately touched the nurses in 2013, while working at Wirral's Arrowe Park Hospital.",
+        "Nurse A said he groped her breast after she asked him about chest X-rays.",
+        "Nurse B said he examined and touched her genital area. However, she said she thought he had been professional and thanked him before he gave her a hug."
+      ],
+      "latency_ms": 3116.2
+    },
+    {
+      "index": 18,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "serge gnabry played 90 minutes for arsenal under 21s against reading . the 19-year-old has not featured for the first team since march 2014 . gnabry has been hampered by a serious knee injury .",
+      "rationale": "The first sentence of the claim states that Serge Gnabry played 90 minutes for Arsenal Under 21s against Reading, which is directly supported by the first evidence sentence. The second sentence claims that Gnabry has not featured for the first team since March 2014, which is also supported by the second evidence sentence, although it specifies 'March last year' instead of 'March 2014', which is a minor discrepancy in wording but does not change the meaning. The third sentence states that Gnabry has been hampered by a serious knee injury, which is supported by the third evidence sentence that mentions his progress was curtailed due to injury. Therefore, all parts of the claim are supported by the source document, with the only minor issue being the specific date phrasing.",
+      "evidence_sentences": [
+        "Serge Gnabry played 90 minutes for Arsenal Under 21s against Reading on Monday.",
+        "The 19-year-old has not featured for the first team since March last year after suffering serious knee injury.",
+        "Gnabry impressed for the Gunners last season before his progress was curtailed due to injury."
+      ],
+      "latency_ms": 2723.7
+    },
+    {
+      "index": 19,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "maria cristina barrionuevo ruled plate was a reference to 1982 falklands war . she said top gear team were deliberately ` provoking people ' when they drove it through the country last year . bbc claimed the plate , which read h982 fkl , was an ` unhappy coincidence '",
+      "rationale": "The claim states that Maria Cristina Barrionuevo ruled the plate was a reference to the 1982 Falklands War, which is supported by the source document. It also states that she said the Top Gear team were deliberately 'provoking people' when they drove it through the country last year, which is also directly supported. Lastly, the claim mentions that the BBC claimed the plate was an 'unhappy coincidence', which is accurately reflected in the source document. All details in the claim are directly stated in the source document without any alterations or missing information.",
+      "evidence_sentences": [
+        "a judge has ruled the controversial number plate that led to Jeremy Clarkson and his Top Gear colleagues being thrown out of Argentina was a deliberate reference to the 1982 Falklands War",
+        "Maria Cristina Barrionuevo said they were deliberately 'provoking people' when they drove it through the country last year",
+        "the BBC claimed the plate, which read H982 FKL, was an 'unhappy coincidence'"
+      ],
+      "latency_ms": 2703.1
+    },
+    {
+      "index": 20,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "jamie silvonek , 14 , and her boyfriend , army spc caleb barnes , 20 , have been charged with killing the girl 's mother for trying to break them up . cheryl silv onek , 54 , was fatally stabbed in the driveway of her upper macungie township home early march 15 , hours after taking her daughter and barnes to a concert . barnes was on leave from fort meade in maryland at the time of the slaying , and he was previously charged with homicide . he confessed to stabbing her in the neck multiple times while they were in her car , and jamie silvonek admitted she was there when he did it and helped dispose of the body .",
+      "rationale": "The claim accurately states that Jamie Silvonek, 14, and her boyfriend, Army Spc. Caleb Barnes, 20, have been charged with killing her mother, Cheryl Silvonek, 54, for trying to break them up. The source confirms that Cheryl Silvonek was fatally stabbed in the driveway of her Upper Macungie Township home early on March 15, after taking Jamie and Barnes to a concert. It also states that Barnes was on leave from Fort Meade in Maryland at the time of the slaying and that he was previously charged with homicide. The claim correctly notes that he confessed to stabbing Cheryl in the neck multiple times while they were in her car, and that Jamie admitted to being present during the act and helping to dispose of the body. All details in the claim are directly supported by the source document without any contradictions or missing information.",
+      "evidence_sentences": [
+        "A 14-year-old Pennsylvania girl allegedly conspired with her 20-year-old soldier boyfriend to have her mother killed, texting him hours before the woman was stabbed to death, 'I want her gone,' it emerged today.",
+        "Cheryl Silvonek, 54, was fatally stabbed in the driveway of her Upper Macungie Township home early March 15, hours after taking Jamie Silvonek and the eighth-grader's boyfriend, Army Spc. Caleb Barnes, to a concert, according to court documents.",
+        "Barnes, who was on leave from Fort Meade in Maryland at the time of the slaying, was previously charged with homicide. He confessed to stabbing Cheryl Silvonek in the neck multiple times while they were in Silvonek's car, and Jamie Silvonek admitted she was there when he did it and helped dispose of the body, according to an affidavit of probable cause."
+      ],
+      "latency_ms": 3890.2
+    },
+    {
+      "index": 21,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "Derek Murray, a University of Alberta law student, accidentally left his headlights on all day. When he returned to his car, he found an extension cord and battery charger left by a stranger to help him get his car started. Derek snapped a photo of the note for Facebook and it has since gone viral.",
+      "rationale": "The claim states that Derek Murray, a University of Alberta law student, accidentally left his headlights on all day, which is directly supported by the source document. It also claims that he found an extension cord and battery charger left by a stranger to help him get his car started, which is also explicitly stated in the source. Finally, the claim mentions that Derek snapped a photo of the note for Facebook and that it has since gone viral, which is confirmed by the source document. All details in the claim are present and accurately reflected in the source document without any additional or altered information.",
+      "evidence_sentences": [
+        "An Alberta student who'd accidentally left his headlights on all day was greeted by what may have been the world's friendliest note from a stranger when he returned to his car.",
+        "Derek was able to get his car started, but when he rang the good Samaritan's doorbell, there was no answer.",
+        "Derek snapped a photo of the note for Facebook and it has since gone viral."
+      ],
+      "latency_ms": 2663.3
+    },
+    {
+      "index": 22,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "director of public prosecutions alison saunders forced into humiliating climbdown . she abandoned the trials of nine reporters accused of illegally paying public officials for information . decision sparked an ugly blame game as architects of the £ 20million ` politically-motivated witch hunt ' turned against each other .",
+      "rationale": "The claim states that Director of Public Prosecutions Alison Saunders was forced into a humiliating climbdown, which is directly supported by the source document. It also claims she abandoned the trials of nine reporters accused of illegally paying public officials for information, which is also explicitly stated in the source. Furthermore, the claim mentions that this decision sparked an ugly blame game among the architects of the £20million ‘politically-motivated witch hunt’, which is again directly supported by the source. All details in the claim are accurately reflected in the source document without any additions or contradictions.",
+      "evidence_sentences": [
+        "Director of Public Prosecutions Alison Saunders was forced into a humiliating climbdown after a jury threw out yet another Old Bailey case.",
+        "She abandoned the trials of nine reporters accused of illegally paying public officials for information, finally admitting there was little appetite among the public for journalists who expose matters of public interest to be jailed.",
+        "Her decision sparked an ugly blame game as the architects of the £20million ‘politically-motivated witch hunt’ turned against each other."
+      ],
+      "latency_ms": 2607.8
+    },
+    {
+      "index": 23,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "Video shows man stroking blood parrot cichlid with his hand . The fish stays still as the man strokes it with his finger . The man then removes his hand from the tank and the fish follows . ",
+      "rationale": "The claim states that a video shows a man stroking a blood parrot cichlid with his hand, which is supported by the evidence that Roland Giroux gently cups the fish and massages it. The claim also mentions that the fish stays still as the man strokes it with his finger, which is directly supported by the statement that the fish begins relaxing and stays very still during the stroking. Finally, the claim asserts that the man removes his hand from the tank and the fish follows, which is confirmed by the evidence that the fish follows the man's hand up to the surface after he removes it. All details in the claim are directly supported by the source document without any contradictions or missing information.",
+      "evidence_sentences": [
+        "Capturing his remarkable relationship on camera, Roland Giroux gently cups the fish with his hand from within side the tank and then treats it to a massage.",
+        "The fish begins relaxing in the man's hand and stays very still as the owner begins to stroke it with his finger.",
+        "The video concludes with the man removing his hand from the tank and the fish, clearly saddened by this, following it up to the surface of the water."
+      ],
+      "latency_ms": 2614.0
+    },
+    {
+      "index": 24,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "pm will set out conservative case for people keeping more of their own money . he will make a bold argument for continued lower taxes , with less spent on ` bureaucracy ' and ` crackpot government schemes ' treasury analysis shows the changes will benefit 14million working households to the tune of £ 17 a month . middle income households earning around £ 23,000 a year will benefit the most , and the top ten per cent of earners the least .",
+      "rationale": "The claim states that the Prime Minister (PM) will set out the Conservative case for people keeping more of their own money, which is supported by the statement in the source that he will make a case for lower taxes and that people know best how to spend their money. The claim also mentions that he will argue for less spending on 'bureaucracy' and 'crackpot government schemes', which is directly supported by the source. The claim includes the detail that Treasury analysis shows changes will benefit 14 million working households to the tune of £17 a month, which is explicitly stated in the source. Lastly, the claim asserts that middle-income households earning around £23,000 a year will benefit the most, and the top ten percent of earners the least, which is also directly supported by the source. Therefore, all details in the claim are fully supported by the source document.",
+      "evidence_sentences": [
+        "David Cameron will say today that high taxes and wasteful government spending are ‘immoral’ as millions receive a tax cut.",
+        "Treasury analysis shows the changes will benefit 14million working households to the tune of £17 a month.",
+        "Middle income households earning around £23,000 a year will benefit the most, and the top ten per cent of earners the least."
+      ],
+      "latency_ms": 3481.0
+    },
+    {
+      "index": 25,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "Just over a quarter of women giving birth in england now have a caesarean. The rate has more than doubled since the early 1990s. This includes a growing number of women who are very anxious about giving birth naturally. Experts say this figure should ideally be between just 10 per cent and 15 per cent.",
+      "rationale": "The claim states that just over a quarter of women giving birth in England now have a caesarean, which is directly supported by the source document. It also claims that the rate has more than doubled since the early 1990s, which is also confirmed in the source. The claim includes that this statistic encompasses a growing number of women who are very anxious about giving birth naturally, which is explicitly stated in the source. Finally, the claim asserts that experts say this figure should ideally be between 10 percent and 15 percent, which is directly supported by the statement from the WHO in the source document. Therefore, all details in the claim are fully supported by the source document.",
+      "evidence_sentences": [
+        "just over a quarter of women giving birth in england now have a caesarean and the rate has more than doubled since the early 1990s .",
+        "this includes a growing number of women opting to have planned caesareans because they are very anxious about giving birth naturally .",
+        "but last night experts from the world health organisation , the un 's public health agency , said this figure should ideally be between just 10 per cent and 15 per cent , due to the dangers and costs involved ."
+      ],
+      "latency_ms": 2969.6
+    },
+    {
+      "index": 26,
+      "true_label": 0,
+      "pred_label": 1,
+      "correct": false,
+      "confidence": 1.0,
+      "claim": "michael owen has claimed newcastle would be relegated if there were 10 games left to play instead of just five . the magpies are seven points off the premier league relegation zone . john carver has hit back at the former newcastle captain 's comments . newcastle fans will protest against owner mike ashley on saturday .",
+      "rationale": "The claim states that Michael Owen has claimed Newcastle would be relegated if there were 10 games left instead of five, which is directly supported by the source. It also states that Newcastle are seven points off the Premier League relegation zone, which is confirmed in the source. Furthermore, it mentions that John Carver has hit back at Owen's comments, which is also supported. Lastly, the claim that Newcastle fans will protest against owner Mike Ashley on Saturday is directly stated in the source. All details in the claim are present and accurately reflected in the source document without any contradictions or missing information.",
+      "evidence_sentences": [
+        "The pundit has claimed his old club would be relegated if there were 10 games left to play instead of just five.",
+        "Newcastle are seven points off the relegation zone.",
+        "John Carver has hit back at former Newcastle captain Michael Owen after he said they would lose every remaining match this season."
+      ],
+      "latency_ms": 2764.3
+    },
+    {
+      "index": 27,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "Becky Schoenig of St. Louis, Missouri was shocked when her brand new 2015 Ford Fusion had been stolen from her driveway Monday . On April 1, she learned that police had found the car after receiving a tip from a man who recognized the vehicle as Schoenig's . As the car pulled up, Schoenig noticed that the rims had been spray painted red, there was red detailing on the sides of the car, and her steering wheel now had some orange accents . She is now getting the vehicle professionally cleaned to deal with the strong smell of cigarettes and marijuana . ",
+      "rationale": "The claim accurately states that Becky Schoenig was shocked when her 2015 Ford Fusion was stolen from her driveway on Monday, which is supported by the source document. It also correctly mentions that on April 1, she learned that police found her car after a tip from a man who recognized it as hers. The details about the car's appearance, including the red rims, red detailing, and orange accents on the steering wheel, are also directly supported by the source. Finally, the claim that she is getting the vehicle professionally cleaned due to the smell of cigarettes and marijuana is explicitly stated in the source document. Therefore, all details in the claim are fully supported by the source document.",
+      "evidence_sentences": [
+        "Becky Schoenig of St. Louis, Missouri was shocked when she realized her brand new 2015 Ford Fusion had been stolen from her driveway on Monday night, just a little over a month after she took the car home.",
+        "Then, on April 1, Schoenig was shocked to learn that police had found her car after receiving a tip from a man who recognized the vehicle as Schoenig's and would be returning it to her - but with a few minor changes.",
+        "As the car pulled up, Schoenig noticed that the rims had been spray painted red, there was red detailing on the sides of the car, and her steering wheel now had some orange accents."
+      ],
+      "latency_ms": 3071.7
+    },
+    {
+      "index": 28,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "daniel buccheri composed the tune to the popular music from artists such as sam smith and the backstreet boys . he toasted his brother adrian and his new wife sarah at their march 29 wedding in melbourne using his voice . the unique speech performed by daniel at poet 's lane in sherbrooke has been viewed over 100,000 times online .",
+      "rationale": "The claim states that Daniel Buccheri composed the tune to popular music from artists such as Sam Smith and the Backstreet Boys, which is directly supported by the source document. It also claims that he toasted his brother Adrian and his new wife Sarah at their March 29 wedding in Melbourne using his voice, which is also supported. Lastly, the claim mentions that the unique speech performed by Daniel at Poet's Lane in Sherbrooke has been viewed over 100,000 times online, which is confirmed in the source document. All details in the claim are present and accurately reflected in the source document without any contradictions or missing information.",
+      "evidence_sentences": [
+        "Melbourne singer Daniel Buccheri, who composed the tune to the popular music from artists such as Sam Smith and the Backstreet Boys, toasted his brother Adrian and his new wife Sarah at their March 29 wedding in using his voice.",
+        "The unique speech performed by Daniel at Poet's Lane in Sherbrooke, east of Melbourne, has been viewed over 100,000 times online."
+      ],
+      "latency_ms": 2560.5
+    },
+    {
+      "index": 29,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "Ian Guffick asked pupils at Mitton Manor Primary to change answers . This was despite the exam session finishing, a conduct panel heard . The 31-year-old also altered a number of the pupil's exam answers . ",
+      "rationale": "The first sentence of the claim states that Ian Guffick asked pupils at Mitton Manor Primary to change answers, which is directly supported by the source document. The second sentence mentions that this occurred despite the exam session finishing, which is also confirmed in the source. The third sentence claims that the 31-year-old altered a number of the pupil's exam answers, which is explicitly stated in the source as well. Therefore, all details in the claim are directly supported by the source document without any contradictions or missing information.",
+      "evidence_sentences": [
+        "Ian Guffick asked pupils to make changes to the national curriculum tests for 11-year-olds, which assess English, maths and science at Mitton Manor Primary School in Tewskesbury, Gloucestershire.",
+        "This was despite the exam session finishing, a conduct panel heard.",
+        "The 31-year-old also altered a number of the pupil's exam answers himself before the papers were sent off."
+      ],
+      "latency_ms": 2351.3
+    },
+    {
+      "index": 30,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "Christopher Lawler said he was pinned to a chair and groped . The ordeal left him in tears and he left the job the same day . He finally decided to contact palace officials again last year after inquiries began into alleged cover-ups of child sex abuse by a VIP paedophile ring in the 1970s and 80s . ",
+      "rationale": "The first sentence of the claim is directly supported by the source document, which states that Christopher Lawler was pinned to a chair and groped by a male member of staff. The second sentence is also supported, as the source confirms that the ordeal left him in tears and that he left the job the same day. The third sentence is supported as well, with the source indicating that he decided to contact palace officials again last year after inquiries into alleged cover-ups began. All details in the claim are present and accurately reflected in the source document.",
+      "evidence_sentences": [
+        "Christopher Lawler said he was pinned to a chair and groped by a male member of staff on his first day working at Clarence House.",
+        "The ordeal left him in tears and he left the job the same day.",
+        "He finally decided to contact palace officials again last year after inquiries began into alleged cover-ups of child sex abuse by a VIP paedophile ring in the 1970s and 80s."
+      ],
+      "latency_ms": 2460.0
+    },
+    {
+      "index": 31,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "stephen munden, 54, last seen leaving a hospital, near hook, hampshire . he was detained at the private facility under a hospital order . munden was convicted of sexually touching a child under the age of 13 . described as having a 'fanatical obsession' with small girls after he targeted a toddler on a bus .",
+      "rationale": "The claim states that Stephen Munden, 54, was last seen leaving a hospital near Hook, Hampshire, which is directly supported by the source document. It also claims he was detained at a private facility under a hospital order, which is confirmed in the source. The claim that Munden was convicted of sexually touching a child under the age of 13 is also explicitly stated in the source. Lastly, the assertion that he is described as having a 'fanatical obsession' with small girls after targeting a toddler on a bus is directly supported by the source document. Therefore, all details in the claim are fully supported by the source document.",
+      "evidence_sentences": [
+        "Stephen Munden, 54, described as having a 'fanatical obsession' with small girls after he targeted a toddler on a bus, has been missing since 6.15pm on Tuesday and was last seen leaving a hospital, near Hook, Hampshire.",
+        "Munden was detained at the private facility under a hospital order following his sentence last August for sexual offences.",
+        "Munden was convicted of sexually touching a child under the age of 13."
+      ],
+      "latency_ms": 2662.6
+    },
+    {
+      "index": 32,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "Chris Lewis, 68, has brought unusual court case against former wife Nicola. Claims she had sex with another man only a few months into their marriage. She had a child – Charlie, now 19 – as a result but led him to believe the boy was his, he argues. DNA tests now prove that Charlie is not his biological son, he says.",
+      "rationale": "The claim states that Chris Lewis, 68, has brought an unusual court case against his former wife Nicola, which is supported by the source document. It also claims that she had sex with another man only a few months into their marriage, which is corroborated by the source stating that Mrs. Lewis had sexual intercourse with another man shortly after their marriage. The claim that she had a child, Charlie, now 19, as a result and led him to believe the boy was his is also supported, as the source confirms that Charlie is now 19 and that Mr. Lewis believed he was the father. Finally, the assertion that DNA tests now prove that Charlie is not his biological son is directly stated in the source document. Therefore, all details in the claim are supported by the source document without any contradictions or missing information.",
+      "evidence_sentences": [
+        "A top television producer is suing his ex-wife for more than £300,000, claiming that she lied to him about being the father of her son.",
+        "Chris Lewis, 68, has brought the unusual court case against 48-year-old former wife Nicola over the child he helped raise as his own for 17 years.",
+        "DNA tests now prove that Charlie is not his biological son, he says."
+      ],
+      "latency_ms": 3071.4
+    },
+    {
+      "index": 33,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "Harry Kane is up for both the PFA Player and Young Player of the Season . Tottenham striker has scored 20 Premier League goals this season . He is up against Chelsea's Eden Hazard and Arsenal's Alexis Sanchez . A new animation features some of Kane's best goals and celebrations . ",
+      "rationale": "The claim states that Harry Kane is up for both the PFA Player and Young Player of the Season, which is directly supported by the source document. It also mentions that Kane has scored 20 Premier League goals this season, which is confirmed in the source. The claim further states that he is up against Chelsea's Eden Hazard and Arsenal's Alexis Sanchez, which is also supported by the source. Lastly, the claim mentions a new animation featuring some of Kane's best goals and celebrations, which is explicitly stated in the source. All details in the claim are directly supported by the source document without any contradictions or missing information.",
+      "evidence_sentences": [
+        "Harry Kane is nominated for both the PFA Player and Young Player of the Season.",
+        "Kane scores past Tim Krul for Spurs against Newcastle, his 20th Premier League goal of the season.",
+        "The Tottenham striker is nominated for both the PFA Player and Young Player of the Year awards."
+      ],
+      "latency_ms": 2354.5
+    },
+    {
+      "index": 34,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "Inter Milan are prepared to offer Yaya Toure a five - year contract. Roberto Mancini is keen on bringing Toure to the San Siro. The Italian believes Toure has the capacity to dominate games in Serie A well into his mid-30s, like Juventus midfielder Andrea Pirlo has.",
+      "rationale": "The first sentence of the claim states that Inter Milan are prepared to offer Yaya Toure a five-year contract, which is directly supported by the source document. The second sentence claims that Roberto Mancini is keen on bringing Toure to the San Siro, which is also directly stated in the source. The third sentence asserts that Mancini believes Toure can dominate games in Serie A into his mid-30s, which is explicitly mentioned in the source as well. All details in the claim are directly supported by the source document without any alterations or missing information.",
+      "evidence_sentences": [
+        "Inter Milan are prepared to offer Yaya Toure a five-year contract to lure him away from Manchester City this summer.",
+        "Former Manchester City manager Roberto Mancini is keen on bringing Toure to the San Siro.",
+        "The Italian believes Toure has the capacity to dominate games in Serie A well into his mid-30s, like Juventus midfielder Andrea Pirlo has."
+      ],
+      "latency_ms": 2457.2
+    },
+    {
+      "index": 35,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "The collector’s paradise in Horfield, Bristol, has gone untouched for more than 80 years . Boasts the original bathroom, kitchen, wood-panelled hallway and even the vintage cupboards . Three-bedroom home also comes with all of the original 1930s cupboards in the kitchen, a brick open-face fire and dated kitchen sink . ",
+      "rationale": "The first sentence of the claim states that the collector’s paradise in Horfield, Bristol, has gone untouched for more than 80 years, which is directly supported by the source document. The second part of the claim mentions that it boasts the original bathroom, kitchen, wood-panelled hallway, and vintage cupboards, all of which are explicitly stated in the source document. The final part of the claim states that the three-bedroom home comes with all of the original 1930s cupboards in the kitchen, a brick open-face fire, and a dated kitchen sink, which is also supported by the source document. Therefore, every detail in the claim is directly supported by the source document without any contradictions or missing details.",
+      "evidence_sentences": [
+        "The collector’s paradise in Horfield, Bristol, which has gone untouched for more than 80 years comes complete with the original bathroom and kitchen, wood-panelled hallway and even the vintage cupboards.",
+        "The three-bedroom home also comes with all of the original 1930s cupboards in the kitchen, a brick open-face fire and dated kitchen sink."
+      ],
+      "latency_ms": 2560.0
+    },
+    {
+      "index": 36,
+      "true_label": 0,
+      "pred_label": 1,
+      "correct": false,
+      "confidence": 1.0,
+      "claim": "James Morrison headed West Brom ahead after just two minutes at Selhurst Park. West Brom midfielder Craig Gardner scored a fine long range effort in the second half. Tony Pulis returned to his former club for the first time since leaving two days before the start of the season. Pulis won the Premier League LMA Manager of the Year award last season.",
+      "rationale": "The claim states that James Morrison headed West Brom ahead after just two minutes at Selhurst Park, which is supported by the source document. It also claims that Craig Gardner scored a fine long range effort in the second half, which is also supported. The claim that Tony Pulis returned to his former club for the first time since leaving two days before the start of the season is accurate as the source confirms his departure timing. Lastly, the claim that Pulis won the Premier League LMA Manager of the Year award last season is directly supported by the source. All details in the claim are present and accurately reflected in the source document without any contradictions or missing information.",
+      "evidence_sentences": [
+        "Before two minutes on the clock, James Morrison (right) headed West Brom ahead following a corner from team-mate Chris Brunt.",
+        "Craig Gardner scored a fine long range effort at Selhurst Park (above).",
+        "...who was roundly applauded as he came out from the tunnel in the corner of a ground where the seats are close to the pitch and the crowd can be unforgiving. A few boos broke the surface, but they were drowned out by waves of the respect he deserved for saving them from relegation last season, during his 10-month tenure, when he won the Premier League LMA Manager of the Year award."
+      ],
+      "latency_ms": 3174.5
+    },
+    {
+      "index": 37,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "`` i do n't give a f -- what you want , '' kenneth morgan stancil iii tells a judge . he is accused of killing an employee at wayne community college in north carolina . relatives have said victim ron lane was gay . authorities are looking into whether the shooting was a hate crime .",
+      "rationale": "The claim accurately quotes Stancil's statement to the judge, which is supported by the source document. It correctly states that Stancil is accused of killing an employee at Wayne Community College in North Carolina, as mentioned in the source. The claim also correctly notes that relatives have said the victim, Ron Lane, was gay, which is directly stated in the source. Lastly, the claim reflects that authorities are investigating whether the shooting was a hate crime, which is also supported by the source. All details in the claim are directly supported by the source document without any alterations or omissions.",
+      "evidence_sentences": [
+        "\"I don't give a f--- what you want,\" Stancil said, lunging forward and lifting up the table in front of him.",
+        "Stancil is accused of killing an employee Monday at Wayne Community College in Goldsboro, North Carolina.",
+        "Relatives have said victim Ron Lane was gay, CNN affiliate WNCN reported, and investigators are looking into whether the shooting was a hate crime."
+      ],
+      "latency_ms": 2252.2
+    },
+    {
+      "index": 38,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "scottish voters would rather have a referendum on the eu than another independence vote , a new survey has revealed . idea of having another referendum on scotland 's future in the uk before 2020 was ranked 19th on a list of 23 policies presented to voters . scottish first minister nicola sturgeon last night refused to rule out staging a second independence vote if the snp wins the 2016 holyrood elections .",
+      "rationale": "The first sentence of the claim is directly supported by the source document, which states that Scottish voters prefer a referendum on the EU over another independence vote. The second sentence is also supported, as the source confirms that the idea of another referendum on Scotland's future in the UK before 2020 was indeed ranked 19th out of 23 policies. The third sentence is supported as well, with the source indicating that Nicola Sturgeon did not rule out a second independence vote if the SNP wins the 2016 Holyrood elections. All details in the claim are present and accurately reflected in the source document without any alterations or omissions.",
+      "evidence_sentences": [
+        "Scottish voters would rather have a referendum on the EU than another independence vote, a new survey has revealed.",
+        "The idea of having another referendum on Scotland's future in the UK before 2020 was ranked 19th on a list of 23 policies presented to voters.",
+        "it comes after Scottish First Minister Nicola Sturgeon last night refused to rule out staging a second independence vote if the SNP wins the 2016 Holyrood elections."
+      ],
+      "latency_ms": 2969.2
+    },
+    {
+      "index": 39,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "The collector 's paradise in Horfield , Bristol , has gone untouched for more than 80 years . It comes complete with the original bathroom , kitchen , stained-glass windows and even oil-fired central heating . The semi-detached property has a guide price of between £ 200,000 and £ 250,000 .",
+      "rationale": "The claim states that the collector's paradise in Horfield, Bristol, has gone untouched for more than 80 years, which is directly supported by the source document. It also claims that the property comes complete with the original bathroom, kitchen, stained-glass windows, and oil-fired central heating, all of which are explicitly mentioned in the source. Lastly, the claim includes the guide price of between £200,000 and £250,000, which is also confirmed in the source document. Therefore, every detail in the claim is supported by the source document without any contradictions or missing information.",
+      "evidence_sentences": [
+        "The collector’s paradise in Horfield, Bristol, which has gone untouched for more than 80 years comes complete with the original bathroom and kitchen, stained-glass windows and even oil-fired central heating - making it a collector's or antique love's paradise.",
+        "With features that were once commonplace but are now considered decidedly old-fashioned, the semi-detached property has a guide price of between £200,000 and £250,000."
+      ],
+      "latency_ms": 2559.2
+    },
+    {
+      "index": 40,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "boy, 2, slipped into cheetah pit at cleveland metroparks zoo on saturday . his parents jumped in and pulled him to safety before paramedics arrived . though the felines appeared to avoid the boy, cleveland metroparks zoo plans to press child endangering charges against the child's mother .",
+      "rationale": "The claim states that a 2-year-old boy slipped into a cheetah pit at the Cleveland Metroparks Zoo on Saturday, which is supported by the source document. It also mentions that his parents jumped in and pulled him to safety before paramedics arrived, which is also supported as the document states the child was rescued by his parents before firefighters and paramedics arrived. The claim further states that the felines appeared to avoid the boy, which is supported by the statement that the cheetahs did not approach the boy or his parents while in the pit. Finally, the claim asserts that the Cleveland Metroparks Zoo plans to press child endangering charges against the child's mother, which is directly stated in the source document. Therefore, all details in the claim are supported by the source document without any contradictions or missing information.",
+      "evidence_sentences": [
+        "A two-year-old boy is recovering after falling into a cheetah exhibit at the Cleveland Metroparks Zoo after his parents dangled him over the edge, officials said.",
+        "The child was rescued by his parents before firefighters and paramedics arrived on the scene.",
+        "Cleveland Metroparks Zoo has plans to press child endangerment charges against the family on Monday."
+      ],
+      "latency_ms": 2662.3
+    },
+    {
+      "index": 41,
+      "true_label": 1,
+      "pred_label": 0,
+      "correct": false,
+      "confidence": 0.8,
+      "claim": "Serena Williams beat Sabine Lisicki 7 - 6, 1 - 6, 6 - 3 at the Miami Open. The world No 1 recorded her 700th career victory on Wednesday. Williams will face Romania's Simona Halep for a place in the final.",
+      "rationale": "The claim states that Serena Williams beat Sabine Lisicki with the score of 7 - 6, 1 - 6, 6 - 3 at the Miami Open. This is supported by the source, which confirms she won against Lisicki in three sets, although it does not explicitly state the score. The claim also states that Williams recorded her 700th career victory on Wednesday, which is supported by the source. Lastly, the claim mentions that Williams will face Romania's Simona Halep for a place in the final, which is also confirmed in the source. However, the exact score of the match is not provided in the source, making that part of the claim unsupported. Therefore, the claim is partially supported but ultimately unsupported due to the missing score detail.",
+      "evidence_sentences": [
+        "Williams beat Sabine Lisicki in three sets on Wednesday to progress to the semi-finals of the Miami Open.",
+        "Serena Williams became the latest recipient of a giant celebration present after she clocked her 700th career victory.",
+        "Williams will face Romania's Simona Halep for a place in the final after the third-seed beat Sloane Stephens 6-1, 7-5."
+      ],
+      "latency_ms": 2750.7
+    },
+    {
+      "index": 42,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "The letters were expected to bring in anywhere from $300,000 to $600,000, but received no bids at Sotheby's auction Wednesday . The current owner of the signage is Yankee Hall of Famer Reggie Jackson, who purchased the 10-feet-tall letters for an undisclosed amount after the stadium saw its final game in 2008 . The letters had beamed from atop Yankee Stadium near Grand Concourse in the Bronx since 1976, the year before Jackson joined the team . ",
+      "rationale": "The claim states that the letters were expected to bring in between $300,000 and $600,000, which is directly supported by the source document. It also claims that the letters received no bids at the Sotheby's auction on Wednesday, which is also confirmed in the source. The claim mentions that the current owner is Reggie Jackson, who purchased the letters for an undisclosed amount after the stadium's final game in 2008; this is accurately reflected in the source. Lastly, the claim states that the letters had been atop Yankee Stadium near Grand Concourse in the Bronx since 1976, which is also supported by the source. All details in the claim are directly stated in the source document without any alterations or missing information.",
+      "evidence_sentences": [
+        "While the 13 letters were expected to bring in anywhere from $300,000 to $600,000, the only person who raised a paddle - for $260,000 - was a Sotheby's employee trying to jump start the bidding.",
+        "The current owner of the signage is Yankee Hall of Famer Reggie Jackson, who purchased the 10-feet-tall letters for an undisclosed amount after the stadium saw its final game in 2008.",
+        "The letters had beamed from atop Yankee Stadium near Grand Concourse in the Bronx since 1976, the year before Jackson joined the team."
+      ],
+      "latency_ms": 3289.8
+    },
+    {
+      "index": 43,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "Judy Murray reveals she' can't wait to be a granny' after son's wedding. But tennis coach has a couple of caveats - he has to get French Open and Wimbledon out of the way first. She also has plans to introduce her grandchildren to tennis.",
+      "rationale": "The claim states that Judy Murray reveals she 'can't wait to be a granny' after her son's wedding, which is supported by the evidence that she expressed this sentiment. The claim also mentions that she has a couple of caveats regarding her son needing to get the French Open and Wimbledon out of the way first, which is directly stated in the source. Lastly, the claim asserts that she has plans to introduce her grandchildren to tennis, which is also supported by her statement in the source. All details in the claim are directly supported by the source document without any contradictions or missing information.",
+      "evidence_sentences": [
+        "Judy Murray has already wasted no time in revealing she simply ‘can’t wait to be a granny’.",
+        "However, the tennis coach, who helped propel Andy, 27, and his brother, Jamie, 29, to sporting success, has a couple of caveats – he has to get the French Open and Wimbledon out of the way first.",
+        "I will be a very active granny, that’s for sure – and I can’t wait to introduce them to tennis."
+      ],
+      "latency_ms": 2663.6
+    },
+    {
+      "index": 44,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "abase hussen took daughter amira to extremist rally when she was just 13 . the teenager fled to syria with two friends to become a ` jihadi bride ' mr hussen was caught on camera at a violent protest in london in 2012 . he has now admitted taking his daughter to two further rallies .",
+      "rationale": "The claim states that Abase Hussen took his daughter Amira to an extremist rally when she was 13, which is supported by the source document. It also mentions that Amira fled to Syria with two friends to become a 'jihadi bride', which is confirmed in the document. The claim that Mr. Hussen was caught on camera at a violent protest in London in 2012 is also supported, as the document describes his involvement in a flag-burning protest during that year. Finally, the claim that he admitted to taking his daughter to two further rallies is supported by the source, which states he acknowledged attending two additional rallies with her. Therefore, all details in the claim are directly supported by the source document without any contradictions or missing information.",
+      "evidence_sentences": [
+        "Abase Hussen – who blamed police for failing to stop his daughter fleeing to join IS earlier this year – conceded the teenager was ‘maybe’ influenced by the rally organised by banned terror group Al-Muhajiroun.",
+        "Abase Hussen, left, took his daughter Amira, right, to a demonstration when she was aged just 13.",
+        "He has now apologised for attending, but admitted going to two further rallies – with his impressionable daughter in tow."
+      ],
+      "latency_ms": 3274.8
+    },
+    {
+      "index": 45,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "james creag suffers from the condition erythropoietic protoporphyria . it means his skin can not be exposed to direct sunlight . he was given dundee reflective sunscreen , a thick brown paste . but when strangers shouted out abuse such as ` chocolate face ' because of his unusual appearance , he refused to wear it any more .",
+      "rationale": "The claim states that James Creag suffers from erythropoietic protoporphyria, which is supported by the source document that explicitly mentions he suffers from this condition. The claim also states that this condition means his skin cannot be exposed to direct sunlight, which is directly supported by the source document. Furthermore, the claim mentions that he was given Dundee Reflective Sunscreen, a thick brown paste, which is also confirmed in the source document. Lastly, the claim states that he refused to wear the sunscreen after being taunted by strangers who shouted 'chocolate face', which is supported by the source document that describes the abuse he faced and his subsequent decision to stop using the cream. All details in the claim are directly supported by the source document without any contradictions or missing information.",
+      "evidence_sentences": [
+        "James Creag, 11, is so sick of being taunted that he has stopped putting on the special cream - meaning that it is not safe for him to go outside.",
+        "He suffers from the condition Erythropoietic Protoporphyria, whose victims are nicknamed 'real-life vampires' because their skin cannot be exposed to direct sunlight.",
+        "James, from Salford in Greater Manchester, was given Dundee Reflective Sunscreen, a thick brown paste which blocks out the light."
+      ],
+      "latency_ms": 3256.4
+    },
+    {
+      "index": 46,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "Neymar and Dani Alves went to watch El Clasico on Thursday night . Barcelona beat Real Madrid 85-80 in the Euro League contest . Real Madrid remain top of their Euro League division over their bitter rivals , just by points difference . Neymar and his Barcelona team-mates return to La Liga on Sunday .",
+      "rationale": "The first sentence of the claim states that Neymar and Dani Alves went to watch El Clasico on Thursday night, which is directly supported by the source document. The second sentence claims that Barcelona beat Real Madrid 85-80 in the Euro League contest, which is also directly supported by the source. The third sentence states that Real Madrid remain top of their Euro League division over their bitter rivals, just by points difference, which is again directly supported by the source. The final sentence claims that Neymar and his Barcelona team-mates return to La Liga on Sunday, which is also supported by the source. All details in the claim are present and accurately reflected in the source document without any alterations or missing information.",
+      "evidence_sentences": [
+        "Neymar and Alves headed to watch El Clasico on Thursday night alongside the Brazilian's sister Rafaella.",
+        "Barca prevailed with a narrow 85-80 victory in the Euro League contest.",
+        "However Real Madrid remain top of their Euro League division over their bitter rivals, just by points difference."
+      ],
+      "latency_ms": 3296.5
+    },
+    {
+      "index": 47,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "rival clubs claim qpr are making an outrageous attempt to get their man on the inside of the discussions . jim rodwell 's departure from notts county to become chief executive of scunthorpe has created the need for an election for a league one representative . league one clubs have been informed that there are two nominations for the vacant seat -- rodwell and former manchester united director maurice watkins . watkins is a sports lawyer and his firm brabners are representing qpr over their considerable ffp troubles .",
+      "rationale": "The claim accurately states that rival clubs claim QPR is attempting to influence discussions, which is supported by the source. It correctly mentions Jim Rodwell's departure from Notts County to Scunthorpe creating the need for an election for a League One representative, which is also confirmed in the source. The claim lists the two nominations for the vacant seat as Rodwell and Maurice Watkins, which matches the source document. Finally, it states that Watkins is a sports lawyer and that his firm Brabners represents QPR regarding their FFP troubles, which is explicitly stated in the source. All details in the claim are directly supported by the source document without any alterations or missing information.",
+      "evidence_sentences": [
+        "Rival clubs claim QPR, facing Football League fines of up to £50million for multiple breaches of financial fair play regulations, are making an outrageous attempt to get their man on the inside of the discussions.",
+        "Football League board member Jim Rodwell’s departure from Notts County to become chief executive of Scunthorpe has created the need for an election for a League One representative as Rodwell cannot automatically keep his place.",
+        "League One clubs have been informed that there are two nominations for the vacant seat — Rodwell and former Manchester United director Maurice Watkins, now chairman of Barnsley."
+      ],
+      "latency_ms": 3481.8
+    },
+    {
+      "index": 48,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "Chelsea beat Manchester United 1-0 at Stamford Bridge on Saturday . Eden Hazard scored the opening goal of the game after John Terry 's challenge on Radamel Falcao . Thierry Henry , Jamie Redknapp and Graeme Souness agree Terry fouled the striker .",
+      "rationale": "The claim states that Chelsea beat Manchester United 1-0 at Stamford Bridge on Saturday, which is supported by the source document. It also claims that Eden Hazard scored the opening goal after John Terry's challenge on Radamel Falcao, which is also supported as the document states Hazard scored following Terry's challenge. Finally, the claim asserts that Thierry Henry, Jamie Redknapp, and Graeme Souness agree that Terry fouled Falcao, which is directly supported by the source document where all three pundits express their agreement regarding the foul. Therefore, all details in the claim are directly supported by the source document without any contradictions or missing details.",
+      "evidence_sentences": [
+        "After Chelsea forward Eden Hazard had scored give his side a 1-0 lead against Manchester United at Stamford Bridge on Saturday, the Sky Sports punditry team were convinced that there had been a foul in the build-up.",
+        "Chelsea captain John Terry had come in with a strong challenge from behind on United striker Radamel Falcao which sent the Colombian hurtling to the ground.",
+        "Without taking anything away from the sublime spectacle of the goal, pundits Thierry Henry, Jamie Redknapp and Graeme Souness agreed during their half-time analysis that play should have been stopped for Terry's rough tackle on Falcao."
+      ],
+      "latency_ms": 3481.1
+    },
+    {
+      "index": 49,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "Broadway Allotment Association moved from their old site to make way for a car park and five - a - side football pitches. But gardeners say soil at new site is so poor they can't grow a bean and seedlings are rotting in the ground. They are demanding Oldham council pays out compensation for the problems - which have curtailed their growing season.",
+      "rationale": "The claim states that the Broadway Allotment Association was moved from their old site to make way for a car park and five-a-side football pitches, which is supported by the evidence that the old site was bulldozed for this purpose. The claim also mentions that gardeners say the soil at the new site is so poor they can't grow a bean and that seedlings are rotting in the ground, which is directly supported by the evidence stating that many are complaining about the poor soil and bad drainage. Finally, the claim asserts that they are demanding compensation from Oldham council for the problems that have curtailed their growing season, which is also supported by the evidence that they are indeed demanding compensation for these issues. All details in the claim are directly supported by the source document without any contradictions or missing information.",
+      "evidence_sentences": [
+        "The old prize-winning site (pictured) has been bulldozed to make way for a car park and football pitches.",
+        "Many are complaining that the soil in their new allotments is so poor they cannot grow a bean - and that the new plots' drainage is so bad that their seedlings are rotting in the ground.",
+        "They are demanding that Oldham council pays out compensation for the problems - which have seriously curtailed their growing season."
+      ],
+      "latency_ms": 3481.3
+    },
+    {
+      "index": 50,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "most of those released were women and children; the rest were ill or elderly, official says . isis previously released scores of other yazidis since attacking the group's towns last year . yazidis are of kurdish descent, and their religion is considered a pre-islamic sect .",
+      "rationale": "The first sentence of the claim matches the source document exactly, attributing the statement to Rassol Omar. The second sentence is also supported by the source, which states that ISIS previously released scores of Yazidis, specifically mentioning children and the elderly. The third sentence is directly supported by the source, which describes Yazidis as being of Kurdish descent and their religion as a pre-Islamic sect. All details in the claim are present and accurately reflected in the source document.",
+      "evidence_sentences": [
+        "Most of those released were women and children; the rest were ill or elderly, said Rassol Omar, a commander in the Peshmerga force that defends northern Iraq's semi-autonomous Kurdish region.",
+        "ISIS previously released scores of other Yazidis -- largely children and the elderly -- since attacking the group's towns last year.",
+        "Yazidis are of Kurdish descent, and their religion is considered a pre-Islamic sect that draws from Christianity, Judaism and Zoroastrianism."
+      ],
+      "latency_ms": 2662.4
+    },
+    {
+      "index": 51,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "the clip, which features jesse and melissa meek rapping as they drive in a car, has been viewed over 1.7 million times on youtube . 'in happy valley, oregon, livin' it wed, bought our first house and started to build our homestead,' melissa says in the clip . at the end of the video, the meeks smile and share a sonogram of their unborn child .",
+      "rationale": "The first sentence of the claim states that the clip has been viewed over 1.7 million times on YouTube, which is directly supported by the source document. The second sentence quotes Melissa saying, 'In Happy Valley, Oregon, livin' it wed, bought our first house and started to build our homestead,' which is also directly stated in the source. The third sentence claims that at the end of the video, the Meeks smile and share a sonogram of their unborn child, which is confirmed in the source document. All details in the claim are accurately reflected in the source without any additions or alterations.",
+      "evidence_sentences": [
+        "the clip, which features Jesse and Melissa Meek rapping as they drive in a car, has been viewed over 1.7 million times on YouTube.",
+        "'In Happy Valley, Oregon, livin' it wed, bought our first house and started to build our homestead,' Melissa says in the clip.",
+        "At the end of the video, the Meeks smile and share a sonogram of their unborn child."
+      ],
+      "latency_ms": 3579.7
+    },
+    {
+      "index": 52,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "princess eugenie , 25 , was spotted in new york on thursday . she wore a black bowler hat , leather top and a black and cream miniskirt . she carried a shopping tote from intermix , suggesting she made purchases . the young royal recently turned 25 .",
+      "rationale": "The claim states that Princess Eugenie, aged 25, was spotted in New York on Thursday, which is supported by the source document that confirms her age and the day she was seen. The claim also mentions her outfit, specifically a black bowler hat, leather top, and a black and cream miniskirt, which is directly stated in the source. Furthermore, the claim notes that she carried a shopping tote from Intermix, which is also confirmed in the source, indicating she made purchases. Lastly, the claim asserts that she recently turned 25, which is explicitly stated in the source document. All details in the claim are directly supported by the source document without any contradictions or missing information.",
+      "evidence_sentences": [
+        "The 25-year-old cousin of Princes William and Harry was seen texting on her mobile as she navigated the concrete jungle on Thursday.",
+        "Princess Eugenie, who recently turned 25, was engrossed in her phone after indulging in some retail therapy at Intermix in New York.",
+        "The fashion fan carried a shopping tote from Intermix, suggesting she made a few purchases at the store."
+      ],
+      "latency_ms": 3791.9
+    },
+    {
+      "index": 53,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "keith anthony allen , 27 , of columbus pleaded not guilty monday to charges including rape , felonious assault and gross sexual imposition . allen is accused of raping two 12-year-old girls since september and fondling a third girl . he remains jailed with no bond , and court records listed no attorney for him .",
+      "rationale": "The claim accurately states that Keith Anthony Allen, 27, of Columbus pleaded not guilty on Monday to charges including rape, felonious assault, and gross sexual imposition, which is directly supported by the source document. It also correctly mentions that he is accused of raping two 12-year-old girls since September and fondling a third girl, as stated in the source. Furthermore, the claim that he remains jailed with no bond and that court records listed no attorney for him is also directly supported by the source document. Therefore, every detail in the claim is fully supported by the source document.",
+      "evidence_sentences": [
+        "Keith Anthony Allen, 27, of Columbus pleaded not guilty Monday to charges including rape, felonious assault and gross sexual imposition.",
+        "Allen is accused of raping two 12-year-old girls since September and fondling a third girl.",
+        "He remains jailed with no bond, and court records listed no attorney for him."
+      ],
+      "latency_ms": 2765.8
+    },
+    {
+      "index": 54,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "doncaster rovers drew 0-0 with fleetwood town at the keepmoat stadium . the yorkshire side are mid-table mediocrity in league one . doncaster's media team faced a tough challenge compling the match highlights .",
+      "rationale": "The claim states that Doncaster Rovers drew 0-0 with Fleetwood Town at the Keepmoat Stadium, which is directly supported by the source document. It also mentions that the Yorkshire side is in mid-table mediocrity in League One, which is explicitly stated in the source. Lastly, the claim that Doncaster's media team faced a tough challenge compiling the match highlights is also supported by the source. All details in the claim are directly stated in the source document without any alterations or missing information.",
+      "evidence_sentences": [
+        "An uninspired campaign has seen the Yorkshire side firmly entrenched in mid-table mediocrity in League One.",
+        "And so it proved as the two sides played out a goalless draw at the Keepmoat Stadium.",
+        "Doncaster's media team faced a tough challenge compling the match highlights of 0-0 draw."
+      ],
+      "latency_ms": 2456.8
+    },
+    {
+      "index": 55,
+      "true_label": 0,
+      "pred_label": 0,
+      "correct": true,
+      "confidence": 0.8,
+      "claim": "Fortnum & Mason's Chotch Egg is the world ’s first gourmet chocolate Scotch egg. The Wyke Farms Cheaster Egg is two feet tall and made with 300 g of award winning cheddar. Godiva's Alter Eggo can be made at stores or customised with hair, eyes and a smile.",
+      "rationale": "The first sentence of the claim about Fortnum & Mason's Chotch Egg being the world's first gourmet chocolate Scotch egg is directly supported by the source document. The second sentence states that the Wyke Farms Cheaster Egg is two feet tall and made with 300g of cheddar; however, the source specifies it is made with '85g x 300g blocks of award winning Wyke Farms cheddar', which implies a total weight of 300g but does not state it as '300g of cheddar' alone. This slight discrepancy in wording leads to a lack of full support for this part of the claim. The third sentence about Godiva's Alter Eggo being customizable at stores is supported, as the source mentions that Godiva will create the Alter-Eggo at their stores and allows customization with hair, eyes, and a smile. Therefore, while the first and third parts of the claim are supported, the second part is not fully supported due to the wording issue regarding the cheddar.",
+      "evidence_sentences": [
+        "Fortnum & Mason's Chotch Egg is the world’s first gourmet chocolate Scotch egg.",
+        "Wyke Farms Cheese egg, POA. The Giant Cheaster Egg is two feet tall and made with 85g x 300g blocks of award winning Wyke Farms cheddar.",
+        "Godiva chocolatiers will create your Alter-Eggo by dipping their Easter eggs in tempered chocolate and making hair from crushed Speculoos biscuit, or milk chocolate flakes, then delicately adding your own choice of eyes."
+      ],
+      "latency_ms": 4914.1
+    },
+    {
+      "index": 56,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "Lazio beat Napoli 1 - 0 on Wednesday to reach the Coppa Italia final. They will now face Juventus in the final on June 7. Defender Mauricio captured the Lazio fans' celebrations using a selfie stick. Lazio face Empoli at the Stadio Olimpico on Sunday.",
+      "rationale": "The claim states that Lazio beat Napoli 1-0 on Wednesday to reach the Coppa Italia final, which is directly supported by the source document. It also correctly states that they will face Juventus in the final on June 7, as mentioned in the source. The claim about defender Mauricio capturing the celebrations using a selfie stick is also supported by the source. Lastly, the claim that Lazio face Empoli at the Stadio Olimpico on Sunday is consistent with the source, which mentions Lazio taking to the Stadio Olimpico pitch to face Empoli on Sunday. Therefore, all details in the claim are directly supported by the source document.",
+      "evidence_sentences": [
+        "The Roman outfit clinched a spot in the final of the Coppa Italia on Wednesday with 1-0 victory over Napoli, a result which sealed a 2-1 triumph on aggregate.",
+        "They will now face Juventus in the Coppa final on June 7.",
+        "defender Mauricio managed to capture the celebrations of the Lazio supporters using a selfie stick after they secured their progression."
+      ],
+      "latency_ms": 3276.0
+    },
+    {
+      "index": 57,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "Luigi Costa, 71, is accused of killing his elderly neighbour Terrence Freebody in Red Hill, Canberra in July 2012 . A psychiatrist told the court that the triple 0 calls which Costa made 'almost certainly' during the incident proved that his mood fluctuated from 'moment to moment' He also said the trail of faeces from the crime scene to the toilet were police found Costa suggested his confused mental state . The jury can return a not guilty verdict if Costa's unstable mindset at time of the attack can be proven . ",
+      "rationale": "The claim accurately states that Luigi Costa, 71, is accused of killing his elderly neighbour Terrence Freebody in Red Hill, Canberra in July 2012, which is directly supported by the source document. The assertion regarding the psychiatrist's statement about the triple 0 calls and Costa's fluctuating mood is also supported, as it is explicitly mentioned in the source. Furthermore, the claim that the jury can return a not guilty verdict if Costa's unstable mindset at the time of the attack can be proven is directly stated in the source document. However, there is a minor grammatical error in the claim regarding the phrase 'were police found Costa suggested his confused mental state', which should be corrected for clarity. Despite this, the factual content remains intact and supported by the source.",
+      "evidence_sentences": [
+        "Luigi Costa, 71, is accused of stomping on his elderly neighbour Terrence Freebody's head, cutting his throat and stabbing him multiple times in the dining room of his home on Mugga Way in Red Hill, Canberra on July 2012.",
+        "Professor Mullin told the court that the triple 0 calls which Costa made 'almost certainly' during the incident proved that his mood fluctuated from 'moment to moment'.",
+        "The jury can return a not guilty verdict if Costa's unstable mindset at time of the attack can be proven."
+      ],
+      "latency_ms": 3277.0
+    },
+    {
+      "index": 58,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "Dawn , who has had seven miscarriages , was appearing on The Jeremy Kyle show . She accused long-term chum , convicted burglar Jamie , of stealing from her . When a lie detector test revealed he had done the deed , she burst into tears . She was going to spend the money on a £ 500 grave stone .",
+      "rationale": "The claim states that Dawn has had seven miscarriages, which is supported by the source document. It also states that she was appearing on The Jeremy Kyle show, which is confirmed in the source. The claim mentions that she accused a long-term friend, Jamie, of stealing from her, which is also supported as the source states she accused Jamie of taking the money. The claim asserts that a lie detector test revealed he had done the deed, which is confirmed by the source. Finally, the claim states she was going to spend the money on a £500 grave stone, which is supported as the source mentions that £207 was set aside for a £500 grave stone. All details in the claim are directly supported by the source document without any contradictions or missing information.",
+      "evidence_sentences": [
+        "A woman who suffered seven miscarriages has spoken of her distress after a family friend stole the money set aside for her babies' grave stone.",
+        "The bereaved mother, named Dawn, was appearing on The Jeremy Kyle show and accused long-term chum, convicted burglar Jamie, of making off with the cash.",
+        "When one of Mr Kyle's famous lie detector tests revealed that Jamie, who lives with Dawn and her partner who is also called Jamie, had done the deed, she burst into tears."
+      ],
+      "latency_ms": 3378.9
+    },
+    {
+      "index": 59,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "scores of downtrodden syrians wait in line for hours for food in raqqa . it 's a far cry from the all-conquering image isis would like the world to believe . pictures posted on twitter by anti-isis campaign group raqqa is being slaughtered silently .",
+      "rationale": "The claim states that 'scores of downtrodden Syrians wait in line for hours for food in Raqqa,' which is directly supported by the source document. It also claims that 'it's a far cry from the all-conquering image ISIS would like the world to believe,' which is also supported as the source mentions the disparity between the reality and ISIS's propaganda. Lastly, the claim that 'pictures posted on Twitter by anti-ISIS campaign group Raqqa is Being Slaughtered Silently' is confirmed by the source, which explicitly states that the pictures were posted by this group. All details in the claim are directly supported by the source document without any alterations or missing information.",
+      "evidence_sentences": [
+        "scores of downtrodden Syrians wait in line for hours for food in the terror group's self-declared capital Raqqa.",
+        "It's a far cry from the all-conquering image of prosperity its jihadi PR machine would like the world to believe.",
+        "The pictures were posted on Twitter by a member of the anti-ISIS campaign group Raqqa is Being Slaughtered Silently who risk their lives every day by documenting atrocities from inside the city."
+      ],
+      "latency_ms": 3173.9
+    },
+    {
+      "index": 60,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "Jordan Henderson is set to sign a new long-term contract at Liverpool . The midfielder had 14 months remaining on his current deal . Henderson 's new deal is likely to be worth in the region of £ 100,000-a-week . The 24-year-old could replace Steven Gerrard as Liverpool captain .",
+      "rationale": "The claim states that Jordan Henderson is set to sign a new long-term contract at Liverpool, which is supported by the evidence that he has agreed to a new long-term contract. The claim also mentions that he had 14 months remaining on his current deal, which is directly stated in the source. The claim further asserts that Henderson's new deal is likely to be worth in the region of £100,000-a-week, which is confirmed by the source stating it is worth around £100,000-a-week. Lastly, the claim indicates that the 24-year-old could replace Steven Gerrard as Liverpool captain, which is also supported by the source mentioning he could replace Gerrard when he departs. All details in the claim are directly supported by the source document without any contradictions or missing information.",
+      "evidence_sentences": [
+        "Jordan Henderson has provided Liverpool with a lift after their FA Cup heartache by agreeing a new long-term contract.",
+        "The club's vice-captain had 14 months remaining on his current contract and his advisors had been in talks with Liverpool since the beginning of this season.",
+        "Henderson's new deal is worth around £100,000-a-week and will run until the summer of 2020."
+      ],
+      "latency_ms": 3481.4
+    },
+    {
+      "index": 61,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "three men accused of being agents of the syrian government have been executed in a shocking new video . the barbaric footage , released earlier today , shows the men kneeling in the middle of a dusty road in deir ez-zor , syria . it comes just one day after the extremist group claim to have shot and beheaded more than 30 ethiopian christians in libya .",
+      "rationale": "The claim states that three men accused of being agents of the Syrian government have been executed, which is directly supported by the source document. It also mentions that the footage was released earlier today, which is confirmed in the source. The claim specifies that the men were kneeling in the middle of a dusty road in Deir ez-Zor, Syria, which is also explicitly stated in the source. Finally, the claim refers to an event occurring one day prior involving the shooting and beheading of more than 30 Ethiopian Christians in Libya, which is accurately reflected in the source document. All details in the claim are directly supported by the source without any contradictions or missing information.",
+      "evidence_sentences": [
+        "Three men accused of being agents of the Syrian government have been executed in a shocking new video, Islamic State has claimed.",
+        "The barbaric footage, released earlier today, shows the men kneeling in the middle of a dusty road in Deir ez-Zor, Syria.",
+        "It comes just one day after the extremist group claim to have shot and beheaded more than 30 Ethiopian Christians in Libya."
+      ],
+      "latency_ms": 2970.1
+    },
+    {
+      "index": 62,
+      "true_label": 0,
+      "pred_label": 0,
+      "correct": true,
+      "confidence": 0.8,
+      "claim": "Alex Goode, Marcelo Bosch and Maxime Machenaud crossed for Sarries. Charlie Hodgson kicked the first penalty of the match to give Sarries a 3 - 0 lead. Fabrice Metz was sin - binned with 10 seconds left on the clock. Bosch kicked the match - winning penalty from long - range to snatch Saracens a semi - final berth.",
+      "rationale": "The claim states that Alex Goode, Marcelo Bosch, and Maxime Machenaud crossed for Sarries. However, the source document only mentions that Charlie Hodgson kicked penalties and Maxime Machenaud scored a try, but does not confirm that Alex Goode crossed for a try. Therefore, this part of the claim is unsupported. The claim correctly states that Charlie Hodgson kicked the first penalty of the match to give Saracens a 3-0 lead, which is supported by the source. The claim also correctly states that Fabrice Metz was sin-binned with 10 seconds left on the clock, which is supported by the source. Lastly, the claim correctly states that Bosch kicked the match-winning penalty from long-range to secure Saracens a semi-final berth, which is also supported by the source. However, due to the unsupported detail regarding Alex Goode, the overall claim cannot be considered fully supported.",
+      "evidence_sentences": [
+        "Charlie Hodgson kicked two first-half penalties – either side of a 27th minute try for Maxime Machenaud after Saracens lost an attacking scrum.",
+        "Marcelo Bosch kicks the match-winning penalty from long-range to snatch Saracen's a semi-final berth.",
+        "Referee Nigel Owens was escorted off the pitch by security but his call –penalising replacement lock Fabrice Metz with 10 seconds left on the clock – was the correct decision and ensured a classic finale to match bereft or flair and finesse."
+      ],
+      "latency_ms": 4094.7
+    },
+    {
+      "index": 63,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "Japanese photographer Y ? ki Aoyama's latest series of images capture po-faced teenagers next to their fathers leaping into the air . In each picture the daughter looks directly into the camera smiling while her father pulls a dramatic pose . The 37-year-old's images are said to be part of a book which roughly translates as Daughter and Salary Man . ",
+      "rationale": "The claim accurately states that Japanese photographer Yûki Aoyama's latest series captures po-faced teenagers next to their fathers leaping into the air, which is directly supported by the source document. It also correctly mentions that in each picture, the daughter looks directly into the camera smiling while her father pulls a dramatic pose, as stated in the source. Furthermore, the claim notes that the images are part of a book that roughly translates to Daughter and Salary Man, which is also confirmed by the source. All details in the claim are directly supported by the source document without any additional or altered information.",
+      "evidence_sentences": [
+        "Japanese photographer Yûki Aoyama's latest series of images capture po-faced teenagers pictured next to their fathers leaping into the air.",
+        "In each picture the daughter looks directly into the camera smiling while her father pulls a dramatic pose.",
+        "The 37-year-old's images are said to be part of a book which roughly translates as Daughter and Salary Man."
+      ],
+      "latency_ms": 2765.3
+    },
+    {
+      "index": 64,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 0.9,
+      "claim": "Bright yellow camera had previously enforced a 30mph speed limit . But it has not been working in Handsworth, Birmingham, for two years . Every single fixed device in the West Midlands was switched off in 2013 . ",
+      "rationale": "The first sentence of the claim states that the bright yellow camera had previously enforced a 30mph speed limit, which is directly supported by the source document. The second sentence claims that it has not been working in Handsworth, Birmingham, for two years, which is also supported by the source document stating that the speed camera has not been working for more than two years. The third sentence claims that every single fixed device in the West Midlands was switched off in 2013; the source document confirms that around 300 speed and traffic cameras were turned off across the region in March 2013, which supports the claim but does not explicitly state 'every single fixed device.' However, the context implies that all fixed cameras were included in this action. Therefore, the claim is largely supported by the source document, with the third sentence being a reasonable interpretation of the information provided.",
+      "evidence_sentences": [
+        "The bright yellow gatso had previously enforced the 30mph speed limit for motorists along the residential road in Handsworth, Birmingham.",
+        "The speed camera has not been working for more than two years.",
+        "Around 300 speed and traffic camera, using old technology, were turned off across the region in March 2013."
+      ],
+      "latency_ms": 3071.4
+    },
+    {
+      "index": 65,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "Wales' Euro 2016 qualifier with Belgium has been declared a 33,000 sell-out . The top two sides in Group B meet at the Cardiff City Stadium on June 12 . Wales are in their best position to qualify for a major tournament since the 1958 World Cup finals in Sweden . ",
+      "rationale": "The first sentence of the claim states that Wales' Euro 2016 qualifier with Belgium has been declared a 33,000 sell-out, which is directly supported by the first sentence of the source document. The second sentence claims that the top two sides in Group B meet at the Cardiff City Stadium on June 12, which is also directly supported by the source document. The third sentence states that Wales are in their best position to qualify for a major tournament since the 1958 World Cup finals in Sweden, which is again directly supported by the source document. All details in the claim are present and accurately reflected in the source document without any alterations or missing information.",
+      "evidence_sentences": [
+        "Wales' crunch Euro 2016 qualifier with Belgium this summer has been declared a 33,000 sell-out.",
+        "The top two sides in Group B meet at the Cardiff City Stadium on June 12 with Wales in their best position to qualify for a major tournament since the 1958 World Cup finals in Sweden."
+      ],
+      "latency_ms": 3988.7
+    },
+    {
+      "index": 66,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "Altrincham's 6,000-capacity home may not be Old Trafford, but it does have a proud history of its own . United lined up with three at the back and supporting wingbacks in a formation seen more than once this season in the first team . Just before the hour mark England Under 17 star Callum Gribbin made and scored the first . ",
+      "rationale": "The first sentence of the claim about Altrincham's 6,000-capacity home is directly supported by the source document. The second sentence regarding United's formation of three at the back and supporting wingbacks is also directly stated in the source. The third sentence about Callum Gribbin making and scoring the first goal just before the hour mark is explicitly mentioned in the source as well. All details in the claim are accurately reflected in the source document without any additions or alterations.",
+      "evidence_sentences": [
+        "Altrincham's compact 6,000-capacity home may not be Old Trafford, but it does have a proud history of its own.",
+        "his side lined up with three at the back and supporting wingbacks in a formation seen more than once this season in the first team.",
+        "Just before the hour mark England Under 17 star Callum Gribbin made and scored the first."
+      ],
+      "latency_ms": 2564.2
+    },
+    {
+      "index": 67,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "Villagers in Ansai, central China, dug a 46 m well to get fresh drinking water. But when they pumped it to the surface they found it was so polluted they could set it on fire.",
+      "rationale": "The claim states that villagers in Ansai, central China, dug a 46 m well to get fresh drinking water, which is directly supported by the source document. It also states that when they pumped the water to the surface, they found it was so polluted they could set it on fire, which is also directly supported by the source document. All details in the claim are accurately reflected in the source document without any additional or altered information.",
+      "evidence_sentences": [
+        "Villagers in Ansai, Shaanxi Province, in central China, dug a 46m well in order to get fresh drinking water, but when the pumped it to the surface the found it was so polluted it could be set on fire.",
+        "After drawing the first fresh water out of their new well, the villagers discovered they were able to set it on fire because it was so polluted."
+      ],
+      "latency_ms": 2764.9
+    },
+    {
+      "index": 68,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "Fashion duo Jess and Stef Dadon have teamed up with New York company' Print All Over Me' The sisters are heading to LA soon for summer to launch new shoe line' Twoobs'",
+      "rationale": "The claim states that Jess and Stef Dadon have teamed up with 'Print All Over Me', which is directly supported by the source document. It also mentions that the sisters are heading to LA soon for summer to launch their new shoe line 'Twoobs', which is also explicitly stated in the source. All details in the claim are accurately reflected in the source document without any additional or altered information.",
+      "evidence_sentences": [
+        "the Melbourne based fashion duo Jess, 22, and Stef, 27, Dadon are now set to take their crazy style collaborations to a new level.",
+        "The sisters have teamed up with 'Print All Over Me' - an innovative online New York-based company that allows you to digitally design your own prints.",
+        "The sisters are heading to LA soon for summer to launch new shoe line 'Twoobs'."
+      ],
+      "latency_ms": 2350.8
+    },
+    {
+      "index": 69,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "Luke Rockhold beat Lyoto Machida by second - round submission in New Jersey. He now wants a title shot and a shot at the middleweight title. MMA would have to become legalized in New York for that to happen.",
+      "rationale": "The claim states that Luke Rockhold beat Lyoto Machida by second-round submission in New Jersey, which is directly supported by the source document. It also claims that Rockhold wants a title shot and a shot at the middleweight title, which is also supported as the source states he wants a shot at the middleweight title. Lastly, the claim mentions that MMA would have to become legalized in New York for that to happen, which is supported by the source document that states MMA would need to be legalized in New York for the bout to occur. All details in the claim are directly supported by the source document without any contradictions or missing information.",
+      "evidence_sentences": [
+        "Luke Rockhold beat Lyoto Machida by second-round submission in New Jersey.",
+        "Rockhold wants a shot at the middleweight title.",
+        "MMA would have to become legalized in New York for that bout to happen."
+      ],
+      "latency_ms": 2461.6
+    },
+    {
+      "index": 70,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "Louis van Gaal was handed a list of players he should sign by a supporter. Man United fan Moshin Tanveer suffers from Duchenne Muscular Dystrophy. Mats Hummels, Gareth Bale, Paul Pogba, Nathaniel Clyne, Memphis Depay and Jackson Martinez are among the players the Dutchman should sign.",
+      "rationale": "The claim states that Louis van Gaal was handed a list of players by a supporter, which is supported by the source document. It specifically mentions Moshin Tanveer as the supporter who provided the list and confirms that he suffers from Duchenne Muscular Dystrophy, which is also supported by the document. The claim lists Mats Hummels, Gareth Bale, Paul Pogba, Nathaniel Clyne, Memphis Depay, and Jackson Martinez as players the Dutchman should sign, which matches exactly with the names mentioned in the source document. Therefore, all details in the claim are directly supported by the source document without any contradictions or missing information.",
+      "evidence_sentences": [
+        "Moshin Tanveer - who suffers from Duchenne Muscular Dystrophy - used the special occasion to provide the former Holland boss with a star-studded cast of Europe's top property he should sign in order to bring the Barclays Premier League title back to Old Trafford.",
+        "Van Gaal reads out the names of Mats Hummels, Nathaniel Clyne, Paul Pogba, Gareth Bale, Memphis Depay and Jackson Martinez, before thanking the supporter for his advice.",
+        "The supporter also posed with David de Gea as part of a day organised by the club's foundation."
+      ],
+      "latency_ms": 3582.7
+    },
+    {
+      "index": 71,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "Jordan Henderson will sign a new long-term contract at Liverpool . The midfielder's new deal is expected to be worth around £100,000-a-week . Brendan Rodgers is keen to tie-down Henderson with up to 10 players set to leave Anfield this summer . Raheem Sterling talks are not expected to resume until the summer . ",
+      "rationale": "The claim states that Jordan Henderson will sign a new long-term contract at Liverpool, which is supported by the evidence that he is set to sign a new long-term contract at Anfield. The claim also mentions that the midfielder's new deal is expected to be worth around £100,000-a-week, which is directly supported by the source stating his new deal is worth around £100,000-a-week. Furthermore, the claim asserts that Brendan Rodgers is keen to tie-down Henderson with up to 10 players set to leave Anfield this summer, which is also supported by the source. Lastly, the claim states that Raheem Sterling talks are not expected to resume until the summer, which is confirmed in the source. Therefore, all details in the claim are directly supported by the source document.",
+      "evidence_sentences": [
+        "Jordan Henderson is set to sign a new long-term contract at Anfield.",
+        "Henderson's new deal is worth around £100,000-a-week and will run until the summer of 2020.",
+        "Liverpool boss Brendan Rodgers (right) is keen to tie-down Henderson with up to 10 players set to leave."
+      ],
+      "latency_ms": 3173.5
+    },
+    {
+      "index": 72,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "paul merson had a dig at andros townsend after his appearance for tottenham . townsend was brought on in the 83rd minute for tottenham against burnley . 'just been watching the game, did you miss the coach? #rubberdub #7minutes,' merson wrote on twitter .",
+      "rationale": "The claim states that Paul Merson had a dig at Andros Townsend after his appearance for Tottenham, which is supported by the source document. It also correctly states that Townsend was brought on in the 83rd minute for Tottenham against Burnley, as explicitly mentioned in the source. Furthermore, the quote attributed to Merson on Twitter is accurately reflected in the claim. All details in the claim are directly supported by the source document without any alterations or missing information.",
+      "evidence_sentences": [
+        "Paul Merson had another dig at Andros Townsend after his appearance for Tottenham against Burnley.",
+        "Townsend was brought on in the 83rd minute for Tottenham as they drew 0-0 against Burnley.",
+        "'Just been watching the game, did you miss the coach? #RubberDub #7minutes,' Merson put on Twitter."
+      ],
+      "latency_ms": 2355.9
+    },
+    {
+      "index": 73,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "bayern munich beat porto 6-1 in the champions league on tuesday night . pep guardiola ripped a hole in his trousers during the game in germany . the bayern boss joked afterwards: 'i'll have to buy new ones for the next match' thiago alcantara, jerome boateng, thomas muller, xabi alonso and a brace from robert lewandowski scored for bayern .",
+      "rationale": "The claim states that Bayern Munich beat Porto 6-1 in the Champions League on Tuesday night, which is supported by the source document. It also mentions that Pep Guardiola ripped a hole in his trousers during the game in Germany, which is also confirmed in the source. The claim includes a direct quote from Guardiola about needing to buy new trousers, which is accurately reflected in the source. Finally, the claim lists the players who scored for Bayern: Thiago Alcantara, Jerome Boateng, Thomas Muller, Xabi Alonso, and Robert Lewandowski, which matches the information provided in the source. All details in the claim are directly supported by the source document without any contradictions or missing information.",
+      "evidence_sentences": [
+        "Bayern managed to book a place in the Champions League semi-finals thanks to goals by Thiago Alcantara, Jerome Boateng, Thomas Muller, Xabi Alonso and a brace from Robert Lewandowski.",
+        "Guardiola joked after the Champions League clash: 'I'll have to buy new ones for the next match.'",
+        "Bayern Munich manager Pep Guardiola ripped a hole during the Champions League match in Germany."
+      ],
+      "latency_ms": 2915.1
+    },
+    {
+      "index": 74,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "oxford scientists say a mercury-like body struck the young earth . the object would have been the heat source for our planet 's core . the same object could have been responsible for creating the moon . it also explains where some rare-earth elements came from . the study was published in the journal nature .",
+      "rationale": "The claim states that Oxford scientists say a Mercury-like body struck the young Earth, which is directly supported by the source document. It also claims that this object would have been the heat source for Earth's core, which is explicitly stated in the source. The assertion that the same object could have been responsible for creating the moon is also supported by the source. Furthermore, the claim mentions that this explains where some rare-earth elements came from, which aligns with the source's discussion on the origins of rare-earth elements in Earth's mantle. Lastly, the claim that the study was published in the journal Nature is confirmed in the source. All details in the claim are directly supported by the source document without any contradictions or missing information.",
+      "evidence_sentences": [
+        "Oxford scientists say a Mercury-like body struck the young Earth (artist's illustration shown).",
+        "The object would have been the heat source for our planet's core.",
+        "The same object could have been responsible for creating the moon."
+      ],
+      "latency_ms": 2920.9
+    },
+    {
+      "index": 75,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "Lyoto Machida takes on Luke Rockhold in New Jersey on Saturday night. The 36 - year - old is a previous light - heavyweight champion, a division in which the limit is 205 lb. Machida earlier told Sportsmail he hopes victory over Rockhold would lead to a title shot. The Brazilian tipped the scales on the welterweight limit of 185 lb.",
+      "rationale": "The claim states that Lyoto Machida takes on Luke Rockhold in New Jersey on Saturday night, which is supported by the source document. It also mentions that Machida is 36 years old and a previous light-heavyweight champion, which is confirmed in the source. The claim asserts that Machida hopes victory over Rockhold would lead to a title shot, which is also directly stated in the source. Finally, the claim states that Machida tipped the scales on the welterweight limit of 185 lb, which is explicitly mentioned in the source. All details in the claim are directly supported by the source document without any contradictions or missing information.",
+      "evidence_sentences": [
+        "Machida later tipped the scales on the welterweight limit of 185lb as he prepares to take on Luke Rockhold in New Jersey on Saturday night.",
+        "The 36-year-old is a previous light-heavyweight champion, a division in which the limit is 205lb.",
+        "Machida earlier told Sportsmail he hopes victory over Rockhold would lead to a title shot."
+      ],
+      "latency_ms": 2969.8
+    },
+    {
+      "index": 76,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "na chu had just returned from a trip to the zoo when her grandmother accidentally locked her in the house by herself . the five-year-old panicked and ran to the window but fell between the protective metal slats of the residential property . neighbours rushed to help after they spotted the little girl hanging in the air with her head trapped between the bars .",
+      "rationale": "The first sentence of the claim is directly supported by the source document, which states that Na Chu had just returned from the zoo and was accidentally locked in by her grandmother. The second sentence is also supported, as the source confirms that the five-year-old panicked and fell between the protective metal slats. The third sentence is supported as well, with the source stating that neighbours rushed to help after spotting the girl hanging with her head trapped between the bars. All details in the claim are accurately reflected in the source document without any alterations or missing information.",
+      "evidence_sentences": [
+        "Na Chu had just returned from a trip to the zoo when her grandmother accidentally locked her in the house by herself in the Xiangtan, south China.",
+        "The five-year-old panicked and ran to the window but fell between the protective metal slats of the residential property, the People's Daily Online reports.",
+        "Neighbours rushed to help after they spotted the little girl hanging in the air with her head trapped between the bars."
+      ],
+      "latency_ms": 2764.4
+    },
+    {
+      "index": 77,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "five-year-old child is called mai zizhuo and he has been shooting hoops since he was two and a half years old . \nthe pint-sized player scored a succession of hoops before running around dribbling two basketballs . \nhis incredible skills have won him legions of fans across basketball-mad china .",
+      "rationale": "The first sentence of the claim states that the five-year-old child is called Mai Zizhuo and that he has been shooting hoops since he was two and a half years old. This is directly supported by the source document. The second sentence claims that the pint-sized player scored a succession of hoops before running around dribbling two basketballs, which is also directly stated in the source. The third sentence asserts that his incredible skills have won him legions of fans across basketball-mad China, which is confirmed in the source as well. All details in the claim are present and accurately reflected in the source document.",
+      "evidence_sentences": [
+        "the five-year-old child is called mai zizhuo and he has been shooting hoops since he was two and a half years old , reported the people 's daily online .",
+        "the pint-sized player scored a succession of hoops before running around dribbling two basketballs",
+        "his incredible skills have won him legions of fans across basketball-mad china ."
+      ],
+      "latency_ms": 2559.4
+    },
+    {
+      "index": 78,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "michelle filkins, 44, of west wareham has been charged with breaking and entering, larceny over $ 250, and malicious destruction of property. she was discovered at the court street property in edgartown by owner mark conklin on april 17. a construction worker in the neighborhood has told police that he saw filkins outside with items from the home.",
+      "rationale": "The claim states that Michelle Filkins, 44, of West Wareham, has been charged with breaking and entering, larceny over $250, and malicious destruction of property. This is directly supported by the source document. The claim also mentions that she was discovered at the Court Street property in Edgartown by owner Mark Conklin on April 17, which is also explicitly stated in the source. Lastly, the claim includes that a construction worker in the neighborhood saw Filkins outside with items from the home, which is supported by the source document that mentions a construction worker reported seeing her with items from the home. All details in the claim are directly supported by the source document without any contradictions or missing information.",
+      "evidence_sentences": [
+        "michelle filkins , 44 , of west wareham has been charged with breaking and entering , larceny over $ 250 , and malicious destruction of property .",
+        "she was discovered at the court street property in edgartown by owner mark conklin on april 17 .",
+        "a construction worker in the neighborhood has told police that he saw filkins outside with items from the home , and that she appeared to be having a yard sale or giving the items away ."
+      ],
+      "latency_ms": 3071.7
+    },
+    {
+      "index": 79,
+      "true_label": 0,
+      "pred_label": 0,
+      "correct": true,
+      "confidence": 0.8,
+      "claim": "Celtic beat St Mirren 2 - 0 at the Paisley Stadium on Friday night. Ronny Deila's side are now eight points clear at the top of the Scottish Premiership. But Deila was unhappy with the state of the pitches in Scotland. He claimed it would be better to play on artificial surfaces in Norway.",
+      "rationale": "The claim states that Celtic beat St Mirren 2-0 at the Paisley Stadium on Friday night. The source confirms that Celtic won 2-0 against St Mirren, but it does not explicitly mention 'Paisley Stadium' as the location; it only refers to 'the Paisley surface.' Therefore, this detail is not fully supported. The claim also states that Ronny Deila's side are now eight points clear at the top of the Scottish Premiership, which is supported by the source. Furthermore, the claim mentions that Deila was unhappy with the state of the pitches in Scotland, which is also supported. Lastly, the claim asserts that Deila claimed it would be better to play on artificial surfaces in Norway, which is supported by the source. However, the lack of explicit mention of 'Paisley Stadium' in the source leads to the conclusion that the claim is not fully supported.",
+      "evidence_sentences": [
+        "Celtic moved eight points clear of Aberdeen.",
+        "Deila felt their cause wasn’t helped by the state of the Paisley surface.",
+        "Deila berated the state of pitches in Scotland and claimed it would be better to play on artificial surfaces."
+      ],
+      "latency_ms": 2891.4
+    },
+    {
+      "index": 80,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "nbc journalist jeff rossen filmed an airport worker at laguardia airport in new york doing push-ups on the runway after loading a plane . footage shows the employee wearing his high-visibility jacket and gloves while performing the aerobic stunt . the video - filmed april 19 - quickly garnered dozens of ` likes ' on facebook .",
+      "rationale": "The claim accurately states that NBC journalist Jeff Rossen filmed an airport worker at LaGuardia Airport in New York doing push-ups on the runway after loading a plane, which is directly supported by the source document. It also correctly mentions that the footage shows the employee wearing a high-visibility jacket and gloves while performing the push-ups, as stated in the source. Furthermore, the claim notes that the video was filmed on April 19 and that it quickly garnered dozens of 'Likes' on Facebook, both of which are explicitly mentioned in the source document. Therefore, every detail of the claim is fully supported by the source.",
+      "evidence_sentences": [
+        "NBC journalist Jeff Rossen filmed an airport worker at LaGuardia Airport in New York doing push-ups on the runway after loading up a plane.",
+        "Footage shows the employee wearing his high-visibility jacket and gloves while performing the aerobic stunt.",
+        "The video - filmed April 19 - quickly garnered dozens of 'Likes' on Facebook."
+      ],
+      "latency_ms": 2637.5
+    },
+    {
+      "index": 81,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "Liverpool face Blackburn in the FA Cup quarter - final replay on Wednesday. Reds captain Steven Gerrard will miss the game because of suspension. Robbie Fowler says Liverpool's players must not focus on Gerrard.",
+      "rationale": "The claim states that Liverpool face Blackburn in the FA Cup quarter-final replay on Wednesday, which is supported by the source document that mentions the quarter-final replay with Blackburn. It also states that Reds captain Steven Gerrard will miss the game because of suspension, which is directly supported by the source document. Lastly, the claim asserts that Robbie Fowler says Liverpool's players must not focus on Gerrard, which is also supported by Fowler's warning in the source document. All details in the claim are directly stated in the source document without any contradictions or missing information.",
+      "evidence_sentences": [
+        "Liverpool's players must focus on getting themselves and the club into the semi-finals of the FA Cup rather than Steven Gerrard, according to Reds legend Robbie Fowler.",
+        "Gerrard will miss Liverpool's FA Cup quarter-final replay with Blackburn because of suspension.",
+        "Fowler has warned Gerrard's team-mates not to concentrate on providing the 34-year-old with a fairytale ending to his Liverpool career."
+      ],
+      "latency_ms": 2662.1
+    },
+    {
+      "index": 82,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "youtube videos show four-month-old noah monte perfectly balancing on the palm of his father 's hand as he 's lifted through the air . as he whizzes up and down , the infant manages to keep his legs and body upright . his outstretched arms help him to remain airborne .",
+      "rationale": "The claim accurately reflects the details provided in the source document. It states that YouTube videos show Noah Monte, who is four months old, balancing on his father's hand while being lifted, which is directly supported by the source. The claim also mentions that he manages to keep his legs and body upright as he whizzes up and down, which is explicitly stated in the source. Additionally, the claim notes that his outstretched arms help him remain airborne, which is also confirmed by the source. Therefore, every atomic detail in the claim is directly supported by the source document.",
+      "evidence_sentences": [
+        "YouTube videos show four-month-old Noah Monte perfectly balancing on the palm of his father's hand as he's lifted through the air.",
+        "As he whizzes up and down, the infant manages to keep his legs and body upright.",
+        "His outstretched arms help him to remain airborne."
+      ],
+      "latency_ms": 2354.8
+    },
+    {
+      "index": 83,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "jörg düsterwald , 49 , is a well-renowned body painter from hameln , germany . he has been actively producing body art projects for the last 20 years . the photoshoots , which take several hours to complete , are heavily planned .",
+      "rationale": "The claim states that Jörg Düsterwald is a 49-year-old body painter from Hameln, Germany, which is directly supported by the source document. It also claims he has been producing body art projects for the last 20 years, which is also confirmed in the source. Lastly, the claim mentions that the photoshoots take several hours to complete and are heavily planned, which is explicitly stated in the source. All details in the claim are accurately reflected in the source document without any alterations or missing information.",
+      "evidence_sentences": [
+        "The jaw-dropping artwork is the brainchild of Jörg Düsterwald, a 49-year-old artist and bodypainter from Hameln, Germany.",
+        "Jörg has been actively producing body art projects for the last 20 years and uses his body-painting skills in a range of creative projects including advertising, corporate events, and TV marketing campaigns.",
+        "The photoshoots, which take several hours to complete are heavily planned before the artist arrives at the location with the model."
+      ],
+      "latency_ms": 3071.9
+    },
+    {
+      "index": 84,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "federal mp bob katter has accused the queensland government of believing embattled mp billy gordon would quit . mr katter, who is of lebanese descent, said he sympathised with mr gordon's position . mr gordon was forced to quit the queensland labor party last week in the wake of being accused of domestic violence . he announced on wednesday he will remain in the queensland parliament as an independent .",
+      "rationale": "The claim states that federal MP Bob Katter accused the Queensland Government of believing that Billy Gordon would quit, which is supported by the source document. It also mentions that Katter sympathized with Gordon's position, which is also supported. The claim states that Gordon was forced to quit the Queensland Labor Party last week due to accusations of domestic violence, which is directly stated in the source. Finally, the claim asserts that Gordon announced he would remain in the Queensland parliament as an independent, which is confirmed in the source document. All details in the claim are directly supported by the source document without any contradictions or missing information.",
+      "evidence_sentences": [
+        "Outspoken MP Bob Katter has risked being drawn into a race row after accusing the Queensland Government of believing embattled MP Billy Gordon was 'a little black puppet on a string'.",
+        "Mr Gordon was forced to quit the Queensland Labor Party last week in the wake of being accused of domestic violence and withholding his criminal history from Premier Annastacia Palaszczuk.",
+        "He announced on Wednesday he will remain in the Queensland parliament as an independent, throwing the Government, which holds a razor-thin majority, into chaos."
+      ],
+      "latency_ms": 2969.4
+    },
+    {
+      "index": 85,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "vanessa santillan's body was found in a £400,000 flat in fulham, london . the 33-year-old mexican national died as a result of injuries to the head and neck . a 23-year-old man was arrested in connection with her death but has been bailed . he has been told to return to a london police station for further questioning .",
+      "rationale": "The claim states that Vanessa Santillan's body was found in a £400,000 flat in Fulham, London, which is directly supported by the source document. It also claims that she died as a result of injuries to the head and neck, which is explicitly stated in the source. Furthermore, the claim mentions that a 23-year-old man was arrested in connection with her death and has been bailed, which is also confirmed in the source. Lastly, it states that he has been told to return to a London police station for further questioning, which is accurately reflected in the source. All details in the claim are directly supported by the source document without any contradictions or missing information.",
+      "evidence_sentences": [
+        "Vanessa Santillan's body was found in a £400,000 flat in Fulham, south west London, at the end of March.",
+        "The 33-year-old Mexican national, who worked as a transgender escort, died as a result of injuries to the head and neck.",
+        "A 23-year-old man was arrested in connection with her death but has been bailed. He has been told to return to a London police station for further questioning at a later date."
+      ],
+      "latency_ms": 2866.7
+    },
+    {
+      "index": 86,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "Leicester City are currently bottom of the Premier League . Only eight games remain for Nigel Pearson's side . Esteban Cambiasso says keeping Leicester up will feel like winning a trophy . ",
+      "rationale": "The claim states that Leicester City are currently bottom of the Premier League, which is supported by the source stating they are 'seven points adrift at the bottom of the table.' The claim also mentions that only eight games remain for Nigel Pearson's side, which is directly supported by the source. Lastly, the claim asserts that Esteban Cambiasso says keeping Leicester up will feel like winning a trophy, which is explicitly stated in the source. All details in the claim are directly supported by the source document without any contradictions or missing information.",
+      "evidence_sentences": [
+        "The Foxes are currently seven points adrift at the bottom of the table, with only eight games remaining, knowing that time is running out to save themselves.",
+        "Cambiaso refuses to give up and admits that keeping Leicester up will feel like winning a trophy.",
+        "Esteban Cambiasso says that helping keep Leicester in the Premier League will feel like winning a trophy."
+      ],
+      "latency_ms": 2351.6
+    },
+    {
+      "index": 87,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "Greg Dyke wants to increase the minimum number of home-grown players in club squads from eight to 12 . Graham Taylor, Glenn Hoddle, Kevin Keegan, Sven-Goran Eriksson and Steve McClaren have signed a letter addressed to Dyke . Only 81 of the 220 Premier League starters in the last round of matches were eligible for England selection . ",
+      "rationale": "The first sentence of the claim states that Greg Dyke wants to increase the minimum number of home-grown players in club squads from eight to 12, which is directly supported by the source document. The second sentence claims that Graham Taylor, Glenn Hoddle, Kevin Keegan, Sven-Goran Eriksson, and Steve McClaren have signed a letter addressed to Dyke, which is also confirmed in the source. The third sentence states that only 81 of the 220 Premier League starters in the last round of matches were eligible for England selection, which is explicitly mentioned in the source document. All details in the claim are directly supported by the source document without any alterations or missing information.",
+      "evidence_sentences": [
+        "Dyke wants to increase the minimum number of home-grown players in club squads from eight to 12, however he is facing opposition from the Premier League.",
+        "Graham Taylor, Glenn Hoddle, Kevin Keegan, Sven-Goran Eriksson and Steve McClaren have signed a letter addressed to Dyke, the Daily Telegraph reports.",
+        "Only 81 of the 220 Premier League starters in the last round of matches were eligible for England selection - a fairly pitiful 36.8 per cent."
+      ],
+      "latency_ms": 2972.7
+    },
+    {
+      "index": 88,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "A militant group called Jaish al Adal claims responsibility, Iranian state media says . The Pakistani government condemns the attack, calling it an \"act of terrorism\" ",
+      "rationale": "The claim states that a militant group called Jaish al Adal claims responsibility, which is supported by the source document that explicitly states this information. Additionally, the claim mentions that the Pakistani government condemns the attack, calling it an \"act of terrorism,\" which is also directly supported by the source document. There are no missing or altered details in the claim compared to the source document.",
+      "evidence_sentences": [
+        "A militant group called Jaish al Adal claimed responsibility for the attack, according to Iranian state media and a Twitter account believed to be associated with the organization.",
+        "The Pakistani government condemned Monday's attack, calling it an \"act of terrorism.\""
+      ],
+      "latency_ms": 2354.8
+    },
+    {
+      "index": 89,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "the university of michigan has decided to proceed with a screening of the film '' american sniper '' despite objections from some students . \nmore than 200 students signed a petition asking the school not to show the movie . \nsome students believed the movie 's depiction of the iraq war reflected negatively on the middle east and people from that region .",
+      "rationale": "The first sentence of the claim matches the first sentence of the source document exactly, confirming that the University of Michigan decided to proceed with the screening of 'American Sniper' despite objections. The second sentence of the claim is supported by the second sentence of the source document, which states that more than 200 students signed a petition against the movie's showing. The third sentence of the claim is also directly supported by the source document, which mentions that some students believed the movie's depiction of the Iraq war reflected negatively on the Middle East and its people. All details in the claim are present and accurately reflected in the source document.",
+      "evidence_sentences": [
+        "the university of michigan has decided to proceed with a screening of the film \" american sniper \" despite objections from some students .",
+        "more than 200 students signed a petition asking the school not to show the movie as part of umix , a series of social events the university stages for students .",
+        "some students believed the movie 's depiction of the iraq war reflected negatively on the middle east and people from that region ."
+      ],
+      "latency_ms": 2867.2
+    },
+    {
+      "index": 90,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "anders lindegaard enjoys english weather with wife misse beqiri . the pair married in a romantic beach wedding in mauritius last year . denmark international has struggled for playing time at manchester united .",
+      "rationale": "The claim states that Anders Lindegaard enjoys English weather with his wife Misse Beqiri, which is supported by the source as it mentions Lindegaard making the most of the English weather with Beqiri. The claim also states that they married in a romantic beach wedding in Mauritius last year, which is directly supported by the source document. Lastly, the claim mentions that Lindegaard has struggled for playing time at Manchester United, which is also supported by the source that discusses his limited appearances and being third-choice goalkeeper. All details in the claim are directly supported by the source without any contradictions or missing information.",
+      "evidence_sentences": [
+        "Lindegaard tied the knot with the Swedish model last year in a romantic beach wedding in Mauritius.",
+        "the United goalkeeper, who has struggled for minutes throughout his career in Manchester, was keen to remind fans via his Instagram page of his marriage to stunning Beqiri.",
+        "Lindegaard, who has been told he can leave United, was linked with a move to FC Midtjylland in January but the two clubs could not agree on a price."
+      ],
+      "latency_ms": 2764.0
+    },
+    {
+      "index": 91,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "Jordon Ibe is set to sign a new long - term deal at Liverpool. The 19 - year - old has been out since damaging knee ligaments in February. Brendan Rodgers says Ibe has looked ‘ absolutely sensational ’",
+      "rationale": "The claim states that Jordon Ibe is set to sign a new long-term deal at Liverpool, which is supported by the source document that mentions he is on the verge of signing a new long-term contract. The claim also states that Ibe has been out since damaging knee ligaments in February, which is corroborated by the source that specifies he has been absent since February 26 due to this injury. Lastly, the claim includes that Brendan Rodgers says Ibe has looked 'absolutely sensational', which is directly quoted in the source. All details in the claim are directly supported by the source document without any contradictions or missing information.",
+      "evidence_sentences": [
+        "Jordon Ibe is on the verge of signing a new long-term contract as Brendan Rodgers prepares to re-launch the exciting teenager’s season.",
+        "Ibe, who has been absent since damaging knee ligaments against Besiktas on February 26, putting pen to paper.",
+        "Rodgers says Ibe, 19, has looked ‘absolutely sensational’ after stepping up his rehabilitation work in the last couple of weeks."
+      ],
+      "latency_ms": 2927.9
+    },
+    {
+      "index": 92,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "stephen john docherty , 66 , pleaded guilty to wounding with intent . he hired the victim to complete concrete works at his property . mr docherty was agitated when he returned to find the work was n't carried out to his specifications . he told the contractor he would rip the man 's penis off .",
+      "rationale": "The claim states that Stephen John Docherty, 66, pleaded guilty to wounding with intent, which is directly supported by the source document. It also claims that he hired the victim to complete concrete works at his property, which is confirmed in the source. The assertion that Mr. Docherty was agitated when he returned to find the work wasn't carried out to his specifications is also explicitly stated in the source. Finally, the claim that he told the contractor he would rip the man's penis off is directly supported by the source document. All details in the claim are present and accurately reflected in the source document without any alterations or omissions.",
+      "evidence_sentences": [
+        "Stephen John Docherty, 66, pleaded guilty to wounding with intent when he appeared at in the Whakatane District Court on Wednesday, NZ media reported.",
+        "According to police Mr Docherty hired the victim to complete concrete works at his property.",
+        "Mr Docherty was agitated when he returned to find the work wasn’t carried out to his specifications."
+      ],
+      "latency_ms": 3112.1
+    },
+    {
+      "index": 93,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "the cruise ship carnival spirit has been damaged outside sydney harbour this morning . due to dock at 7:15 the ship is currently sitting off sydney heads . waves of nine metres have been battering the ship for the past 24 hours . carnival spirit was returning from a 12-night cruise to new caledonia , vanuatu and fiji .",
+      "rationale": "The claim states that the cruise ship Carnival Spirit has been damaged outside Sydney Harbour this morning, which is directly supported by the source document. It also mentions that the ship was due to dock at 7:15 and is currently sitting off Sydney Heads, both of which are confirmed in the source. The claim that waves of nine metres have been battering the ship for the past 24 hours is also supported by the source. Finally, the claim that Carnival Spirit was returning from a 12-night cruise to New Caledonia, Vanuatu, and Fiji is explicitly stated in the source document. Every detail in the claim is directly supported by the source document without any contradictions or missing information.",
+      "evidence_sentences": [
+        "The cruise ship Carnival Spirit has been damaged outside Sydney Harbour this morning.",
+        "Due to dock at 7:15 the ship is currently sitting off Sydney Heads.",
+        "Waves of nine metres have been battering the ship for the past 24 hours."
+      ],
+      "latency_ms": 2766.1
+    },
+    {
+      "index": 94,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "michelle manhart , 38 , was arrested at valdosta state university in georgia . video footage shows her struggling with police as she refuses to let go of flag . she says she went to campus because she heard students were trampling on it . in 2007 she was demoted after appearing nude in playboy magazine .",
+      "rationale": "The claim states that Michelle Manhart, 38, was arrested at Valdosta State University in Georgia, which is supported by the source document. It also mentions that video footage shows her struggling with police as she refuses to let go of the flag, which is directly stated in the source. Furthermore, the claim that she went to campus because she heard students were trampling on the flag is supported by her own statement in the source. Lastly, the claim that she was demoted in 2007 after appearing nude in Playboy magazine is also supported by the source, which details her demotion and the circumstances surrounding it. All details in the claim are directly supported by the source document without any contradictions or missing information.",
+      "evidence_sentences": [
+        "Michelle Manhart, 38, was handcuffed by police at Valdosta State University, Georgia, and driven off in a patrol car after grabbing the Stars and Stripes and refusing to return it to the student demonstrators.",
+        "Video footage of the event, on Friday, shows Manhart struggling with officers, who force her to the ground after she refuses to let the flag go.",
+        "Speaking to the Valdosta Daily Times about her intervention, she said: 'I did not want anything like this, but I got a call from a student who told me that the flag was on the ground, and they were walking on it.'"
+      ],
+      "latency_ms": 3275.4
+    },
+    {
+      "index": 95,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "Becky Schoenig of St. Louis , Missouri was shocked when she realized her brand new 2015 Ford Fusion had been stolen from her driveway on Monday night . Then , on April 1 , she was shocked to learn that police had found her car after receiving a tip from a man who recognized the vehicle as hers . She noticed that the rims had been spray painted red and there was red detailing on the sides of the car .",
+      "rationale": "The claim accurately states that Becky Schoenig is from St. Louis, Missouri and was shocked to find her 2015 Ford Fusion stolen from her driveway on Monday night. This is directly supported by the source document. The claim also correctly mentions that on April 1, she learned that police found her car after a tip from a man who recognized it as hers, which is also supported by the source. Finally, the claim notes that she observed the rims had been spray painted red and there was red detailing on the sides of the car, which is explicitly stated in the source. All details in the claim are present and accurately reflected in the source document without any contradictions or omissions.",
+      "evidence_sentences": [
+        "Becky Schoenig of St. Louis, Missouri was shocked when she realized her brand new 2015 Ford Fusion had been stolen from her driveway on Monday night, just a little over a month after she took the car home.",
+        "Then, on April 1, Schoenig was shocked to learn that police had found her car after receiving a tip from a man who recognized the vehicle as Schoenig's and would be returning it to her - but with a few minor changes.",
+        "As the car pulled up, Schoenig noticed that the rims had been spray painted red, there was red detailing on the sides of the car, and her steering wheel now had some orange accents."
+      ],
+      "latency_ms": 3492.5
+    },
+    {
+      "index": 96,
+      "true_label": 0,
+      "pred_label": 0,
+      "correct": true,
+      "confidence": 0.0,
+      "claim": "Matt Phillips headed Queens Park Rangers into a seventh - minute lead. Christian Benteke equalised for the hosts just three minutes later. Clint Green put QPR ahead just after the half hour mark. Charlie Austin made it 2 - 2 just after half - time with his first ever Premier League goal. Chint Hill made it 3 - 2 for QPR with his second goal of the season. Bentece completed his hat - trick with a free - kick in the 83rd minute.",
+      "rationale": "The claim states that Matt Phillips headed QPR into a seventh-minute lead, which is supported by the source. It also correctly states that Christian Benteke equalised just three minutes later. However, the claim incorrectly states that Clint Green put QPR ahead just after the half hour mark; it was actually Christian Benteke who scored at that time, not a player named Clint Green. The claim also states that Charlie Austin made it 2-2 just after half-time with his first ever Premier League goal, but the source indicates that it was Clint Hill who scored the equaliser just after half-time, not Austin. Furthermore, the claim states that Chint Hill made it 3-2 for QPR with his second goal of the season, which is incorrect as the source does not mention Hill scoring a second goal; it was Austin who scored the third goal for QPR. Lastly, the claim states that Benteke completed his hat-trick with a free-kick in the 83rd minute, which is supported by the source. Overall, the claim contains multiple inaccuracies and unsupported details.",
+      "evidence_sentences": [
+        "Matt Phillips (left) headed Queens Park Rangers into a seventh-minute lead, getting on the end of Bobby Zamora's cross.",
+        "But QPR were only ahead for three minutes after Christian Benteke equalised for the hosts at Villa Park.",
+        "Defender Clint Hill was the unexpected scorer of QPR's equaliser just after half-time to make it 2-2."
+      ],
+      "latency_ms": 4085.2
+    },
+    {
+      "index": 97,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "The 37 - year - old was at the Laureus World Sports Awards in Monte Carlo. Presented tennis star Novak Djokovic with his Sportsman of the Year award. Charlene was joined by actors Benedict Cumberbatch and Henry Cavill.",
+      "rationale": "The claim states that the 37-year-old was at the Laureus World Sports Awards in Monte Carlo, which is supported by the source document. It also claims that she presented Novak Djokovic with his Sportsman of the Year award, which is also confirmed in the source. Lastly, the claim mentions that Charlene was joined by actors Benedict Cumberbatch and Henry Cavill, which is supported as the source states they were among the big names celebrating with Djokovic. All details in the claim are directly supported by the source document without any contradictions or missing information.",
+      "evidence_sentences": [
+        "The presentation of the award, which was bestowed on Djokovic by the Laureus Sport for Good Foundation, came during the Laureus World Sports Awards.",
+        "Although the main ceremony took place in Shanghai, Charlene's star turn took place in Monte Carlo instead, with the moment projected onto big screens in front of a glitzy audience of actors and sports stars.",
+        "Among the big names celebrating with Djokovic, albeit from a distance, were actors Benedict Cumberbatch and Henry Cavill."
+      ],
+      "latency_ms": 2764.5
+    },
+    {
+      "index": 98,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "Wasps beat London Welsh 40 - 13 at the Kassam Stadium. Tom Varndell scored a hat - trick for Wasps. Ashley Johnson, Sailosi Tagicakibau and Alapati Leiua also crossed. Welsh will finish bottom of the Aviva Premiership.",
+      "rationale": "The claim states that Wasps beat London Welsh 40-13 at the Kassam Stadium, which is supported by the evidence that Wasps claimed a 40-13 win over Welsh. It also mentions that Tom Varndell scored a hat-trick, which is confirmed as he helped himself to a hat-trick. Additionally, the claim includes that Ashley Johnson, Sailosi Tagicakibau, and Alapati Leiua also scored, which is directly supported by the evidence stating that these players crossed for tries. Finally, the claim asserts that Welsh will finish bottom of the Aviva Premiership, which is supported by the evidence that confirms their defeat to Bath confirmed they will finish at the bottom of the table. All details in the claim are directly supported by the source document without any contradictions or missing information.",
+      "evidence_sentences": [
+        "Wasps won away from home in the Aviva Premiership for the first time in 2015 to keep their top-six hopes alive.",
+        "However, they claimed a 40-13 win over Welsh with tries from Varndell, Ashley Johnson, Sailosi Tagicakibau and Alapati Leiua.",
+        "the Exiles, whose defeat to Bath last time out confirmed that they will finish bottom of the table."
+      ],
+      "latency_ms": 3685.2
+    },
+    {
+      "index": 99,
+      "true_label": 1,
+      "pred_label": 1,
+      "correct": true,
+      "confidence": 1.0,
+      "claim": "the humanoid , known as ham , has been drawing in crowds with his incredible range of facial expressions at an electronics event in hong kong . the head , designed by american robotics designer david hanson , is able to answer basic questions and can also be used in simulation of medical scenarios .",
+      "rationale": "The claim states that the humanoid is known as Ham and has been drawing crowds at an electronics event in Hong Kong, which is directly supported by the source document. It also claims that the head was designed by American robotics designer David Hanson, which is also confirmed in the source. Furthermore, the claim asserts that the head can answer basic questions and be used in medical simulations, both of which are explicitly stated in the source document. Therefore, every detail of the claim is directly supported by the source document.",
+      "evidence_sentences": [
+        "the humanoid, known as Ham, has been drawing in crowds with his incredible range of facial expressions at an electronics event in Hong Kong this week.",
+        "The head, designed by American robotics designer David Hanson, is able to answer basic questions and can also be used in the simulation of medical scenarios."
+      ],
+      "latency_ms": 2459.2
+    }
+  ]
+}

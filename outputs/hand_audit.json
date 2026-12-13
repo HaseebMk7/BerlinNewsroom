@@ -1,0 +1,139 @@
+{
+  "methodology": "Manual word-by-word verification of 10 returned bullets across the required requests (4 from Request #1, 3 from Request #2, 3 from Request #3; Request #4 properly returned 0 bullets with status='insufficient_coverage' for ChatGPT) against the full German source articles in 10kGNAD.",
+  "summary_counts": {
+    "bullets_audited": 10,
+    "initial_draft_strictly_right": 6,
+    "initial_draft_flawed": 4,
+    "flawed_initial_drafts_caught_by_checker": 3,
+    "flawed_initial_drafts_repaired_by_rewrite": 3,
+    "final_returned_bullets_strictly_right": 9,
+    "final_returned_bullets_with_errors": 1,
+    "additional_dropped_bullets_in_req1_to_req4": 1,
+    "request_4_chatgpt_refusal_correct": true
+  },
+  "audited_bullets": [
+    {
+      "audit_id": 1,
+      "request_index": 1,
+      "cited_article_ids": ["gnad-06332"],
+      "was_rewritten": false,
+      "final_text": "In Austria, over 33,000 Volkswagen customers have registered for a collective legal action initiated by the Association for Consumer Information (VKI) in the Netherlands, as the legal framework for such actions is more favorable there than in Austria. This represents nearly 10% of affected vehicle owners in the country.",
+      "source_quote": "Mehr als 33.000 Volkswagen-Kunden haben sich in Österreich bisher für ein Sammelverfahren angemeldet, mit dem der Verein für Konsumenteninformation (VKI) in den Niederlanden vor Gericht ziehen will. Das ist fast jeder zehnte hierzulande vom VW-Abgasskandal betroffene Fahrzeughalter... Der Umweg über die Niederlande ist notwendig, weil dort im Unterschied zu Österreich die rechtlichen Möglichkeiten für ein gesammeltes Vorgehen bestehen.",
+      "initial_draft_right": true,
+      "checker_caught_issue": false,
+      "final_bullet_right": true,
+      "notes": "Figures (>33,000, nearly 10%), VKI attribution, and Dutch legal venue match gnad-06332."
+    },
+    {
+      "audit_id": 2,
+      "request_index": 1,
+      "cited_article_ids": ["gnad-06391"],
+      "was_rewritten": false,
+      "final_text": "Volkswagen has committed to covering potential higher taxes resulting from incorrect emissions values, as stated in a letter from CEO Matthias Müller to EU finance ministers, including those in Austria. This includes addressing any tax liabilities that may arise from the emissions scandal.",
+      "source_quote": "Mögliche höhere Steuern, die aus den falsch angegebenen Emissionswerten resultieren könnten, will der Konzern übernehmen. VW-Chef Matthias Müller hat einen Brief an alle 28 EU-Finanzminister geschrieben. Im österreichischen Finanzministerium wurde am Sonntag gegenüber der APA bestätigt, dass VW Kontakt aufgenommen hat.",
+      "initial_draft_right": true,
+      "checker_caught_issue": false,
+      "final_bullet_right": true,
+      "notes": "Directly entailed by gnad-06391."
+    },
+    {
+      "audit_id": 3,
+      "request_index": 1,
+      "cited_article_ids": ["gnad-06432"],
+      "was_rewritten": false,
+      "final_text": "The emissions scandal has led to significant legal challenges for Volkswagen, with nearly 500 lawsuits filed against the company and its subsidiaries in the U.S., including claims for damages due to deception related to emissions testing.",
+      "source_quote": "In der Abgasaffäre sind gegen den Volkswagen-Konzern und einzelne Firmenvertreter in den USA inzwischen nahezu 500 Sammelklagen anhängig... richten sich die Klagen auch gegen die VW-Töchter Audi (120 Fälle) und Porsche (22)... Sie fordern Schadenersatz wegen Täuschung.",
+      "initial_draft_right": true,
+      "checker_caught_issue": false,
+      "final_bullet_right": true,
+      "notes": "Directly entailed by gnad-06432."
+    },
+    {
+      "audit_id": 4,
+      "request_index": 1,
+      "cited_article_ids": ["gnad-04816"],
+      "was_rewritten": true,
+      "original_text": "Despite the emissions scandal, Volkswagen managed to maintain its position as the world's largest car manufacturer in early 2016, largely due to strong sales in China, although the scandal has raised concerns about future sales and brand reputation.",
+      "final_text": "Volkswagen was the world's largest vehicle manufacturer in the first quarter of 2016, largely due to strong sales in China, having surpassed Toyota in sales. Despite the emissions scandal, VW's sales increased by 0.8 percent to 2.51 million vehicles during this period, driven primarily by its performance in China.",
+      "source_quote": "Inmitten der Abgasaffäre hat Volkswagen dank eines starken China-Geschäfts den Rivalen Toyota beim Absatz wieder überholt. Der Wolfsburger Konzern war damit im ersten Quartal der weltgrößte Fahrzeughersteller... dass der Absatz konzernweit trotz der Probleme in den USA infolge des Skandals um manipulierte Abgastests um 0,8 Prozent auf 2,51 Millionen Stück geklettert war... gab die Spitzenposition infolge des Diesel-Skandals aber wieder ab.",
+      "initial_draft_right": false,
+      "checker_caught_issue": true,
+      "final_bullet_right": true,
+      "notes": "Checker caught that VW did not 'maintain' #1 (it had lost #1 to Toyota in 2015 due to the scandal and regained it in Q1 2016) and flagged unstated 'brand reputation' claims. Rewrite accurately reports Q1 2016 overtaking (+0.8%, 2.51M vehicles)."
+    },
+    {
+      "audit_id": 5,
+      "request_index": 2,
+      "cited_article_ids": ["gnad-02307"],
+      "was_rewritten": false,
+      "final_text": "Moody's downgraded the ratings of the Austrian states of Kärnten and Niederösterreich, citing risks associated with the winding-up of Heta and potential liabilities from Hypo Alpe Adria, with Kärnten's rating falling to Ba2, indicating junk status.",
+      "source_quote": "Die US-Ratingagentur Moodys hat die Ratings der Bundesländer Kärnten und Niederösterreich herabgestuft... Das Rating von Kärnten wurde um zwei Stufen auf Ba2 gesenkt, was Ramsch-Niveau bedeutet... im Zusammenhang mit der Abwicklung der Hypo-Abbaugesellschaft Heta und entsprechenden finanziellen Risiken erfolgt.",
+      "initial_draft_right": true,
+      "checker_caught_issue": false,
+      "final_bullet_right": true,
+      "notes": "Exact match on Moody's, Kärnten (Ba2 / junk), Niederösterreich, and Heta/Hypo risks."
+    },
+    {
+      "audit_id": 6,
+      "request_index": 2,
+      "cited_article_ids": ["gnad-09511", "gnad-01633"],
+      "was_rewritten": true,
+      "original_text": "The Heta Asset Resolution has faced significant financial challenges, with a reported loss of 7.9 billion euros in 2014, raising concerns about the adequacy of its financial management and the potential for further losses.",
+      "final_text": "Heta Asset Resolution reported a loss of 7.9 billion euros in 2014, which was later deemed to be too low, with the actual loss expected to be 8.7 billion euros. The financial situation of Heta continues to show high risks, and there are concerns about potential new budget holes due to ongoing financial issues.",
+      "source_quote": "Das ist insofern bemerkenswert, als die auf uneinbringlichen Krediten sitzende Bank nach einer Neubewertung dieser Forderungen ohnehin einen gigantischen Verlust von 7,9 Milliarden Euro geschrieben hat. Dieser Betrag erweist sich nun auch noch als zu niedrig – das Minus hätte eigentlich 8,7 Milliarden Euro betragen... droht neue Budgetlöcher aufzureißen.",
+      "initial_draft_right": false,
+      "checker_caught_issue": true,
+      "final_bullet_right": true,
+      "notes": "Checker caught the unsupported phrase 'adequacy of its financial management'; rewrite replaced it with the exact 7.9B -> 8.7B EUR figures and budget-hole risks from gnad-01633."
+    },
+    {
+      "audit_id": 7,
+      "request_index": 2,
+      "cited_article_ids": ["gnad-01633"],
+      "was_rewritten": false,
+      "final_text": "The Austrian Constitutional Court ruled that the total debt cut for Hypo Alpe Adria was unconstitutional, which negatively impacts Heta's financial situation and increases the risk of budget deficits for Kärnten.",
+      "source_quote": "Mit der Aufhebung des vor einem Jahr gesetzlich durchgeführten Total-Schuldenschnitts der Hypo Alpe Adria... hat der Verfassungsgerichtshof (VfGH) Regierung und Heta einen schweren Schlag versetzt. Der Verschneider wirkt sich unmittelbar in der Bilanz der Hypo-Nachfolgerin Heta Asset Resolution aus, verschlechtert die Lage für Kärnten und droht neue Budgetlöcher aufzureißen.",
+      "initial_draft_right": true,
+      "checker_caught_issue": false,
+      "final_bullet_right": true,
+      "notes": "Directly entailed by gnad-01633."
+    },
+    {
+      "audit_id": 8,
+      "request_index": 3,
+      "cited_article_ids": ["gnad-08600"],
+      "was_rewritten": false,
+      "final_text": "Erwin Pröll was a prominent candidate supported by the ÖVP, with Hermann Schützenhöfer describing him as a 'statesman' needed in uncertain times, although his candidacy was not officially confirmed at the time.",
+      "source_quote": "Die Unterstützungsbekundungen in der ÖVP für Erwin Pröll gehen munter weiter. Am Dienstagabend sprach sich der steirische Landeshauptmann Hermann Schützenhöfer für eine Kandidatur seines niederösterreichischen Kollegen für die Bundespräsidentenwahl im April aus... Erwin Pröll wäre ein solcher Staatsmann.",
+      "initial_draft_right": false,
+      "checker_caught_issue": false,
+      "final_bullet_right": false,
+      "notes": "False positive missed by check_claim: calling Pröll 'a prominent candidate' overstates the source, which only reports ÖVP figures urging him to run ('sprach sich für eine Kandidatur aus'; subjunctive 'wäre'). Even with the hedge 'not officially confirmed at the time', Pröll was a prospective draftee, not a candidate (and ultimately declined to run)."
+    },
+    {
+      "audit_id": 9,
+      "request_index": 3,
+      "cited_article_ids": ["gnad-08739"],
+      "was_rewritten": false,
+      "final_text": "The election results revealed a divided electorate, with Alexander Van der Bellen emerging as president, emphasizing the need to unite the politically polarized society in his inaugural address.",
+      "source_quote": "Das Ergebnis der Bundespräsidentenwahl zeigt: Österreich ist geteilt in Grün und Blau... Der neue Bundespräsident Alexander Van der Bellen will das Land nicht nur gut nach außen repräsentieren, eine Hauptaufgabe wird sein, die gespaltene Bevölkerung wieder zu verbinden. Das hat er in seiner ersten Rede am Montag deutlich gemacht...",
+      "initial_draft_right": true,
+      "checker_caught_issue": false,
+      "final_bullet_right": true,
+      "notes": "Core claim is supported ('seiner ersten Rede am Montag' = first speech after the vote, loosely translated as 'inaugural address')."
+    },
+    {
+      "audit_id": 10,
+      "request_index": 3,
+      "cited_article_ids": ["gnad-00151"],
+      "was_rewritten": true,
+      "original_text": "Public sentiment regarding the candidates was mixed, as reflected in a survey of tourists in Vienna, indicating varied perceptions of the candidates' campaign posters and messages.",
+      "final_text": "A survey conducted by DER STANDARD asked tourists in Vienna how they perceive the campaign posters of the candidates for the Bundespräsidentenwahl. The results indicate that the posters do not always convey the intended message of their designers, as tourists often do not know the candidates or understand their slogans.",
+      "source_quote": "Wie wirken die Wahlplakate der Hofburg-Kandidaten auf Touristen in Wien? Eine Umfrage... Die Kandidatenplakate zur Bundespräsidentenwahl erwecken bei Wien-Touristen nicht immer das, was ihre Designer beabsichtigen. Wie Menschen, die weder die Kandidaten kennen noch (zumeist) deren Slogans verstehen, auf die Plakate reagieren, hat DER STANDARD in Wiens Innenstadt erfragt.",
+      "initial_draft_right": false,
+      "checker_caught_issue": true,
+      "final_bullet_right": true,
+      "notes": "Checker caught the unsupported framing of Vienna tourists as voter 'public sentiment'; rewrite narrowed strictly to gnad-00151 (factually faithful, though low editorial salience compared to main runoff coverage)."
+    }
+  ]
+}
