@@ -86,7 +86,7 @@
         "support": 54
       }
     },
-    "train_seconds": 15.22
+    "train_seconds": 12.99
   },
   "improved": {
     "description": "Word (1,2) + char_wb (3,4) sublinear TF-IDF + class-balanced LinearSVC with 3-fold sigmoid probability calibration",
@@ -157,7 +157,7 @@
         "support": 54
       }
     },
-    "train_seconds": 102.86,
+    "train_seconds": 91.36,
     "selected_c_via_train_3fold_cv": 1.5,
     "train_3fold_cv_macro_f1_by_c": {
       "0.3": 0.8633,

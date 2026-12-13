@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+import threading
 import time
 from dataclasses import dataclass, field
 from typing import Any, Protocol, TypeVar
@@ -22,7 +23,7 @@ class BudgetExceededError(RuntimeError):
 
 @dataclass
 class UsageLedger:
-    """Thread-local / per-run accounting of tokens, cost, and latency."""
+    """Thread-safe per-run accounting of tokens, cost, and latency."""
 
     prompt_tokens: int = 0
     completion_tokens: int = 0
@@ -31,6 +32,18 @@ class UsageLedger:
     llm_calls: int = 0
     llm_latency_ms: float = 0.0
     call_log: list[dict[str, Any]] = field(default_factory=list)
+    _lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
+
+    def check_budget(self, max_cost_usd: float | None, purpose: str) -> None:
+        if max_cost_usd is None:
+            return
+        with self._lock:
+            spent = self.total_cost_usd
+        if spent >= max_cost_usd:
+            raise BudgetExceededError(
+                f"Cost budget exceeded before '{purpose}': "
+                f"${spent:.5f} >= ${max_cost_usd:.5f}"
+            )
 
     def record(
         self,
@@ -41,22 +54,23 @@ class UsageLedger:
         latency_ms: float,
         purpose: str,
     ) -> None:
-        self.prompt_tokens += prompt_tokens
-        self.completion_tokens += completion_tokens
-        self.total_tokens += prompt_tokens + completion_tokens
-        self.total_cost_usd += cost_usd
-        self.llm_calls += 1
-        self.llm_latency_ms += latency_ms
-        self.call_log.append(
-            {
-                "purpose": purpose,
-                "model": model,
-                "prompt_tokens": prompt_tokens,
-                "completion_tokens": completion_tokens,
-                "cost_usd": round(cost_usd, 6),
-                "latency_ms": round(latency_ms, 1),
-            }
-        )
+        with self._lock:
+            self.prompt_tokens += prompt_tokens
+            self.completion_tokens += completion_tokens
+            self.total_tokens += prompt_tokens + completion_tokens
+            self.total_cost_usd += cost_usd
+            self.llm_calls += 1
+            self.llm_latency_ms += latency_ms
+            self.call_log.append(
+                {
+                    "purpose": purpose,
+                    "model": model,
+                    "prompt_tokens": prompt_tokens,
+                    "completion_tokens": completion_tokens,
+                    "cost_usd": round(cost_usd, 6),
+                    "latency_ms": round(latency_ms, 1),
+                }
+            )
 
 
 class LLMClientProtocol(Protocol):
@@ -145,11 +159,7 @@ class OpenRouterClient:
         temperature: float = 0.0,
         max_tokens: int = 1200,
     ) -> T:
-        if max_cost_usd is not None and ledger.total_cost_usd >= max_cost_usd:
-            raise BudgetExceededError(
-                f"Cost budget exceeded before '{purpose}': "
-                f"${ledger.total_cost_usd:.5f} >= ${max_cost_usd:.5f}"
-            )
+        ledger.check_budget(max_cost_usd, purpose)
 
         schema_hint = json.dumps(response_model.model_json_schema(), ensure_ascii=False)
         full_system = (
@@ -228,11 +238,7 @@ class OfflineMockLLMClient:
         temperature: float = 0.0,
         max_tokens: int = 1200,
     ) -> T:
-        if max_cost_usd is not None and ledger.total_cost_usd >= max_cost_usd:
-            raise BudgetExceededError(
-                f"Cost budget exceeded before '{purpose}': "
-                f"${ledger.total_cost_usd:.5f} >= ${max_cost_usd:.5f}"
-            )
+        ledger.check_budget(max_cost_usd, purpose)
         t0 = time.perf_counter()
         payload = self._dispatch(purpose=purpose, user_prompt=user_prompt)
         latency_ms = (time.perf_counter() - t0) * 1000.0

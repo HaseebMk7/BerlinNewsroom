@@ -2,10 +2,10 @@
   "methodology": "Manual word-by-word verification of 10 returned bullets across the required requests (4 from Request #1, 3 from Request #2, 3 from Request #3; Request #4 properly returned 0 bullets with status='insufficient_coverage' for ChatGPT) against the full German source articles in 10kGNAD.",
   "summary_counts": {
     "bullets_audited": 10,
-    "initial_draft_strictly_right": 6,
-    "initial_draft_flawed": 4,
-    "flawed_initial_drafts_caught_by_checker": 3,
-    "flawed_initial_drafts_repaired_by_rewrite": 3,
+    "initial_draft_strictly_right": 5,
+    "initial_draft_flawed": 5,
+    "flawed_initial_drafts_caught_by_checker": 4,
+    "flawed_initial_drafts_repaired_by_rewrite": 4,
     "final_returned_bullets_strictly_right": 9,
     "final_returned_bullets_with_errors": 1,
     "additional_dropped_bullets_in_req1_to_req4": 1,
@@ -15,51 +15,50 @@
     {
       "audit_id": 1,
       "request_index": 1,
-      "cited_article_ids": ["gnad-06332"],
+      "cited_article_ids": ["gnad-00828", "gnad-07681"],
       "was_rewritten": false,
-      "final_text": "In Austria, over 33,000 Volkswagen customers have registered for a collective legal action initiated by the Association for Consumer Information (VKI) in the Netherlands, as the legal framework for such actions is more favorable there than in Austria. This represents nearly 10% of affected vehicle owners in the country.",
-      "source_quote": "Mehr als 33.000 Volkswagen-Kunden haben sich in Österreich bisher für ein Sammelverfahren angemeldet, mit dem der Verein für Konsumenteninformation (VKI) in den Niederlanden vor Gericht ziehen will. Das ist fast jeder zehnte hierzulande vom VW-Abgasskandal betroffene Fahrzeughalter... Der Umweg über die Niederlande ist notwendig, weil dort im Unterschied zu Österreich die rechtlichen Möglichkeiten für ein gesammeltes Vorgehen bestehen.",
-      "initial_draft_right": true,
+      "final_text": "Volkswagen admitted to manipulating emissions tests in diesel vehicles, affecting approximately 11 million cars worldwide, which has led to significant corporate upheaval, including the resignation of CEO Martin Winterkorn.",
+      "source_quote": "[gnad-00828] Seinen Job als VW-Vorstandsvorsitzender hat Martin Winterkorn im Zuge des Skandals um manipulierte Software in Dieselautos nach acht Jahren an der Spitze des Konzerns bereits verloren. [gnad-07681] VW-Chef Müller hat sich dort für die Abgasmanipulationen förmlich entschuldigt. (Note: 'elf Millionen Diesel-Fahrzeuge' appears in retrieved article gnad-09164, NOT in gnad-00828 or gnad-07681.)",
+      "initial_draft_right": false,
       "checker_caught_issue": false,
-      "final_bullet_right": true,
-      "notes": "Figures (>33,000, nearly 10%), VKI attribution, and Dutch legal venue match gnad-06332."
+      "final_bullet_right": false,
+      "notes": "False positive missed by check_claim (citation omission + parametric-knowledge blind spot): '11 million cars worldwide' was in retrieved article gnad-09164 ('weltweit elf Millionen Diesel-Fahrzeuge'), which the drafter omitted from cited_article_ids. Because 11 million is a well-known historical figure from the VW scandal, gpt-4o-mini inside check_claim passed it instead of noticing the number was absent from gnad-00828 and gnad-07681."
     },
     {
       "audit_id": 2,
       "request_index": 1,
-      "cited_article_ids": ["gnad-06391"],
+      "cited_article_ids": ["gnad-06332"],
       "was_rewritten": false,
-      "final_text": "Volkswagen has committed to covering potential higher taxes resulting from incorrect emissions values, as stated in a letter from CEO Matthias Müller to EU finance ministers, including those in Austria. This includes addressing any tax liabilities that may arise from the emissions scandal.",
-      "source_quote": "Mögliche höhere Steuern, die aus den falsch angegebenen Emissionswerten resultieren könnten, will der Konzern übernehmen. VW-Chef Matthias Müller hat einen Brief an alle 28 EU-Finanzminister geschrieben. Im österreichischen Finanzministerium wurde am Sonntag gegenüber der APA bestätigt, dass VW Kontakt aufgenommen hat.",
+      "final_text": "In Austria, over 33,000 Volkswagen customers have registered for a collective legal action through the Association for Consumer Information (VKI) in the Netherlands, seeking a general settlement with the company.",
+      "source_quote": "Mehr als 33.000 Volkswagen-Kunden haben sich in Österreich bisher für ein Sammelverfahren angemeldet, mit dem der Verein für Konsumenteninformation (VKI) in den Niederlanden vor Gericht ziehen will... Die Konsumentenschützer streben keine Sammelklage an, sondern einen Generalvergleich mit dem Autokonzern.",
       "initial_draft_right": true,
       "checker_caught_issue": false,
       "final_bullet_right": true,
-      "notes": "Directly entailed by gnad-06391."
+      "notes": "Exact match on >33,000 Austrian customers, VKI, Dutch venue, and general settlement."
     },
     {
       "audit_id": 3,
       "request_index": 1,
-      "cited_article_ids": ["gnad-06432"],
+      "cited_article_ids": ["gnad-05859"],
       "was_rewritten": false,
-      "final_text": "The emissions scandal has led to significant legal challenges for Volkswagen, with nearly 500 lawsuits filed against the company and its subsidiaries in the U.S., including claims for damages due to deception related to emissions testing.",
-      "source_quote": "In der Abgasaffäre sind gegen den Volkswagen-Konzern und einzelne Firmenvertreter in den USA inzwischen nahezu 500 Sammelklagen anhängig... richten sich die Klagen auch gegen die VW-Töchter Audi (120 Fälle) und Porsche (22)... Sie fordern Schadenersatz wegen Täuschung.",
+      "final_text": "The scandal has prompted discussions about stricter emissions testing regulations across the automotive industry, with German authorities planning to enhance oversight and transparency in vehicle emissions testing.",
+      "source_quote": "Als Konsequenz aus dem Abgasskandal bei Volkswagen will der deutsche Verkehrsminister Alexander Dobrindt die Prüfverfahren für alle großen Autohersteller verschärfen. Offenlegung der Motorensoftware und staatliche Prüfstände zur Nachkontrolle werden Teile eines umfassenden Maßnahmenpakets sein...",
       "initial_draft_right": true,
       "checker_caught_issue": false,
       "final_bullet_right": true,
-      "notes": "Directly entailed by gnad-06432."
+      "notes": "Directly entailed by gnad-05859."
     },
     {
       "audit_id": 4,
       "request_index": 1,
-      "cited_article_ids": ["gnad-04816"],
-      "was_rewritten": true,
-      "original_text": "Despite the emissions scandal, Volkswagen managed to maintain its position as the world's largest car manufacturer in early 2016, largely due to strong sales in China, although the scandal has raised concerns about future sales and brand reputation.",
-      "final_text": "Volkswagen was the world's largest vehicle manufacturer in the first quarter of 2016, largely due to strong sales in China, having surpassed Toyota in sales. Despite the emissions scandal, VW's sales increased by 0.8 percent to 2.51 million vehicles during this period, driven primarily by its performance in China.",
-      "source_quote": "Inmitten der Abgasaffäre hat Volkswagen dank eines starken China-Geschäfts den Rivalen Toyota beim Absatz wieder überholt. Der Wolfsburger Konzern war damit im ersten Quartal der weltgrößte Fahrzeughersteller... dass der Absatz konzernweit trotz der Probleme in den USA infolge des Skandals um manipulierte Abgastests um 0,8 Prozent auf 2,51 Millionen Stück geklettert war... gab die Spitzenposition infolge des Diesel-Skandals aber wieder ab.",
-      "initial_draft_right": false,
-      "checker_caught_issue": true,
+      "cited_article_ids": ["gnad-09164", "gnad-07681"],
+      "was_rewritten": false,
+      "final_text": "Despite the scandal, Volkswagen's sales in the U.S. remained stable initially, but the company has been offering significant incentives to customers to maintain sales figures amid the crisis.",
+      "source_quote": "[gnad-09164] Der Abgasskandal zieht für Volkswagen bislang keinen Absatzeinbruch auf dem wichtigen US-Markt nach sich. Die Wolfsburger verkauften im Oktober... ungefähr ebenso viele Autos wie vor Jahresfrist. Insidern zufolge gewährt VW Kunden allerdings massive Kaufanreize. [gnad-07681] Zur Besänftigung der Kunden will Volkswagen... Einkaufsgutscheine im Wert von 1000 Dollar... anbieten.",
+      "initial_draft_right": true,
+      "checker_caught_issue": false,
       "final_bullet_right": true,
-      "notes": "Checker caught that VW did not 'maintain' #1 (it had lost #1 to Toyota in 2015 due to the scandal and regained it in Q1 2016) and flagged unstated 'brand reputation' claims. Rewrite accurately reports Q1 2016 overtaking (+0.8%, 2.51M vehicles)."
+      "notes": "Supported by gnad-09164 and gnad-07681 (minor nuance: gnad-09164 attributes 'massive Kaufanreize' to insiders, while gnad-07681 confirms official $1,000 customer vouchers)."
     },
     {
       "audit_id": 5,
@@ -67,27 +66,14 @@
       "cited_article_ids": ["gnad-02307"],
       "was_rewritten": false,
       "final_text": "Moody's downgraded the ratings of the Austrian states of Kärnten and Niederösterreich, citing risks associated with the winding-up of Heta and potential liabilities from Hypo Alpe Adria, with Kärnten's rating falling to Ba2, indicating junk status.",
-      "source_quote": "Die US-Ratingagentur Moodys hat die Ratings der Bundesländer Kärnten und Niederösterreich herabgestuft... Das Rating von Kärnten wurde um zwei Stufen auf Ba2 gesenkt, was Ramsch-Niveau bedeutet... im Zusammenhang mit der Abwicklung der Hypo-Abbaugesellschaft Heta und entsprechenden finanziellen Risiken erfolgt.",
+      "source_quote": "Die US-Ratingagentur Moodys hat die Ratings der Bundesländer Kärnten und Niederösterreich herabgestuft... Das Rating von Kärnten wurde um zwei Stufen auf Ba2 gesenkt, was Ramsch-Niveau bedeutet... im Zusammenhang mit der Abwicklung der Hypo-Abbaugesellschaft Heta...",
       "initial_draft_right": true,
       "checker_caught_issue": false,
       "final_bullet_right": true,
-      "notes": "Exact match on Moody's, Kärnten (Ba2 / junk), Niederösterreich, and Heta/Hypo risks."
+      "notes": "Exact match on entities, rating agency, Ba2 junk rating, and Heta/Hypo risks."
     },
     {
       "audit_id": 6,
-      "request_index": 2,
-      "cited_article_ids": ["gnad-09511", "gnad-01633"],
-      "was_rewritten": true,
-      "original_text": "The Heta Asset Resolution has faced significant financial challenges, with a reported loss of 7.9 billion euros in 2014, raising concerns about the adequacy of its financial management and the potential for further losses.",
-      "final_text": "Heta Asset Resolution reported a loss of 7.9 billion euros in 2014, which was later deemed to be too low, with the actual loss expected to be 8.7 billion euros. The financial situation of Heta continues to show high risks, and there are concerns about potential new budget holes due to ongoing financial issues.",
-      "source_quote": "Das ist insofern bemerkenswert, als die auf uneinbringlichen Krediten sitzende Bank nach einer Neubewertung dieser Forderungen ohnehin einen gigantischen Verlust von 7,9 Milliarden Euro geschrieben hat. Dieser Betrag erweist sich nun auch noch als zu niedrig – das Minus hätte eigentlich 8,7 Milliarden Euro betragen... droht neue Budgetlöcher aufzureißen.",
-      "initial_draft_right": false,
-      "checker_caught_issue": true,
-      "final_bullet_right": true,
-      "notes": "Checker caught the unsupported phrase 'adequacy of its financial management'; rewrite replaced it with the exact 7.9B -> 8.7B EUR figures and budget-hole risks from gnad-01633."
-    },
-    {
-      "audit_id": 7,
       "request_index": 2,
       "cited_article_ids": ["gnad-01633"],
       "was_rewritten": false,
@@ -99,41 +85,56 @@
       "notes": "Directly entailed by gnad-01633."
     },
     {
+      "audit_id": 7,
+      "request_index": 2,
+      "cited_article_ids": ["gnad-00036"],
+      "was_rewritten": true,
+      "original_text": "The BayernLB is in the process of repaying 1.23 billion euros related to debts from the former Hypo Alpe Adria, with expectations to settle the remaining amount by 2016, which is part of a broader resolution of financial disputes stemming from the bank's collapse.",
+      "final_text": "BayernLB plans to repay 1.3 billion euros to the Bavarian state treasury, which is part of a settlement related to debts from the former Hypo Alpe Adria. The repayment is expected to be completed by 2016, three years earlier than required by the EU Commission. This settlement follows a long dispute regarding BayernLB loans to Hypo Alpe Adria, which resulted in significant losses for BayernLB between 2007 and 2009.",
+      "source_quote": "Die BayernLB will 1,3 Milliarden Euro an die bayerische Staatskasse zurückzahlen... Die geplante Milliardenüberweisung hängt mit dem Vergleich zusammen, auf den sich Bayern und Österreich im vergangenen Jahr nach einem jahrelangen Streit um BayernLB-Kredite in der ehemaligen Tochter Hypo Alpe-Adria (jetzt Heta) geeinigt haben. Die Österreicher zahlen 1,23 Milliarden Euro... an die BayernLB zurück... Die BayernLB plant Finanzkreisen zufolge, die offene Summe noch 2016 abzustottern – drei Jahre früher als von der EU-Kommission verlangt.",
+      "initial_draft_right": false,
+      "checker_caught_issue": true,
+      "final_bullet_right": true,
+      "notes": "Strong catch by check_claim: initial draft swapped payer/payee on the 1.23B EUR figure (Austria pays 1.23B EUR to BayernLB; BayernLB repays 1.3B EUR to Bavaria). Rewrite corrected both the direction and amount."
+    },
+    {
       "audit_id": 8,
       "request_index": 3,
       "cited_article_ids": ["gnad-08600"],
-      "was_rewritten": false,
-      "final_text": "Erwin Pröll was a prominent candidate supported by the ÖVP, with Hermann Schützenhöfer describing him as a 'statesman' needed in uncertain times, although his candidacy was not officially confirmed at the time.",
-      "source_quote": "Die Unterstützungsbekundungen in der ÖVP für Erwin Pröll gehen munter weiter. Am Dienstagabend sprach sich der steirische Landeshauptmann Hermann Schützenhöfer für eine Kandidatur seines niederösterreichischen Kollegen für die Bundespräsidentenwahl im April aus... Erwin Pröll wäre ein solcher Staatsmann.",
+      "was_rewritten": true,
+      "original_text": "Erwin Pröll was a prominent candidate supported by the ÖVP, with party officials expressing confidence in his potential candidacy ahead of the election.",
+      "final_text": "Hermann Schützenhöfer expressed support for Erwin Pröll's candidacy for the presidential election in April, stating that Austria needs a statesman during uncertain times. The ÖVP plans to decide on a candidate during a board meeting, but the decision regarding Pröll's candidacy is not yet official.",
+      "source_quote": "Am Dienstagabend sprach sich der steirische Landeshauptmann Hermann Schützenhöfer für eine Kandidatur seines niederösterreichischen Kollegen für die Bundespräsidentenwahl im April aus. Österreich braucht einen Staatsmann... Erwin Pröll wäre ein solcher Staatsmann.",
       "initial_draft_right": false,
-      "checker_caught_issue": false,
-      "final_bullet_right": false,
-      "notes": "False positive missed by check_claim: calling Pröll 'a prominent candidate' overstates the source, which only reports ÖVP figures urging him to run ('sprach sich für eine Kandidatur aus'; subjunctive 'wäre'). Even with the hedge 'not officially confirmed at the time', Pröll was a prospective draftee, not a candidate (and ultimately declined to run)."
+      "checker_caught_issue": true,
+      "final_bullet_right": true,
+      "notes": "Checker caught the overstatement calling Pröll 'a prominent candidate' before he was nominated; rewrite accurately framed it as Schützenhöfer advocating a potential Pröll candidacy ahead of an ÖVP board meeting."
     },
     {
       "audit_id": 9,
       "request_index": 3,
-      "cited_article_ids": ["gnad-08739"],
-      "was_rewritten": false,
-      "final_text": "The election results revealed a divided electorate, with Alexander Van der Bellen emerging as president, emphasizing the need to unite the politically polarized society in his inaugural address.",
-      "source_quote": "Das Ergebnis der Bundespräsidentenwahl zeigt: Österreich ist geteilt in Grün und Blau... Der neue Bundespräsident Alexander Van der Bellen will das Land nicht nur gut nach außen repräsentieren, eine Hauptaufgabe wird sein, die gespaltene Bevölkerung wieder zu verbinden. Das hat er in seiner ersten Rede am Montag deutlich gemacht...",
-      "initial_draft_right": true,
-      "checker_caught_issue": false,
+      "cited_article_ids": ["gnad-05331"],
+      "was_rewritten": true,
+      "original_text": "Television coverage of the election significantly boosted viewership for channels like ORF and Puls 4, with the latter achieving record ratings during the election debates.",
+      "final_text": "The presidential election led to a ratings increase for ORF, with a market share increase of 2.8 percentage points. Puls 4 achieved a market share increase of 7.2 percentage points and reached a record market share among viewers aged 12 to 49. The strongest program was the Elefantenrunde, which had an average viewership of 382,000 viewers aged 12 and older.",
+      "source_quote": "Die ORF-Sendergruppe verzeichnet im Vergleich zum Vorjahreszeitraum ein Plus von 2,8 Prozentpunkten Marktanteil... Ein Plus von 7,2 Prozentpunkten verzeichnet Puls 4 mit nunmehr 3,6 Prozent Marktanteil in der Zielgruppe 12+. Bei den Zuschauern von 12 bis 49 Jahren schafft der Privatsender sogar einen Marktanteilsrekord in der Sendergeschichte... Stärkste Sendung war die Elefantenrunde zur Bundespräsidentenwahl am 3. April mit einer Durchschnittsreichweite von 382.000 Zusehern ab zwölf Jahren.",
+      "initial_draft_right": false,
+      "checker_caught_issue": true,
       "final_bullet_right": true,
-      "notes": "Core claim is supported ('seiner ersten Rede am Montag' = first speech after the vote, loosely translated as 'inaugural address')."
+      "notes": "Checker caught the imprecise draft ('record ratings during the election debates'); rewrite matched every figure verbatim (+2.8pp ORF, +7.2pp Puls 4, 12-49 record share, 382,000 Elefantenrunde viewers)."
     },
     {
       "audit_id": 10,
       "request_index": 3,
       "cited_article_ids": ["gnad-00151"],
       "was_rewritten": true,
-      "original_text": "Public sentiment regarding the candidates was mixed, as reflected in a survey of tourists in Vienna, indicating varied perceptions of the candidates' campaign posters and messages.",
-      "final_text": "A survey conducted by DER STANDARD asked tourists in Vienna how they perceive the campaign posters of the candidates for the Bundespräsidentenwahl. The results indicate that the posters do not always convey the intended message of their designers, as tourists often do not know the candidates or understand their slogans.",
-      "source_quote": "Wie wirken die Wahlplakate der Hofburg-Kandidaten auf Touristen in Wien? Eine Umfrage... Die Kandidatenplakate zur Bundespräsidentenwahl erwecken bei Wien-Touristen nicht immer das, was ihre Designer beabsichtigen. Wie Menschen, die weder die Kandidaten kennen noch (zumeist) deren Slogans verstehen, auf die Plakate reagieren, hat DER STANDARD in Wiens Innenstadt erfragt.",
+      "original_text": "Public sentiment regarding the candidates was mixed, as reflected in a survey of tourists in Vienna, indicating varied perceptions of the candidates' campaign messages.",
+      "final_text": "A survey conducted by DER STANDARD asked tourists in Vienna how they reacted to the campaign posters of the presidential candidates, revealing that the posters do not always convey what their designers intended.",
+      "source_quote": "Wie wirken die Wahlplakate der Hofburg-Kandidaten auf Touristen in Wien? Eine Umfrage... Die Kandidatenplakate zur Bundespräsidentenwahl erwecken bei Wien-Touristen nicht immer das, was ihre Designer beabsichtigen.",
       "initial_draft_right": false,
       "checker_caught_issue": true,
       "final_bullet_right": true,
-      "notes": "Checker caught the unsupported framing of Vienna tourists as voter 'public sentiment'; rewrite narrowed strictly to gnad-00151 (factually faithful, though low editorial salience compared to main runoff coverage)."
+      "notes": "Checker caught Vienna tourists being generalized as voter 'public sentiment'; rewrite narrowed strictly to the tourist poster survey."
     }
   ]
 }

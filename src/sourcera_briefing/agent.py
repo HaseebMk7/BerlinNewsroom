@@ -9,6 +9,7 @@ while hard step, tool-call, and USD cost limits prevent runaway loops.
 
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 import time
 from typing import Any, Literal, TypedDict
 
@@ -478,7 +479,7 @@ class BriefingAgent:
             }
 
         # ------------------------------------------------------------------
-        # Node 5: verify_bullets
+        # Node 5: verify_bullets (parallelized across independent bullets)
         # ------------------------------------------------------------------
         def verify_bullets(state: BriefingState) -> BriefingState:
             step, limit_hit = _check_step_limit(state, "verify_bullets")
@@ -489,6 +490,8 @@ class BriefingAgent:
             bullets = [dict(b) for b in state.get("draft_bullets", [])]
             new_limit_hit: str | None = state.get("limit_hit")
 
+            # 1. Resolve any un-fetched cited articles and prepare verification tasks
+            tasks: list[tuple[dict[str, Any], str, list[str]]] = []
             for bullet in bullets:
                 if bullet.get("dropped") or not bullet.get("needs_check", False):
                     continue
@@ -523,35 +526,54 @@ class BriefingAgent:
                 combined_doc = "\n\n".join(
                     f"[{cid}]\n{fetched[cid]['text']}" for cid in valid_ids
                 )
+                tasks.append((bullet, combined_doc, valid_ids))
 
+            # 2. Verify all pending bullets concurrently via ThreadPoolExecutor
+            def _verify_one(
+                item: tuple[dict[str, Any], str, list[str]]
+            ) -> tuple[dict[str, Any], ClaimCheckResult | None, Exception | None]:
+                bul, doc_text, v_ids = item
                 try:
-                    check = toolkit.check_claim(
-                        doc=combined_doc,
-                        claim=bullet["text"],
-                        cited_article_ids=valid_ids,
+                    res = toolkit.check_claim(
+                        doc=doc_text,
+                        claim=bul["text"],
+                        cited_article_ids=v_ids,
                     )
+                    return bul, res, None
                 except (ToolLimitExceededError, BudgetExceededError) as exc:
-                    new_limit_hit = str(exc)
-                    bullet["claim_check"] = ClaimCheckResult(
-                        label="unsupported",
-                        supported=False,
-                        confidence=0.0,
-                        evidence_sentences=[],
-                        rationale=f"Verification skipped because guardrail fired: {exc}",
-                    ).model_dump()
-                    bullet["needs_check"] = False
-                    bullet["dropped"] = True
-                    bullet["drop_reason"] = f"Dropped unverified due to limit: {exc}"
-                    continue
+                    return bul, None, exc
 
-                bullet["claim_check"] = check.model_dump()
-                bullet["needs_check"] = False
-                if not check.supported and bullet["rewrite_attempts"] >= limits.max_rewrites_per_bullet:
-                    bullet["dropped"] = True
-                    bullet["drop_reason"] = (
-                        f"Still unsupported after {bullet['rewrite_attempts']} rewrite attempt: "
-                        f"{check.rationale}"
-                    )
+            if tasks:
+                max_workers = min(5, len(tasks))
+                with ThreadPoolExecutor(max_workers=max_workers) as pool:
+                    outcomes = list(pool.map(_verify_one, tasks))
+
+                for bullet, check, err in outcomes:
+                    if err is not None or check is None:
+                        new_limit_hit = str(err)
+                        bullet["claim_check"] = ClaimCheckResult(
+                            label="unsupported",
+                            supported=False,
+                            confidence=0.0,
+                            evidence_sentences=[],
+                            rationale=f"Verification skipped because guardrail fired: {err}",
+                        ).model_dump()
+                        bullet["needs_check"] = False
+                        bullet["dropped"] = True
+                        bullet["drop_reason"] = f"Dropped unverified due to limit: {err}"
+                        continue
+
+                    bullet["claim_check"] = check.model_dump()
+                    bullet["needs_check"] = False
+                    if (
+                        not check.supported
+                        and bullet["rewrite_attempts"] >= limits.max_rewrites_per_bullet
+                    ):
+                        bullet["dropped"] = True
+                        bullet["drop_reason"] = (
+                            f"Still unsupported after {bullet['rewrite_attempts']} rewrite attempt: "
+                            f"{check.rationale}"
+                        )
 
             return {
                 "step_count": step,
@@ -573,6 +595,7 @@ class BriefingAgent:
             bullets = [dict(b) for b in state.get("draft_bullets", [])]
             new_limit_hit: str | None = state.get("limit_hit")
 
+            rw_tasks: list[tuple[dict[str, Any], str]] = []
             for bullet in bullets:
                 if bullet.get("dropped"):
                     continue
@@ -599,12 +622,17 @@ class BriefingAgent:
                     "Rewrite this bullet so EVERY fact is strictly supported by <SOURCE_DOCUMENT>, "
                     "or set can_support=false if it cannot be grounded."
                 )
+                rw_tasks.append((bullet, user_prompt))
 
+            def _rewrite_one(
+                item: tuple[dict[str, Any], str]
+            ) -> tuple[dict[str, Any], RewriteResponse | None, Exception | None]:
+                bul, prompt_text = item
                 try:
-                    rw = llm_client.complete_json(
+                    res = llm_client.complete_json(
                         model=planner_model,
                         system_prompt=_rewrite_system_prompt(lang),
-                        user_prompt=user_prompt,
+                        user_prompt=prompt_text,
                         response_model=RewriteResponse,
                         purpose="rewrite_bullet",
                         ledger=ledger,
@@ -612,22 +640,32 @@ class BriefingAgent:
                         temperature=0.0,
                         max_tokens=350,
                     )
+                    return bul, res, None
                 except BudgetExceededError as exc:
-                    new_limit_hit = str(exc)
-                    bullet["dropped"] = True
-                    bullet["drop_reason"] = f"Dropped during rewrite due to cost limit: {exc}"
-                    continue
+                    return bul, None, exc
 
-                bullet["rewrite_attempts"] += 1
-                if rw.can_support and rw.rewritten_text.strip():
-                    bullet["text"] = rw.rewritten_text.strip()
-                    bullet["needs_check"] = True
-                else:
-                    bullet["dropped"] = True
-                    bullet["drop_reason"] = (
-                        rw.reason.strip()
-                        or "Editor determined claim could not be strictly grounded in cited source."
-                    )
+            if rw_tasks:
+                max_workers = min(5, len(rw_tasks))
+                with ThreadPoolExecutor(max_workers=max_workers) as pool:
+                    outcomes = list(pool.map(_rewrite_one, rw_tasks))
+
+                for bullet, rw, err in outcomes:
+                    if err is not None or rw is None:
+                        new_limit_hit = str(err)
+                        bullet["dropped"] = True
+                        bullet["drop_reason"] = f"Dropped during rewrite due to cost limit: {err}"
+                        continue
+
+                    bullet["rewrite_attempts"] += 1
+                    if rw.can_support and rw.rewritten_text.strip():
+                        bullet["text"] = rw.rewritten_text.strip()
+                        bullet["needs_check"] = True
+                    else:
+                        bullet["dropped"] = True
+                        bullet["drop_reason"] = (
+                            rw.reason.strip()
+                            or "Editor determined claim could not be strictly grounded in cited source."
+                        )
 
             return {
                 "step_count": step,
